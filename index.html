@@ -62,10 +62,16 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.18),
         0 10px 26px rgba(0, 0, 0, 0.32);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .glass-sub:hover {
+      background: var(--glass-card-hover);
+      border-color: rgba(255, 255, 255, 0.32);
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1220px;
       margin: 26px auto;
       padding: 0 24px 42px;
       display: flex;
@@ -142,6 +148,7 @@
       font-weight: 700;
       background: rgba(255, 255, 255, 0.10);
       border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .badge-fw {
@@ -150,18 +157,48 @@
       background: rgba(77, 163, 255, 0.18);
     }
 
-    .panel {
+    .status-panel {
       border-radius: var(--radius-lg);
-      padding: 22px 26px;
+      padding: 20px 26px;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 16px;
     }
 
-    .fw-picker {
+    .status-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .status-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .controls {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
+    }
+
+    select.target-select {
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(12, 16, 28, 0.78);
+      color: var(--text-main);
+      font-size: 1.02rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
     }
 
     .btn {
@@ -173,12 +210,17 @@
       font-size: 1.02rem;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
       transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease;
     }
 
     .btn:hover {
       background: rgba(255, 255, 255, 0.21);
       border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn.active,
@@ -193,39 +235,90 @@
       font-size: 0.94rem;
     }
 
-    .selected-box {
+    .fw-section {
       display: none;
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .selected-box.show {
+    .fw-section.show {
       display: flex;
     }
 
-    .selected-title {
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      border-radius: var(--radius-md);
+      padding: 24px;
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .card-title {
       font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pill {
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #dce8ff;
+    }
+
+    .log-panel {
+      border-radius: var(--radius-lg);
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .log-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .log-title {
+      font-size: 1.15rem;
       font-weight: 800;
     }
 
-    .selected-desc {
-      font-size: 1rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
     .log-box {
-      min-height: 110px;
-      max-height: 200px;
+      min-height: 130px;
+      max-height: 240px;
       overflow-y: auto;
       padding: 14px 18px;
       border-radius: var(--radius-sm);
@@ -263,27 +356,32 @@
       <div class="badges">
         <span class="badge badge-fw" id="fwBadge">FW: Belum Dipilih</span>
         <span class="badge">No USB</span>
+        <span class="badge">LxNoir v2.0</span>
         <button type="button" class="btn btn-sm" id="reloadBtn">Muat Ulang</button>
       </div>
     </header>
 
-    <section class="panel glass">
-      <div class="selected-title">Pilih Firmware</div>
-      <div class="fw-picker">
-        <button type="button" class="btn" data-fw="900">FW 9.00</button>
-        <button type="button" class="btn" data-fw="672">FW 6.72</button>
+    <section class="status-panel glass">
+      <div>
+        <div class="status-label">Status Sistem</div>
+        <div class="status-text" id="statusText">Pilih FW 9.00 atau FW 6.72 untuk memunculkan jalur yang tersedia.</div>
       </div>
 
-      <div class="selected-box glass-sub" id="selectedBox">
-        <div class="selected-title" id="boxTitle"></div>
-        <p class="selected-desc" id="boxDesc"></p>
-        <div class="actions" id="boxActions"></div>
+      <div class="controls">
+        <button type="button" class="btn" data-fw="900">FW 9.00</button>
+        <button type="button" class="btn" data-fw="672">FW 6.72</button>
+        <select id="targetSelect" class="target-select" aria-label="Pilih Jalur Aktif" style="display:none;"></select>
+        <button type="button" class="btn btn-primary" id="runBtn" style="display:none;">Jalankan</button>
       </div>
     </section>
 
-    <section class="panel glass">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-        <div class="selected-title">Log Aktivitas</div>
+    <section class="fw-section" id="fwSection">
+      <div class="grid" id="cardsGrid"></div>
+    </section>
+
+    <section class="log-panel glass">
+      <div class="log-top">
+        <div class="log-title">Log Aktivitas WebKit</div>
         <button type="button" class="btn btn-sm" id="clearLogBtn">Bersihkan</button>
       </div>
       <div class="log-box" id="logBox"></div>
@@ -291,29 +389,40 @@
   </main>
 
   <script>
-    const FW_DATA = {
+    const FW_PATHS = {
       "900": {
         label: "FW 9.00",
-        desc: "Jalur FW 9.00 di repo: 900goldhen dan g2all.",
-        paths: [
-          { name: "900goldhen", url: "./900goldhen/index.html", primary: true },
-          { name: "g2all", url: "./g2all/index.html", primary: false }
+        items: [
+          {
+            name: "900goldhen",
+            url: "./900goldhen/index.html",
+            desc: "Jalur exploit & GoldHEN FW 9.00 dari folder 900goldhen."
+          },
+          {
+            name: "g2all",
+            url: "./g2all/index.html",
+            desc: "Jalur host g2all yang tersedia di repository."
+          }
         ]
       },
       "672": {
         label: "FW 6.72",
-        desc: "Jalur FW 6.72 di repo: 672goldhen.",
-        paths: [
-          { name: "672goldhen", url: "./672goldhen/index.html", primary: true }
+        items: [
+          {
+            name: "672goldhen",
+            url: "./672goldhen/index.html",
+            desc: "Jalur exploit & GoldHEN FW 6.72 dari folder 672goldhen."
+          }
         ]
       }
     };
 
     const fwBadge = document.getElementById("fwBadge");
-    const selectedBox = document.getElementById("selectedBox");
-    const boxTitle = document.getElementById("boxTitle");
-    const boxDesc = document.getElementById("boxDesc");
-    const boxActions = document.getElementById("boxActions");
+    const statusText = document.getElementById("statusText");
+    const targetSelect = document.getElementById("targetSelect");
+    const runBtn = document.getElementById("runBtn");
+    const fwSection = document.getElementById("fwSection");
+    const cardsGrid = document.getElementById("cardsGrid");
     const logBox = document.getElementById("logBox");
 
     function nowTime() {
@@ -325,37 +434,63 @@
       logBox.scrollTop = logBox.scrollHeight;
     }
 
+    function openTarget(url, name) {
+      statusText.textContent = `Membuka ${name}...`;
+      addLog(`Mengarahkan ke ${url}`);
+      window.location.href = url;
+    }
+
     function selectFW(fw) {
-      const data = FW_DATA[fw];
-      if (!data) return;
+      const cfg = FW_PATHS[fw];
+      if (!cfg) return;
 
       document.querySelectorAll("[data-fw]").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-fw") === fw);
       });
 
-      fwBadge.textContent = `FW: ${data.label}`;
-      boxTitle.textContent = data.label;
-      boxDesc.textContent = data.desc;
-      boxActions.innerHTML = "";
+      fwBadge.textContent = `FW: ${cfg.label}`;
+      statusText.textContent = `${cfg.label} aktif — pilih jalur di bawah atau klik Jalankan.`;
 
-      data.paths.forEach((item) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = item.primary ? "btn btn-primary" : "btn";
-        b.textContent = `Buka ${item.name}`;
-        b.addEventListener("click", () => {
-          addLog(`Membuka ${item.name} (${item.url})`);
-          window.location.href = item.url;
-        });
-        boxActions.appendChild(b);
+      targetSelect.innerHTML = "";
+      cardsGrid.innerHTML = "";
+
+      cfg.items.forEach((item) => {
+        const opt = document.createElement("option");
+        opt.value = item.url;
+        opt.textContent = item.name;
+        opt.setAttribute("data-name", item.name);
+        targetSelect.appendChild(opt);
+
+        const card = document.createElement("article");
+        card.className = "card glass-sub";
+        card.innerHTML = `
+          <div>
+            <div class="card-title">${item.name}</div>
+            <p class="card-desc">${item.desc}</p>
+          </div>
+          <div class="card-foot">
+            <span class="pill">${cfg.label}</span>
+            <button type="button" class="btn btn-sm">Buka ${item.name}</button>
+          </div>
+        `;
+        card.querySelector("button").addEventListener("click", () => openTarget(item.url, item.name));
+        cardsGrid.appendChild(card);
       });
 
-      selectedBox.classList.add("show");
-      addLog(`Firmware dipilih: ${data.label}`);
+      targetSelect.style.display = "inline-block";
+      runBtn.style.display = "inline-block";
+      fwSection.classList.add("show");
+      addLog(`Firmware dipilih: ${cfg.label}`);
     }
 
     document.querySelectorAll("[data-fw]").forEach((btn) => {
       btn.addEventListener("click", () => selectFW(btn.getAttribute("data-fw")));
+    });
+
+    runBtn.addEventListener("click", () => {
+      const opt = targetSelect.options[targetSelect.selectedIndex];
+      if (!opt) return;
+      openTarget(opt.value, opt.getAttribute("data-name") || opt.textContent);
     });
 
     document.getElementById("reloadBtn").addEventListener("click", () => {
@@ -367,7 +502,8 @@
       logBox.textContent = "";
     });
 
-    addLog("Pilih FW 9.00 atau FW 6.72.");
+    addLog(`User-Agent: ${navigator.userAgent}`);
+    addLog("Siap. Pilih FW 9.00 atau FW 6.72.");
   </script>
 </body>
 </html>
