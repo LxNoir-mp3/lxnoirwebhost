@@ -1,129 +1,428 @@
 <!DOCTYPE html>
-<html lang="en" manifest="root.manifest">
+<html lang="id">
 <head>
-<meta charset="UTF-8">
-<title>LxNoir PS4 WebKit Host (9.00 - 12.02 No-USB)</title>
-<link rel="stylesheet" href="style.css">
-<style>
-  * {
-    box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    overflow: hidden;
-  }
-  .loader-card {
-    background: rgba(10, 10, 14, 0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 22px;
-    padding: 40px 48px;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
-    max-width: 520px;
-    width: 88%;
-  }
-  .brand {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: #ffffff;
-    margin: 0 0 6px 0;
-    text-transform: uppercase;
-  }
-  .sub {
-    font-size: 13px;
-    color: #a1a1aa;
-    letter-spacing: 1.5px;
-    margin: 0 0 26px 0;
-  }
-  .fw-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 24px;
-  }
-  .fw-btn {
-    display: block;
-    width: 100%;
-    padding: 16px 20px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 14px;
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    transition: all 0.2s ease;
-  }
-  .fw-btn:hover, .fw-btn:focus {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: #ffffff;
-    transform: translateY(-2px);
-    outline: none;
-  }
-  .fw-btn span {
-    display: block;
-    font-size: 12px;
-    font-weight: 400;
-    color: #a1a1aa;
-    margin-top: 4px;
-  }
-  #status {
-    font-size: 13px;
-    color: #d4d4d8;
-    margin: 0 0 14px 0;
-  }
-  .credits {
-    font-size: 12px;
-    color: #71717a;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 14px;
-    margin: 0;
-    letter-spacing: 1px;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LxNoir — PS4 All-FW WebKit Host</title>
+  <style>
+    :root {
+      --bg: #080a0f;
+      --surface: #10141d;
+      --surface-2: #161c28;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6fc;
+      --muted: #8f9bb3;
+      --accent: #7c5cff;
+      --accent-2: #00d2ff;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(124, 92, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(0, 210, 255, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(124, 92, 255, 0.45);
+      background: var(--surface-2);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .badge.live {
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .status-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .status-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    #statusText {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      color: var(--text);
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #07090e;
+      font-weight: 700;
+      padding: 11px 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card h2 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      color: var(--accent-2);
+      background: rgba(0, 210, 255, 0.1);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .console-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+
+    .console-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    #logOutput {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: #06080c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 180px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 720px) {
+      .status-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="loader-card">
-    <h1 class="brand">LxNoir</h1>
-    <p class="sub">GOLDHEN NO-USB MULTI-FW HOST</p>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <!-- Taruh foto.png / logo.png di root folder repo jika ingin tampil di header -->
+        <img src="foto.png" alt="LxNoir Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>LxNoir WebKit Host</h1>
+          <p>All-Firmware PS4 Exploit &amp; Payload Hub (FW 5.05 – 12.02)</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge live" id="fwBadge">FW: Mendeteksi...</span>
+        <span class="badge">GoldHEN Multi-FW</span>
+        <span class="badge">LxNoir UI v2.0</span>
+      </div>
+    </header>
 
-    <div class="fw-grid">
-      <a class="fw-btn" href="g2all/index.html">
-        FW 9.00 — GoldHEN
-        <span>PSFree + Lapse (Tanpa Flashdisk)</span>
-      </a>
-      <a class="fw-btn" href="g2all/index.html?fw=1202">
-        FW 12.02 — GoldHEN
-        <span>PSFree + Lapse (Tanpa Flashdisk)</span>
-      </a>
-    </div>
+    <section class="status-panel">
+      <div>
+        <div class="status-label">Status Sistem</div>
+        <div id="statusText">Menyiapkan deteksi firmware &amp; modul WebKit...</div>
+      </div>
+      <div class="controls">
+        <select id="fwSelect" aria-label="Pilih Firmware PS4">
+          <option value="auto">Otomatis (Deteksi UA)</option>
+          <option value="5.05">FW 5.05</option>
+          <option value="6.72">FW 6.72</option>
+          <option value="7.02">FW 7.02</option>
+          <option value="7.55">FW 7.55</option>
+          <option value="9.00">FW 9.00</option>
+          <option value="11.00">FW 11.00</option>
+          <option value="12.00-12.02">FW 12.00 – 12.02</option>
+        </select>
+        <button class="primary" id="runBtn" onclick="launchAutoExploit()">Jalankan Exploit</button>
+      </div>
+    </section>
 
-    <p id="status">Pilih versi Firmware PS4 kamu</p>
-    <p class="credits">LxNoir WebKit Host • Offline Cache Ready</p>
+    <section class="grid">
+      <article class="card">
+        <div>
+          <h2>GoldHEN Loader</h2>
+          <p>Memuat payload GoldHEN sesuai versi firmware PS4 yang terdeteksi atau dipilih.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag">Core HEN</span>
+          <button onclick="runPayload('goldhen')">Muat GoldHEN</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>FTP Server Payload</h2>
+          <p>Mengaktifkan akses FTP di PS4 (port 2121) untuk transfer file via CX File Explorer.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag">Port 2121</span>
+          <button onclick="runPayload('ftp')">Kirim FTP</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>PayLoader / BinLoader</h2>
+          <p>Membuka kanal pengiriman payload .bin eksternal dari HP/PC ke PS4.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag">Port 9090</span>
+          <button onclick="runPayload('binloader')">Aktifkan Loader</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="console-box">
+      <div class="console-head">
+        <span>Log Aktivitas WebKit</span>
+        <button onclick="clearLog()">Bersihkan</button>
+      </div>
+      <div id="logOutput"></div>
+    </section>
   </div>
 
-<script>
-var st = document.getElementById("status");
-if (window.applicationCache) {
-  window.applicationCache.addEventListener("downloading", function() {
-    st.innerHTML = "Menyimpan menu utama ke Offline Cache...";
-  });
-  window.applicationCache.addEventListener("cached", function() {
-    st.innerHTML = "Menu utama siap Offline (100%)! Pilih FW di atas.";
-  });
-  window.applicationCache.addEventListener("noupdate", function() {
-    st.innerHTML = "Offline Cache Aktif • Pilih versi FW di atas";
-  });
-}
-</script>
+  <script>
+    const logEl = document.getElementById("logOutput");
+    const statusEl = document.getElementById("statusText");
+    const fwBadgeEl = document.getElementById("fwBadge");
+    const fwSelectEl = document.getElementById("fwSelect");
+
+    function log(msg) {
+      const time = new Date().toLocaleTimeString("id-ID", { hour12: false });
+      logEl.textContent += `[${time}] ${msg}\n`;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function clearLog() {
+      logEl.textContent = "";
+    }
+
+    function detectFirmware() {
+      const ua = navigator.userAgent || "";
+      const match = ua.match(/PlayStation 4[\/ ](\d+\.\d+)/i);
+      const detected = match ? match[1] : "9.00";
+      fwBadgeEl.textContent = `FW: ${detected}${match ? "" : " (Fallback)"}`;
+      log(`User-Agent terdeteksi: ${ua || "Tidak diketahui"}`);
+      log(`Target firmware aktif: ${detected}`);
+      return detected;
+    }
+
+    function getActiveFirmware() {
+      const chosen = fwSelectEl.value;
+      return chosen === "auto" ? detectFirmware() : chosen;
+    }
+
+    // Pemetaan jalur skrip eksploit & payload per firmware
+    // Sesuaikan nama file di folder repo Vercel kamu jika berbeda
+    const FW_MAP = {
+      "5.05": { exploit: "./fw/505/exploit.js", goldhen: "./payloads/goldhen_5.05.bin" },
+      "6.72": { exploit: "./fw/672/exploit.js", goldhen: "./payloads/goldhen_6.72.bin" },
+      "7.02": { exploit: "./fw/702/exploit.js", goldhen: "./payloads/goldhen_7.02.bin" },
+      "7.55": { exploit: "./fw/755/exploit.js", goldhen: "./payloads/goldhen_7.55.bin" },
+      "9.00": { exploit: "./fw/900/exploit.js", goldhen: "./payloads/goldhen_2.4b18.14.bin" },
+      "11.00": { exploit: "./fw/1100/exploit.js", goldhen: "./payloads/goldhen_11.00.bin" },
+      "12.00-12.02": { exploit: "./fw/1202/exploit.js", goldhen: "./payloads/goldhen_12.02.bin" }
+    };
+
+    function resolveProfile(fw) {
+      if (FW_MAP[fw]) return FW_MAP[fw];
+      const num = parseFloat(fw);
+      if (!Number.isNaN(num)) {
+        if (num >= 12.0) return FW_MAP["12.00-12.02"];
+        if (num >= 11.0) return FW_MAP["11.00"];
+        if (num >= 9.0) return FW_MAP["9.00"];
+        if (num >= 7.5) return FW_MAP["7.55"];
+        if (num >= 7.0) return FW_MAP["7.02"];
+        if (num >= 6.72) return FW_MAP["6.72"];
+      }
+      return FW_MAP["9.00"];
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.async = true;
+        script.onload = () => resolve(src);
+        script.onerror = () => reject(new Error(`Gagal memuat: ${src}`));
+        document.body.appendChild(script);
+      });
+    }
+
+    async function launchAutoExploit() {
+      const fw = getActiveFirmware();
+      const profile = resolveProfile(fw);
+      statusEl.textContent = `Menjalankan alur exploit untuk FW ${fw}...`;
+      log(`Memulai exploit FW ${fw} dari ${profile.exploit}`);
+      try {
+        await loadScript(profile.exploit);
+        statusEl.textContent = `Modul exploit FW ${fw} berhasil dimuat.`;
+        log(`Modul ${profile.exploit} siap dieksekusi.`);
+      } catch (err) {
+        statusEl.textContent = `File exploit ${fw} belum tersedia di folder host.`;
+        log(`Peringatan: ${err.message}`);
+      }
+    }
+
+    async function runPayload(type) {
+      const fw = getActiveFirmware();
+      const profile = resolveProfile(fw);
+      const targetUrl =
+        type === "goldhen"
+          ? profile.goldhen
+          : `./payloads/${type}_${fw}.bin`;
+
+      statusEl.textContent = `Menyiapkan payload ${type.toUpperCase()} (${fw})...`;
+      log(`Mengecek ketersediaan payload: ${targetUrl}`);
+      try {
+        const res = await fetch(targetUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const buf = await res.arrayBuffer();
+        log(`Payload ${targetUrl} terbaca (${buf.byteLength} byte).`);
+        statusEl.textContent = `Payload ${type.toUpperCase()} (${buf.byteLength} byte) siap dikirim.`;
+      } catch (err) {
+        statusEl.textContent = `Payload ${type} belum diunggah ke ${targetUrl}.`;
+        log(`Info: ${err.message}`);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const fw = detectFirmware();
+      statusEl.textContent = `Siap. Firmware terdeteksi: ${fw}. Pilih aksi untuk memulai.`;
+    });
+  </script>
 </body>
 </html>
