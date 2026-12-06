@@ -351,4 +351,231 @@
       </div>
     </header>
 
-    
+    <section class="status-panel glass">
+      <div>
+        <div class="status-label">Status Sistem</div>
+        <div class="status-text" id="statusText">Siap. Firmware terdeteksi: 9.00. Pilih aksi untuk memulai.</div>
+      </div>
+
+      <div class="controls">
+        <select id="fwSelect" class="fw-select" aria-label="Pilih Firmware PS4">
+          <option value="auto" selected>Otomatis (Deteksi UA)</option>
+          <option value="5.05">FW 5.05</option>
+          <option value="6.72">FW 6.72</option>
+          <option value="7.02">FW 7.02</option>
+          <option value="7.55">FW 7.55</option>
+          <option value="9.00">FW 9.00</option>
+          <option value="9.60">FW 9.60</option>
+          <option value="10.00-10.01">FW 10.00–10.01</option>
+          <option value="11.00">FW 11.00</option>
+          <option value="12.00-12.02">FW 12.00–12.02</option>
+        </select>
+        <button type="button" class="btn btn-primary" id="exploitBtn">Jalankan Exploit</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card glass-sub">
+        <div>
+          <div class="card-title">GoldHEN Loader</div>
+          <p class="card-desc">
+            Memuat payload GoldHEN sesuai versi firmware PS4 yang terdeteksi atau dipilih.
+          </p>
+        </div>
+        <div class="card-foot">
+          <span class="pill">Core HEN</span>
+          <button type="button" class="btn btn-sm" id="goldhenBtn">Muat GoldHEN</button>
+        </div>
+      </article>
+
+      <article class="card glass-sub">
+        <div>
+          <div class="card-title">FTP Server Payload</div>
+          <p class="card-desc">
+            Mengaktifkan akses FTP di PS4 (port 2121) untuk transfer file via CX File Explorer.
+          </p>
+        </div>
+        <div class="card-foot">
+          <span class="pill">Port 2121</span>
+          <button type="button" class="btn btn-sm" id="ftpBtn">Kirim FTP</button>
+        </div>
+      </article>
+
+      <article class="card glass-sub">
+        <div>
+          <div class="card-title">PayLoader / BinLoader</div>
+          <p class="card-desc">
+            Membuka kanal pengiriman payload .bin eksternal dari HP/PC ke PS4.
+          </p>
+        </div>
+        <div class="card-foot">
+          <span class="pill">Port 9090</span>
+          <button type="button" class="btn btn-sm" id="loaderBtn">Aktifkan Loader</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="log-panel glass">
+      <div class="log-top">
+        <div class="log-title">Log Aktivitas WebKit</div>
+        <button type="button" class="btn btn-sm" id="clearLogBtn">Bersihkan</button>
+      </div>
+      <div class="log-box" id="logBox"></div>
+    </section>
+  </main>
+
+  <script>
+    const FW_MAP = {
+      "5.05":        { exploit: "./fw/505/index.html",        goldhen: "./payloads/goldhen_505.bin" },
+      "6.72":        { exploit: "./fw/672/index.html",        goldhen: "./payloads/goldhen_672.bin" },
+      "7.02":        { exploit: "./fw/702/index.html",        goldhen: "./payloads/goldhen_702.bin" },
+      "7.55":        { exploit: "./fw/755/index.html",        goldhen: "./payloads/goldhen_755.bin" },
+      "9.00":        { exploit: "./fw/900/index.html",        goldhen: "./payloads/goldhen_2.4b18.14_900.bin" },
+      "9.60":        { exploit: "./fw/960/index.html",        goldhen: "./payloads/goldhen_960.bin" },
+      "10.00-10.01": { exploit: "./fw/1000/index.html",       goldhen: "./payloads/goldhen_1001.bin" },
+      "11.00":       { exploit: "./fw/1100/index.html",       goldhen: "./payloads/goldhen_1100.bin" },
+      "12.00-12.02": { exploit: "./fw/1200/index.html",       goldhen: "./payloads/goldhen_1202.bin" }
+    };
+
+    const PAYLOADS = {
+      ftp:    "./payloads/ftp.bin",
+      loader: "./payloads/binloader.bin"
+    };
+
+    const fwBadge = document.getElementById("fwBadge");
+    const fwSelect = document.getElementById("fwSelect");
+    const statusText = document.getElementById("statusText");
+    const logBox = document.getElementById("logBox");
+
+    function nowTime() {
+      return new Date().toTimeString().slice(0, 8);
+    }
+
+    function addLog(msg) {
+      logBox.textContent += `[${nowTime()}] ${msg}\n`;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function detectFirmwareFromUA() {
+      const ua = navigator.userAgent || "";
+      const match = ua.match(/PlayStation 4[\/ ](\d+\.\d+)/i);
+      if (match && match[1]) {
+        const ver = match[1];
+        if (ver.startsWith("5.05")) return "5.05";
+        if (ver.startsWith("6.72")) return "6.72";
+        if (ver.startsWith("7.02")) return "7.02";
+        if (ver.startsWith("7.55")) return "7.55";
+        if (ver.startsWith("9.00")) return "9.00";
+        if (ver.startsWith("9.60")) return "9.60";
+        if (ver.startsWith("10.0")) return "10.00-10.01";
+        if (ver.startsWith("11.00")) return "11.00";
+        if (ver.startsWith("12.0")) return "12.00-12.02";
+        return ver;
+      }
+      return "9.00";
+    }
+
+    function getActiveFW() {
+      if (fwSelect.value === "auto") {
+        return detectFirmwareFromUA();
+      }
+      return fwSelect.value;
+    }
+
+    function syncFW(announce = false) {
+      const activeFW = getActiveFW();
+      fwBadge.textContent = `FW: ${activeFW}`;
+      statusText.textContent = `Siap. Firmware terdeteksi: ${activeFW}. Pilih aksi untuk memulai.`;
+      if (announce) {
+        addLog(`Target firmware aktif: ${activeFW}`);
+      }
+      return activeFW;
+    }
+
+    async function checkFilePath(path) {
+      try {
+        const res = await fetch(path, { method: "HEAD", cache: "no-store" });
+        return res.ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    fwSelect.addEventListener("change", () => syncFW(true));
+
+    document.getElementById("reloadBtn").addEventListener("click", () => {
+      addLog("Memuat ulang halaman...");
+      location.reload();
+    });
+
+    document.getElementById("clearLogBtn").addEventListener("click", () => {
+      logBox.textContent = "";
+    });
+
+    document.getElementById("exploitBtn").addEventListener("click", async () => {
+      const fw = syncFW(false);
+      const entry = FW_MAP[fw];
+      if (!entry) {
+        statusText.textContent = `Firmware ${fw} belum terdaftar di FW_MAP.`;
+        addLog(`Peringatan: belum ada mapping exploit untuk FW ${fw}.`);
+        return;
+      }
+      const exists = await checkFilePath(entry.exploit);
+      if (!exists) {
+        statusText.textContent = `File exploit ${entry.exploit} belum ditemukan di repo.`;
+        addLog(`Gagal memuat exploit: ${entry.exploit} tidak tersedia.`);
+        return;
+      }
+      statusText.textContent = `Menjalankan exploit untuk FW ${fw}...`;
+      addLog(`Mengalihkan ke exploit FW ${fw}: ${entry.exploit}`);
+      window.location.href = entry.exploit;
+    });
+
+    document.getElementById("goldhenBtn").addEventListener("click", async () => {
+      const fw = syncFW(false);
+      const entry = FW_MAP[fw];
+      if (!entry) {
+        addLog(`Payload GoldHEN untuk FW ${fw} belum dikonfigurasi.`);
+        return;
+      }
+      const exists = await checkFilePath(entry.goldhen);
+      statusText.textContent = exists
+        ? `GoldHEN siap dimuat (${entry.goldhen}).`
+        : `File payload ${entry.goldhen} belum ada di repo.`;
+      addLog(
+        exists
+          ? `Payload GoldHEN ditemukan: ${entry.goldhen}`
+          : `Payload GoldHEN belum ditemukan di jalur: ${entry.goldhen}`
+      );
+    });
+
+    document.getElementById("ftpBtn").addEventListener("click", async () => {
+      const exists = await checkFilePath(PAYLOADS.ftp);
+      statusText.textContent = exists
+        ? "Payload FTP Server siap dikirim (Port 2121)."
+        : `File ${PAYLOADS.ftp} belum tersedia di repo.`;
+      addLog(
+        exists
+          ? `Payload FTP siap: ${PAYLOADS.ftp}`
+          : `Payload FTP belum ditemukan: ${PAYLOADS.ftp}`
+      );
+    });
+
+    document.getElementById("loaderBtn").addEventListener("click", async () => {
+      const exists = await checkFilePath(PAYLOADS.loader);
+      statusText.textContent = exists
+        ? "PayLoader / BinLoader siap diaktifkan (Port 9090)."
+        : `File ${PAYLOADS.loader} belum tersedia di repo.`;
+      addLog(
+        exists
+          ? `BinLoader siap: ${PAYLOADS.loader}`
+          : `BinLoader belum ditemukan: ${PAYLOADS.loader}`
+      );
+    });
+
+    // Inisialisasi awal
+    addLog(`User-Agent terdeteksi: ${navigator.userAgent}`);
+    syncFW(true);
+  </script>
+</body>
+</html>
