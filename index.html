@@ -327,7 +327,7 @@
   </style>
 </head>
 <body>
-  <audio id="bgmAudio" src="./bgm.mp3" loop preload="none"></audio>
+  <audio id="bgmAudio" src="./bgm.mp3" autoplay loop preload="auto"></audio>
 
   <main class="wrap">
     <header class="header glass">
@@ -352,7 +352,6 @@
         <span class="badge badge-fw" id="fwBadge">FW: 9.00</span>
         <span class="badge">GoldHEN Multi-FW</span>
         <span class="badge">LxNoir v2.0</span>
-        <button type="button" class="btn btn-sm" id="musicBtn">Putar Lagu</button>
         <button type="button" class="btn btn-sm" id="reloadBtn">Muat Ulang</button>
       </div>
     </header>
@@ -432,7 +431,6 @@
     const statusText = document.getElementById("statusText");
     const logBox = document.getElementById("logBox");
     const bgmAudio = document.getElementById("bgmAudio");
-    const musicBtn = document.getElementById("musicBtn");
 
     const FW_PATHS = {
       "5.05": "./505/index.html",
@@ -451,10 +449,24 @@
       logBox.scrollTop = logBox.scrollHeight;
     }
 
+    let autoplayUnlocked = false;
+
+    async function startBgmAutoplay(fromInteraction = false) {
+      if (!bgmAudio || autoplayUnlocked) return;
+      try {
+        await bgmAudio.play();
+        autoplayUnlocked = true;
+        addLog(fromInteraction ? "Lagu mulai diputar saat interaksi halaman (./bgm.mp3)." : "Lagu otomatis diputar saat masuk WebKit (./bgm.mp3).");
+      } catch (err) {
+        if (!fromInteraction) {
+          addLog("Autoplay ditahan browser sebelum sentuhan pertama; akan mulai saat halaman disentuh/diklik.");
+        }
+      }
+    }
+
     function stopMusicForExploit() {
       if (bgmAudio && !bgmAudio.paused) {
         bgmAudio.pause();
-        if (musicBtn) musicBtn.textContent = "Putar Lagu";
         addLog("Musik dijeda otomatis sebelum menjalankan exploit.");
       }
     }
@@ -497,23 +509,15 @@
       window.location.href = url;
     }
 
-    if (bgmAudio && musicBtn) {
-      musicBtn.addEventListener("click", async () => {
-        if (bgmAudio.paused) {
-          try {
-            await bgmAudio.play();
-            musicBtn.textContent = "Jeda Lagu";
-            addLog("Lagu diputar (./bgm.mp3).");
-          } catch (err) {
-            addLog(`Gagal memutar lagu: ${err.message}`);
-          }
-        } else {
-          bgmAudio.pause();
-          musicBtn.textContent = "Putar Lagu";
-          addLog("Lagu dijeda.");
-        }
-      });
-    }
+    window.addEventListener("load", () => {
+      startBgmAutoplay(false);
+    });
+
+    ["pointerdown", "keydown", "touchstart"].forEach((evt) => {
+      document.addEventListener(evt, () => {
+        startBgmAutoplay(true);
+      }, { once: true, passive: true });
+    });
 
     fwSelect.addEventListener("change", () => syncFirmwareStatus(true));
 
