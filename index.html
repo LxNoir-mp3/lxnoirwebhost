@@ -327,8 +327,6 @@
   </style>
 </head>
 <body>
-  <audio id="bgmAudio" src="./bgm.mp3" loop preload="none"></audio>
-
   <main class="wrap">
     <header class="header glass">
       <div class="brand">
@@ -431,7 +429,6 @@
     const fwBadge = document.getElementById("fwBadge");
     const statusText = document.getElementById("statusText");
     const logBox = document.getElementById("logBox");
-    const bgmAudio = document.getElementById("bgmAudio");
     const musicBtn = document.getElementById("musicBtn");
 
     const FW_PATHS = {
@@ -441,6 +438,11 @@
       "11.00": "./g2all/index.html",
       "12.02": "./g2all/index.html"
     };
+
+    let audioCtx = null;
+    let bgmBuffer = null;
+    let bgmSource = null;
+    let isPlayingBgm = false;
 
     function nowTime() {
       return new Date().toTimeString().slice(0, 8);
@@ -452,11 +454,35 @@
     }
 
     function stopMusicForExploit() {
-      if (bgmAudio && !bgmAudio.paused) {
-        bgmAudio.pause();
-        if (musicBtn) musicBtn.textContent = "Putar Lagu";
-        addLog("Musik dijeda otomatis sebelum menjalankan exploit.");
+      if (bgmSource) {
+        try {
+          bgmSource.stop();
+        } catch (e) {}
+        bgmSource.disconnect();
+        bgmSource = null;
       }
+      if (isPlayingBgm) {
+        isPlayingBgm = false;
+        if (musicBtn) musicBtn.textContent = "Putar Lagu";
+        addLog("Musik dihentikan otomatis sebelum menjalankan exploit.");
+      }
+    }
+
+    function playDecodedBuffer() {
+      if (!audioCtx || !bgmBuffer) return;
+      if (bgmSource) {
+        try { bgmSource.stop(); } catch (e) {}
+        bgmSource.disconnect();
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = bgmBuffer;
+      src.loop = true;
+      src.connect(audioCtx.destination);
+      src.start(0);
+      bgmSource = src;
+      isPlayingBgm = true;
+      if (musicBtn) musicBtn.textContent = "Jeda Lagu";
+      addLog("Lagu diputar lewat Web Audio API (./bgm.mp3).");
     }
 
     function detectFirmwareFromUA() {
@@ -497,20 +523,46 @@
       window.location.href = url;
     }
 
-    if (bgmAudio && musicBtn) {
+    if (musicBtn) {
       musicBtn.addEventListener("click", async () => {
-        if (bgmAudio.paused) {
-          try {
-            await bgmAudio.play();
-            musicBtn.textContent = "Jeda Lagu";
-            addLog("Lagu diputar (./bgm.mp3).");
-          } catch (err) {
-            addLog(`Gagal memutar lagu: ${err.message}`);
+        if (isPlayingBgm) {
+          if (bgmSource) {
+            try { bgmSource.stop(); } catch (e) {}
+            bgmSource.disconnect();
+            bgmSource = null;
           }
-        } else {
-          bgmAudio.pause();
+          isPlayingBgm = false;
           musicBtn.textContent = "Putar Lagu";
           addLog("Lagu dijeda.");
+          return;
+        }
+
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) {
+            addLog("Browser PS4 tidak mendukung AudioContext.");
+            return;
+          }
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === "suspended") {
+            await audioCtx.resume();
+          }
+          if (!bgmBuffer) {
+            addLog("Mengunduh dan men-decode ./bgm.mp3...");
+            const res = await fetch("./bgm.mp3");
+            if (!res.ok) {
+              throw new Error(`HTTP ${res.status}`);
+            }
+            const arrBuf = await res.arrayBuffer();
+            bgmBuffer = await new Promise((resolve, reject) => {
+              audioCtx.decodeAudioData(arrBuf, resolve, reject);
+            });
+          }
+          playDecodedBuffer();
+        } catch (err) {
+          addLog(`Gagal memproses audio di PS4: ${err && err.message ? err.message : err}`);
         }
       });
     }
