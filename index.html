@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LxNoir — PS4 Host (FW 9.00 &amp; G2All FW 9 Kebawah)</title>
+  <title>LxNoir — PS4 WebKit Host</title>
   <style>
     :root {
       --glass-bg: rgba(16, 21, 34, 0.56);
@@ -13,8 +13,6 @@
       --glass-highlight: rgba(255, 255, 255, 0.30);
       --text-main: #f4f7ff;
       --text-muted: #c2cee8;
-      --accent: #4da3ff;
-      --accent-2: #7c6cff;
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
@@ -64,16 +62,10 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.18),
         0 10px 26px rgba(0, 0, 0, 0.32);
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
-    }
-
-    .glass-sub:hover {
-      background: var(--glass-card-hover);
-      border-color: rgba(255, 255, 255, 0.32);
     }
 
     .wrap {
-      max-width: 1220px;
+      max-width: 1120px;
       margin: 26px auto;
       padding: 0 24px 42px;
       display: flex;
@@ -150,7 +142,6 @@
       font-weight: 700;
       background: rgba(255, 255, 255, 0.10);
       border: 1px solid rgba(255, 255, 255, 0.20);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .badge-fw {
@@ -159,48 +150,18 @@
       background: rgba(77, 163, 255, 0.18);
     }
 
-    .status-panel {
+    .panel {
       border-radius: var(--radius-lg);
-      padding: 20px 26px;
+      padding: 22px 26px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 16px;
     }
 
-    .status-label {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-      font-weight: 700;
-    }
-
-    .status-text {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .controls {
+    .fw-picker {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 12px;
-    }
-
-    select.fw-select {
-      padding: 13px 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(12, 16, 28, 0.78);
-      color: var(--text-main);
-      font-size: 1.02rem;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
     }
 
     .btn {
@@ -212,7 +173,6 @@
       font-size: 1.02rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
       transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease;
     }
 
@@ -221,18 +181,11 @@
       border-color: rgba(255, 255, 255, 0.4);
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
+    .btn.active,
     .btn-primary {
-      background: linear-gradient(135deg, rgba(77, 163, 255, 0.74), rgba(124, 108, 255, 0.74));
-      border-color: rgba(165, 212, 255, 0.6);
+      background: linear-gradient(135deg, rgba(77, 163, 255, 0.78), rgba(124, 108, 255, 0.78));
+      border-color: rgba(165, 212, 255, 0.65);
       color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, rgba(77, 163, 255, 0.9), rgba(124, 108, 255, 0.9));
     }
 
     .btn-sm {
@@ -240,80 +193,39 @@
       font-size: 0.94rem;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    @media (max-width: 900px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
+    .selected-box {
+      display: none;
       border-radius: var(--radius-md);
-      padding: 24px;
-      min-height: 190px;
-      display: flex;
+      padding: 20px 22px;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
+      gap: 14px;
     }
 
-    .card-title {
+    .selected-box.show {
+      display: flex;
+    }
+
+    .selected-title {
       font-size: 1.3rem;
       font-weight: 800;
-      margin-bottom: 8px;
     }
 
-    .card-desc {
+    .selected-desc {
       font-size: 1rem;
-      line-height: 1.5;
       color: var(--text-muted);
+      line-height: 1.5;
     }
 
-    .card-foot {
+    .actions {
       display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .pill {
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 7px 13px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #dce8ff;
-    }
-
-    .log-panel {
-      border-radius: var(--radius-lg);
-      padding: 20px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .log-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .log-title {
-      font-size: 1.15rem;
-      font-weight: 800;
     }
 
     .log-box {
-      min-height: 135px;
-      max-height: 250px;
+      min-height: 110px;
+      max-height: 200px;
       overflow-y: auto;
       padding: 14px 18px;
       border-radius: var(--radius-sm);
@@ -340,7 +252,7 @@
         />
         <div>
           <div class="brand-title">LxNoir WebKit Host</div>
-          <div class="brand-sub">PS4 Exploit &amp; GoldHEN Host (FW 9.00 &amp; G2All FW 9 Kebawah)</div>
+          <div class="brand-sub">Repo Host: 900goldhen · 672goldhen · g2all</div>
           <div class="socials">
             <span class="social-tag">IG: @lx.noirr</span>
             <span class="social-tag">TT: @lxnoir_</span>
@@ -349,78 +261,29 @@
       </div>
 
       <div class="badges">
-        <span class="badge badge-fw" id="fwBadge">FW: 9.00</span>
-        <span class="badge">900 + G2All</span>
-        <span class="badge">LxNoir v2.0</span>
+        <span class="badge badge-fw" id="fwBadge">FW: Belum Dipilih</span>
+        <span class="badge">No USB</span>
         <button type="button" class="btn btn-sm" id="reloadBtn">Muat Ulang</button>
       </div>
     </header>
 
-    <section class="status-panel glass">
-      <div>
-        <div class="status-label">Status Sistem</div>
-        <div class="status-text" id="statusText">Siap. FW 9.00 ke 900goldhen, FW 9 kebawah ke g2all.</div>
+    <section class="panel glass">
+      <div class="selected-title">Pilih Firmware</div>
+      <div class="fw-picker">
+        <button type="button" class="btn" data-fw="900">FW 9.00</button>
+        <button type="button" class="btn" data-fw="672">FW 6.72</button>
       </div>
 
-      <div class="controls">
-        <select id="fwSelect" class="fw-select" aria-label="Pilih Firmware PS4">
-          <option value="auto" selected>Otomatis (Deteksi UA)</option>
-          <option value="5.05">FW 5.05 (G2All)</option>
-          <option value="6.72">FW 6.72 (G2All)</option>
-          <option value="7.00">FW 7.00 (G2All)</option>
-          <option value="7.02">FW 7.02 (G2All)</option>
-          <option value="7.55">FW 7.55 (G2All)</option>
-          <option value="9.00">FW 9.00 (900goldhen)</option>
-          <option value="g2all-below-9">FW 9 Kebawah (G2All)</option>
-        </select>
-        <button type="button" class="btn btn-primary" id="exploitBtn">Jalankan Exploit</button>
+      <div class="selected-box glass-sub" id="selectedBox">
+        <div class="selected-title" id="boxTitle"></div>
+        <p class="selected-desc" id="boxDesc"></p>
+        <div class="actions" id="boxActions"></div>
       </div>
     </section>
 
-    <section class="grid">
-      <article class="card glass-sub">
-        <div>
-          <div class="card-title">Exploit FW 9.00</div>
-          <p class="card-desc">
-            Jalur utama PS4 FW 9.00 melalui folder 900goldhen tanpa USB.
-          </p>
-        </div>
-        <div class="card-foot">
-          <span class="pill">900goldhen</span>
-          <button type="button" class="btn btn-sm" id="open900Btn">Buka 9.00</button>
-        </div>
-      </article>
-
-      <article class="card glass-sub">
-        <div>
-          <div class="card-title">G2All (FW 9 Kebawah)</div>
-          <p class="card-desc">
-            Buka host g2all untuk mencoba firmware di bawah atau setara 9.00 (5.05–9.00).
-          </p>
-        </div>
-        <div class="card-foot">
-          <span class="pill">g2all</span>
-          <button type="button" class="btn btn-sm" id="openG2AllBtn">Buka G2All</button>
-        </div>
-      </article>
-
-      <article class="card glass-sub">
-        <div>
-          <div class="card-title">Muat Ulang Host</div>
-          <p class="card-desc">
-            Segarkan halaman WebKit jika tampilan atau status belum berubah.
-          </p>
-        </div>
-        <div class="card-foot">
-          <span class="pill">WebKit</span>
-          <button type="button" class="btn btn-sm" id="refreshBtn">Segarkan</button>
-        </div>
-      </article>
-    </section>
-
-    <section class="log-panel glass">
-      <div class="log-top">
-        <div class="log-title">Log Aktivitas WebKit</div>
+    <section class="panel glass">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div class="selected-title">Log Aktivitas</div>
         <button type="button" class="btn btn-sm" id="clearLogBtn">Bersihkan</button>
       </div>
       <div class="log-box" id="logBox"></div>
@@ -428,19 +291,29 @@
   </main>
 
   <script>
-    const FW_TARGETS = {
-      "5.05": "./g2all/index.html",
-      "6.72": "./g2all/index.html",
-      "7.00": "./g2all/index.html",
-      "7.02": "./g2all/index.html",
-      "7.55": "./g2all/index.html",
-      "9.00": "./900goldhen/index.html",
-      "g2all-below-9": "./g2all/index.html"
+    const FW_DATA = {
+      "900": {
+        label: "FW 9.00",
+        desc: "Jalur FW 9.00 di repo: 900goldhen dan g2all.",
+        paths: [
+          { name: "900goldhen", url: "./900goldhen/index.html", primary: true },
+          { name: "g2all", url: "./g2all/index.html", primary: false }
+        ]
+      },
+      "672": {
+        label: "FW 6.72",
+        desc: "Jalur FW 6.72 di repo: 672goldhen.",
+        paths: [
+          { name: "672goldhen", url: "./672goldhen/index.html", primary: true }
+        ]
+      }
     };
 
     const fwBadge = document.getElementById("fwBadge");
-    const fwSelect = document.getElementById("fwSelect");
-    const statusText = document.getElementById("statusText");
+    const selectedBox = document.getElementById("selectedBox");
+    const boxTitle = document.getElementById("boxTitle");
+    const boxDesc = document.getElementById("boxDesc");
+    const boxActions = document.getElementById("boxActions");
     const logBox = document.getElementById("logBox");
 
     function nowTime() {
@@ -452,59 +325,41 @@
       logBox.scrollTop = logBox.scrollHeight;
     }
 
-    function detectFirmwareFromUA() {
-      const ua = navigator.userAgent || "";
-      const match = ua.match(/PlayStation 4[\/ ](\d+\.\d+)/i);
-      if (match && match[1]) {
-        return match[1];
-      }
-      return "9.00";
+    function selectFW(fw) {
+      const data = FW_DATA[fw];
+      if (!data) return;
+
+      document.querySelectorAll("[data-fw]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-fw") === fw);
+      });
+
+      fwBadge.textContent = `FW: ${data.label}`;
+      boxTitle.textContent = data.label;
+      boxDesc.textContent = data.desc;
+      boxActions.innerHTML = "";
+
+      data.paths.forEach((item) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = item.primary ? "btn btn-primary" : "btn";
+        b.textContent = `Buka ${item.name}`;
+        b.addEventListener("click", () => {
+          addLog(`Membuka ${item.name} (${item.url})`);
+          window.location.href = item.url;
+        });
+        boxActions.appendChild(b);
+      });
+
+      selectedBox.classList.add("show");
+      addLog(`Firmware dipilih: ${data.label}`);
     }
 
-    function getSelectedFW() {
-      if (fwSelect.value === "auto") {
-        return detectFirmwareFromUA();
-      }
-      return fwSelect.value;
-    }
-
-    function resolveTarget(fw) {
-      if (FW_TARGETS[fw]) {
-        return FW_TARGETS[fw];
-      }
-      const num = parseFloat(fw);
-      if (!Number.isNaN(num) && num < 9.0) {
-        return "./g2all/index.html";
-      }
-      return "./900goldhen/index.html";
-    }
-
-    function syncFW(announce = false) {
-      const fw = getSelectedFW();
-      const label = fw === "g2all-below-9" ? "FW <= 9.00 (G2All)" : fw;
-      fwBadge.textContent = `FW: ${label}`;
-      statusText.textContent = `Siap. Target aktif: ${label}.`;
-      if (announce) {
-        addLog(`Firmware dipilih: ${label}`);
-      }
-      return fw;
-    }
-
-    function launchTarget(path, label) {
-      statusText.textContent = `Membuka ${label}...`;
-      addLog(`Mengarahkan ke ${path}`);
-      window.location.href = path;
-    }
-
-    fwSelect.addEventListener("change", () => syncFW(true));
+    document.querySelectorAll("[data-fw]").forEach((btn) => {
+      btn.addEventListener("click", () => selectFW(btn.getAttribute("data-fw")));
+    });
 
     document.getElementById("reloadBtn").addEventListener("click", () => {
       addLog("Memuat ulang halaman...");
-      location.reload();
-    });
-
-    document.getElementById("refreshBtn").addEventListener("click", () => {
-      addLog("Menyegarkan halaman...");
       location.reload();
     });
 
@@ -512,22 +367,7 @@
       logBox.textContent = "";
     });
 
-    document.getElementById("exploitBtn").addEventListener("click", () => {
-      const fw = syncFW(false);
-      const target = resolveTarget(fw);
-      launchTarget(target, fw === "g2all-below-9" ? "G2All (FW 9 Kebawah)" : `FW ${fw}`);
-    });
-
-    document.getElementById("open900Btn").addEventListener("click", () => {
-      launchTarget("./900goldhen/index.html", "FW 9.00 (900goldhen)");
-    });
-
-    document.getElementById("openG2AllBtn").addEventListener("click", () => {
-      launchTarget("./g2all/index.html", "G2All (FW 9 Kebawah)");
-    });
-
-    addLog(`User-Agent terdeteksi: ${navigator.userAgent}`);
-    syncFW(true);
+    addLog("Pilih FW 9.00 atau FW 6.72.");
   </script>
 </body>
 </html>
