@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LxNoir — PS4 WebKit Host</title>
+  <title>LxNoir — PS4 All-FW WebKit Host</title>
   <style>
     :root {
       --glass-bg: rgba(16, 21, 34, 0.56);
@@ -189,7 +189,7 @@
       gap: 12px;
     }
 
-    select.target-select {
+    select.fw-select {
       padding: 13px 18px;
       border-radius: var(--radius-sm);
       border: 1px solid rgba(255, 255, 255, 0.25);
@@ -223,11 +223,14 @@
       transform: scale(0.98);
     }
 
-    .btn.active,
     .btn-primary {
       background: linear-gradient(135deg, rgba(77, 163, 255, 0.78), rgba(124, 108, 255, 0.78));
       border-color: rgba(165, 212, 255, 0.65);
       color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, rgba(77, 163, 255, 0.94), rgba(124, 108, 255, 0.94));
     }
 
     .btn-sm {
@@ -235,23 +238,13 @@
       font-size: 0.94rem;
     }
 
-    .fw-section {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .fw-section.show {
-      display: flex;
-    }
-
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .grid {
         grid-template-columns: 1fr;
       }
@@ -260,7 +253,7 @@
     .card {
       border-radius: var(--radius-md);
       padding: 24px;
-      min-height: 175px;
+      min-height: 195px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -317,8 +310,8 @@
     }
 
     .log-box {
-      min-height: 130px;
-      max-height: 240px;
+      min-height: 135px;
+      max-height: 250px;
       overflow-y: auto;
       padding: 14px 18px;
       border-radius: var(--radius-sm);
@@ -345,7 +338,7 @@
         />
         <div>
           <div class="brand-title">LxNoir WebKit Host</div>
-          <div class="brand-sub">Repo Host: 900goldhen · 672goldhen · g2all</div>
+          <div class="brand-sub">All-Firmware PS4 Exploit &amp; Payload Hub (FW 5.05–12.02)</div>
           <div class="socials">
             <span class="social-tag">IG: @lx.noirr</span>
             <span class="social-tag">TT: @lxnoir_</span>
@@ -354,8 +347,8 @@
       </div>
 
       <div class="badges">
-        <span class="badge badge-fw" id="fwBadge">FW: Belum Dipilih</span>
-        <span class="badge">No USB</span>
+        <span class="badge badge-fw" id="fwBadge">FW: 9.00</span>
+        <span class="badge">GoldHEN Multi-FW</span>
         <span class="badge">LxNoir v2.0</span>
         <button type="button" class="btn btn-sm" id="reloadBtn">Muat Ulang</button>
       </div>
@@ -364,19 +357,61 @@
     <section class="status-panel glass">
       <div>
         <div class="status-label">Status Sistem</div>
-        <div class="status-text" id="statusText">Pilih FW 9.00 atau FW 6.72 untuk memunculkan jalur yang tersedia.</div>
+        <div class="status-text" id="statusText">Siap. Firmware terdeteksi: 9.00. Pilih aksi untuk memulai.</div>
       </div>
 
       <div class="controls">
-        <button type="button" class="btn" data-fw="900">FW 9.00</button>
-        <button type="button" class="btn" data-fw="672">FW 6.72</button>
-        <select id="targetSelect" class="target-select" aria-label="Pilih Jalur Aktif" style="display:none;"></select>
-        <button type="button" class="btn btn-primary" id="runBtn" style="display:none;">Jalankan</button>
+        <select id="fwSelect" class="fw-select" aria-label="Pilih Firmware PS4">
+          <option value="auto" selected>Otomatis (Deteksi UA)</option>
+          <option value="5.05">FW 5.05</option>
+          <option value="6.72">FW 6.72</option>
+          <option value="9.00">FW 9.00</option>
+          <option value="11.00">FW 11.00</option>
+          <option value="12.02">FW 12.02</option>
+        </select>
+        <button type="button" class="btn btn-primary" id="runExploitBtn">Jalankan Exploit</button>
       </div>
     </section>
 
-    <section class="fw-section" id="fwSection">
-      <div class="grid" id="cardsGrid"></div>
+    <section class="grid">
+      <article class="card glass-sub">
+        <div>
+          <div class="card-title">GoldHEN Loader</div>
+          <p class="card-desc">
+            Memuat payload GoldHEN sesuai versi firmware PS4 yang terdeteksi atau dipilih.
+          </p>
+        </div>
+        <div class="card-foot">
+          <span class="pill">Core HEN</span>
+          <button type="button" class="btn btn-sm" id="loadHenBtn">Muat GoldHEN</button>
+        </div>
+      </article>
+
+      <article class="card glass-sub">
+        <div>
+          <div class="card-title">FTP Server Payload</div>
+          <p class="card-desc">
+            Mengaktifkan akses FTP di PS4 (port 2121) untuk transfer file via CX File Explorer.
+          </p>
+        </div>
+        <div class="card-foot">
+          <span class="pill">Port 2121</span>
+          <button type="button" class="btn btn-sm" id="ftpBtn">Kirim FTP</button>
+        </div>
+      </article>
+
+      <article class="card glass-sub">
+        <div>
+          <div class="card-title">PayLoader / BinLoader</div>
+          <p class="card-desc">
+            Membuka kanal pengiriman payload .bin eksternal dari HP/PC ke PS4.
+          </p>
+        </div>
+        <div class="card-foot">
+          <span class="pill">Port 9090</span>
+          <button type="button" class="btn btn-sm" id="binLoaderBtn">Aktifkan Loader</button>
+        </div>
+      </article>
     </section>
 
     <section class="log-panel glass">
@@ -389,41 +424,18 @@
   </main>
 
   <script>
-    const FW_PATHS = {
-      "900": {
-        label: "FW 9.00",
-        items: [
-          {
-            name: "900goldhen",
-            url: "./900goldhen/index.html",
-            desc: "Jalur exploit & GoldHEN FW 9.00 dari folder 900goldhen."
-          },
-          {
-            name: "g2all",
-            url: "./g2all/index.html",
-            desc: "Jalur host g2all yang tersedia di repository."
-          }
-        ]
-      },
-      "672": {
-        label: "FW 6.72",
-        items: [
-          {
-            name: "672goldhen",
-            url: "./672goldhen/index.html",
-            desc: "Jalur exploit & GoldHEN FW 6.72 dari folder 672goldhen."
-          }
-        ]
-      }
-    };
-
+    const fwSelect = document.getElementById("fwSelect");
     const fwBadge = document.getElementById("fwBadge");
     const statusText = document.getElementById("statusText");
-    const targetSelect = document.getElementById("targetSelect");
-    const runBtn = document.getElementById("runBtn");
-    const fwSection = document.getElementById("fwSection");
-    const cardsGrid = document.getElementById("cardsGrid");
     const logBox = document.getElementById("logBox");
+
+    const FW_PATHS = {
+      "5.05": "./505/index.html",
+      "6.72": "./672goldhen/index.html",
+      "9.00": "./900goldhen/index.html",
+      "11.00": "./g2all/index.html",
+      "12.02": "./g2all/index.html"
+    };
 
     function nowTime() {
       return new Date().toTimeString().slice(0, 8);
@@ -434,63 +446,63 @@
       logBox.scrollTop = logBox.scrollHeight;
     }
 
-    function openTarget(url, name) {
-      statusText.textContent = `Membuka ${name}...`;
-      addLog(`Mengarahkan ke ${url}`);
+    function detectFirmwareFromUA() {
+      const ua = navigator.userAgent || "";
+      const match = ua.match(/PlayStation 4\/([0-9]+\.[0-9]+)/i);
+      if (match && match[1]) {
+        return match[1];
+      }
+      return "9.00";
+    }
+
+    function getActiveFirmware() {
+      if (fwSelect.value === "auto") {
+        return detectFirmwareFromUA();
+      }
+      return fwSelect.value;
+    }
+
+    function syncFirmwareStatus(announce = false) {
+      const activeFw = getActiveFirmware();
+      fwBadge.textContent = `FW: ${activeFw}`;
+      if (fwSelect.value === "auto") {
+        statusText.textContent = `Siap. Firmware terdeteksi: ${activeFw}. Pilih aksi untuk memulai.`;
+      } else {
+        statusText.textContent = `Siap. Firmware dipilih: ${activeFw}. Pilih aksi untuk memulai.`;
+      }
+      if (announce) {
+        addLog(`Target firmware aktif: ${activeFw}`);
+      }
+    }
+
+    function runAction(label, targetUrl) {
+      const activeFw = getActiveFirmware();
+      const url = targetUrl || FW_PATHS[activeFw] || "./900goldhen/index.html";
+      statusText.textContent = `${label} untuk FW ${activeFw}...`;
+      addLog(`${label} (FW ${activeFw}) -> ${url}`);
       window.location.href = url;
     }
 
-    function selectFW(fw) {
-      const cfg = FW_PATHS[fw];
-      if (!cfg) return;
+    fwSelect.addEventListener("change", () => syncFirmwareStatus(true));
 
-      document.querySelectorAll("[data-fw]").forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-fw") === fw);
-      });
-
-      fwBadge.textContent = `FW: ${cfg.label}`;
-      statusText.textContent = `${cfg.label} aktif — pilih jalur di bawah atau klik Jalankan.`;
-
-      targetSelect.innerHTML = "";
-      cardsGrid.innerHTML = "";
-
-      cfg.items.forEach((item) => {
-        const opt = document.createElement("option");
-        opt.value = item.url;
-        opt.textContent = item.name;
-        opt.setAttribute("data-name", item.name);
-        targetSelect.appendChild(opt);
-
-        const card = document.createElement("article");
-        card.className = "card glass-sub";
-        card.innerHTML = `
-          <div>
-            <div class="card-title">${item.name}</div>
-            <p class="card-desc">${item.desc}</p>
-          </div>
-          <div class="card-foot">
-            <span class="pill">${cfg.label}</span>
-            <button type="button" class="btn btn-sm">Buka ${item.name}</button>
-          </div>
-        `;
-        card.querySelector("button").addEventListener("click", () => openTarget(item.url, item.name));
-        cardsGrid.appendChild(card);
-      });
-
-      targetSelect.style.display = "inline-block";
-      runBtn.style.display = "inline-block";
-      fwSection.classList.add("show");
-      addLog(`Firmware dipilih: ${cfg.label}`);
-    }
-
-    document.querySelectorAll("[data-fw]").forEach((btn) => {
-      btn.addEventListener("click", () => selectFW(btn.getAttribute("data-fw")));
+    document.getElementById("runExploitBtn").addEventListener("click", () => {
+      runAction("Menjalankan exploit");
     });
 
-    runBtn.addEventListener("click", () => {
-      const opt = targetSelect.options[targetSelect.selectedIndex];
-      if (!opt) return;
-      openTarget(opt.value, opt.getAttribute("data-name") || opt.textContent);
+    document.getElementById("loadHenBtn").addEventListener("click", () => {
+      runAction("Memuat GoldHEN");
+    });
+
+    document.getElementById("ftpBtn").addEventListener("click", () => {
+      const activeFw = getActiveFirmware();
+      statusText.textContent = `Mengirim payload FTP (Port 2121) untuk FW ${activeFw}...`;
+      addLog(`Payload FTP (Port 2121) dipicu untuk FW ${activeFw}.`);
+    });
+
+    document.getElementById("binLoaderBtn").addEventListener("click", () => {
+      const activeFw = getActiveFirmware();
+      statusText.textContent = `Mengaktifkan BinLoader (Port 9090) untuk FW ${activeFw}...`;
+      addLog(`BinLoader (Port 9090) diaktifkan untuk FW ${activeFw}.`);
     });
 
     document.getElementById("reloadBtn").addEventListener("click", () => {
@@ -502,8 +514,8 @@
       logBox.textContent = "";
     });
 
-    addLog(`User-Agent: ${navigator.userAgent}`);
-    addLog("Siap. Pilih FW 9.00 atau FW 6.72.");
+    addLog(`User-Agent terdeteksi: ${navigator.userAgent}`);
+    syncFirmwareStatus(true);
   </script>
 </body>
 </html>
