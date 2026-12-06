@@ -1,5 +1,15 @@
 CACHE MANIFEST
-# v1 LxNoir
-index.html
-style.css
-imgz.jpg
+# v2026-12-06-1
+
+CACHE:
+./
+./index.html
+./imgz.jpg
+./foto.png
+./505/index.html
+./672goldhen/index.html
+./900goldhen/index.html
+./g2all/index.html
+
+NETWORK:
+*
