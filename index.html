@@ -1,29 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>PS4 Exploit Host by LxNoir</title>
+<meta charset="UTF-8">
+<title>LxNoir — PS4 9.00 GoldHEN</title>
 <link rel="stylesheet" href="style.css">
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+  }
+  .loader-card {
+    background: rgba(10, 10, 14, 0.68);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    padding: 44px 56px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    max-width: 480px;
+    width: 85%;
+  }
+  .brand {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #ffffff;
+    margin: 0 0 6px 0;
+    text-transform: uppercase;
+  }
+  .sub {
+    font-size: 14px;
+    color: #a1a1aa;
+    letter-spacing: 1px;
+    margin: 0 0 32px 0;
+  }
+  .spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    margin: 0 auto 24px auto;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  #status {
+    font-size: 17px;
+    color: #f4f4f5;
+    margin: 0 0 24px 0;
+    font-weight: 500;
+  }
+  .footer-tag {
+    font-size: 12px;
+    color: #71717a;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 16px;
+    margin: 0;
+  }
+</style>
 </head>
 <body>
-<script>
-var histlength = history.length;
-history.go(-histlength);
-</script>
-<h1 id="msgs">PS4 Exploit Host by LxNoir</h1>
-<hr>
-<br>
-<div id="menu">
-<h1 style="font-size: 18px; color: #f4f4f5;">Select Your Firmware</h1>
-<button class="btn btn-multi" onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by LxNoir'" onclick="location.replace('g2all/index.html')"> GoldHEN Multi FW </button>
-<button class="btn" onmouseover="msgs.innerHTML='PS4 5.05 FW Host v2.5'" onmouseout="msgs.innerHTML='PS4 Exploit Host by LxNoir'" onclick="location.replace('505/index.html')"> 5.05 FW v2.5 </button>
-<a href="672goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW GoldHEN Host'" onmouseout="msgs.innerHTML='PS4 Exploit Host by LxNoir'"> 6.72 FW GoldHEN </button></a>
-<a href="672/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW Host v3.0'" onmouseout="msgs.innerHTML='PS4 Exploit Host by LxNoir'"> 6.72 FW v3.0 </button></a>
-<br>
-<a href="900goldhen/index.html"><button class="btn btn-onln" onmouseover="msgs.innerHTML='PS4 9.00 FW GoldHEN Host - (Auto No-USB)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by LxNoir'"> 9.00 FW GoldHEN </button></a>
-<a href="900v3/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW Host v3.0'" onmouseout="msgs.innerHTML='PS4 Exploit Host by LxNoir'"> 9.00 FW v3.0 </button></a> 
-<a href="1400gold/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 OFFLINE 14.00'" onmouseout="msgs.innerHTML='PS4 Exploit Host by LxNoir'"> 14.00 GoldHEN </button></a>
-<a href="sploitgoldhen-1402/index.html"><button class="btn btn-multi" onmouseover="msgs.innerHTML='PS4 ONLINE 14.02'" onmouseout="msgs.innerHTML='PS4 Exploit Host by LxNoir'"> 14.02 GoldHEN </button></a>  
-<h1 style="margin-top: 78px; font-size: 16px;">Host by <span style="color: #ffffff;">LxNoir</span> | WebKit by:<a href="https://x.com/lf_za1" style="color: #369e52; margin-left: 8px; margin-right: 8px;">@Zaid Alamri</a>&amp;<a href="https://www.youtube.com/@RSPxAndrew2007x" style="color: #f31414; margin-left: 8px; margin-right: 8px;">@Andrew2007</a></h1>
-</div>
+  <div class="loader-card">
+    <h1 class="brand">LxNoir</h1>
+    <p class="sub">PS4 FIRMWARE 9.00 • NO-USB</p>
+    <div class="spinner"></div>
+    <p id="status">Initializing GoldHEN Environment...</p>
+    <p class="footer-tag">Private WebKit Host • GoldHEN v2.4b18.14</p>
+  </div>
+
+  <script>
+    setTimeout(function() {
+      document.getElementById("status").innerHTML = "Loading GoldHEN Payload...";
+    }, 900);
+    setTimeout(function() {
+      window.location.replace("g2all/index.html");
+    }, 1800);
+  </script>
 </body>
 </html>
