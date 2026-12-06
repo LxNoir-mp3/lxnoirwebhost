@@ -1,0 +1,132 @@
+html {
+    background-image: url('imgz.jpg');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-color: #09090b;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+    text-align: center;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+a {
+    text-decoration: none;
+}
+
+#progress, #menu {
+    display: block;
+}
+
+#crypto, #tools, #lnx, #mods {
+    display: none;
+}
+
+/* Efek Dasar Hitam Liquid Glass */
+.btn {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(15, 15, 18, 0.78) 45%, rgba(0, 0, 0, 0.90) 100%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #f4f4f5;
+    width: 227px;
+    height: 46px;
+    padding-bottom: 3px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 8px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.30), 0 6px 16px rgba(0, 0, 0, 0.75);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+/* Efek saat tombol disorot kursor / D-Pad PS4 */
+.btn:hover, .btn:focus {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, rgba(35, 35, 42, 0.85) 50%, rgba(10, 10, 12, 0.95) 100%);
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 0 15px rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    outline: none;
+}
+
+/* GoldHEN / Tombol Utama (Kaca Hitam + Kilau Hijau Tipis) */
+.btn-onln {
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.22) 0%, rgba(10, 20, 16, 0.82) 50%, rgba(0, 0, 0, 0.92) 100%);
+    border-color: rgba(52, 211, 153, 0.35);
+    border-top-color: rgba(110, 231, 183, 0.55);
+}
+
+.btn-onln:hover, .btn-onln:focus {
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.40) 0%, rgba(12, 32, 24, 0.88) 50%, rgba(0, 0, 0, 0.95) 100%);
+    border-color: #34d399;
+    box-shadow: inset 0 1px 2px rgba(167, 243, 208, 0.6), 0 0 15px rgba(16, 185, 129, 0.45);
+}
+
+/* Toolbox / Sistem (Kaca Hitam + Kilau Merah Tipis) */
+.btn-toolbox {
+    background: linear-gradient(145deg, rgba(239, 68, 68, 0.22) 0%, rgba(24, 10, 10, 0.82) 50%, rgba(0, 0, 0, 0.92) 100%);
+    border-color: rgba(248, 113, 113, 0.35);
+    border-top-color: rgba(252, 165, 165, 0.55);
+}
+
+.btn-toolbox:hover, .btn-toolbox:focus {
+    background: linear-gradient(145deg, rgba(239, 68, 68, 0.40) 0%, rgba(38, 12, 12, 0.88) 50%, rgba(0, 0, 0, 0.95) 100%);
+    border-color: #f87171;
+    box-shadow: inset 0 1px 2px rgba(254, 202, 202, 0.6), 0 0 15px rgba(239, 68, 68, 0.45);
+}
+
+/* Kategori / Multi-Menu (Kaca Hitam + Kilau Emas/Amber Tipis) */
+.btn-multi {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.22) 0%, rgba(24, 18, 8, 0.82) 50%, rgba(0, 0, 0, 0.92) 100%);
+    border-color: rgba(251, 191, 36, 0.35);
+    border-top-color: rgba(253, 230, 138, 0.55);
+}
+
+.btn-multi:hover, .btn-multi:focus {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.40) 0%, rgba(38, 28, 10, 0.88) 50%, rgba(0, 0, 0, 0.95) 100%);
+    border-color: #fbbf24;
+    box-shadow: inset 0 1px 2px rgba(254, 243, 199, 0.6), 0 0 15px rgba(245, 158, 11, 0.45);
+}
+
+/* Bar Kredit Bawah (Liquid Glass Bar) */
+#credits {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(8, 8, 10, 0.88) 100%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    padding: 10px;
+    font-size: 13px;
+    text-align: center;
+    color: #d4d4d8;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.8);
+    z-index: 999;
+}
+
+#credits a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+#credits a:hover {
+    color: #a1a1aa;
+    text-decoration: underline;
+}
