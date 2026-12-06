@@ -1,11 +1,12 @@
 CACHE MANIFEST
-# v2026-12-06-1
+# v2.1 - LxNoir WebKit Host with bgm.mp3
 
 CACHE:
-./
 ./index.html
+./style.css
 ./imgz.jpg
 ./foto.png
+./bgm.mp3
 ./505/index.html
 ./672goldhen/index.html
 ./900goldhen/index.html
