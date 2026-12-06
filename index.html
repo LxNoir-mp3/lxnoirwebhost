@@ -6,7 +6,7 @@
   <title>LxNoir — PS4 All-FW WebKit Host</title>
   <style>
     :root {
-      --glass-bg: rgba(16, 21, 34, 0.58);
+      --glass-bg: rgba(16, 21, 34, 0.56);
       --glass-card: rgba(255, 255, 255, 0.09);
       --glass-card-hover: rgba(255, 255, 255, 0.15);
       --glass-border: rgba(255, 255, 255, 0.20);
@@ -26,39 +26,24 @@
       padding: 0;
     }
 
-    html, body {
+    html {
       min-height: 100%;
+      background-color: #090d16;
+    }
+
+    body {
+      min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 18px;
       color: var(--text-main);
       background-color: #090d16;
+      background-image:
+        linear-gradient(180deg, rgba(7, 10, 18, 0.48) 0%, rgba(7, 10, 18, 0.68) 100%),
+        url('./imgz.jpg');
+      background-size: cover, cover;
+      background-position: center center, center center;
+      background-repeat: no-repeat, no-repeat;
       overflow-x: hidden;
-    }
-
-    .wallpaper-layer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
-      background-image: url('./imgz.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-    }
-
-    .wallpaper-scrim {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(77, 163, 255, 0.22), transparent 42%),
-        radial-gradient(circle at 82% 85%, rgba(124, 108, 255, 0.22), transparent 45%),
-        linear-gradient(180deg, rgba(7, 10, 18, 0.56) 0%, rgba(7, 10, 18, 0.72) 100%);
     }
 
     .glass {
@@ -331,9 +316,6 @@
   </style>
 </head>
 <body>
-  <div class="wallpaper-layer" aria-hidden="true"></div>
-  <div class="wallpaper-scrim" aria-hidden="true"></div>
-
   <main class="wrap">
     <header class="header glass">
       <div class="brand">
