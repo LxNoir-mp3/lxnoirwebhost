@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" manifest="900.manifest">
 <head>
 <meta charset="UTF-8">
 <title>PS4 9.00 GoldHEN Host by LxNoir</title>
@@ -84,6 +84,24 @@ window.addEventListener("unhandledrejection", function(e) {
     document.getElementById("msgs").innerHTML = "File kurang: " + (e.reason && e.reason.message ? e.reason.message : e.reason);
 });
 
+if (window.applicationCache) {
+    window.applicationCache.addEventListener("downloading", function() {
+        document.getElementById("msgs").innerHTML = "Menyimpan Offline Cache...";
+    });
+    window.applicationCache.addEventListener("progress", function(e) {
+        if (e.lengthComputable) {
+            var pct = Math.round((e.loaded / e.total) * 100);
+            document.getElementById("msgs").innerHTML = "Installing Offline Cache: " + pct + "%";
+        }
+    });
+    window.applicationCache.addEventListener("cached", function() {
+        document.getElementById("msgs").innerHTML = "Offline Cache Selesai! Tutup & Buka Ulang Browser.";
+    });
+    window.applicationCache.addEventListener("error", function() {
+        document.getElementById("msgs").innerHTML = "Gagal Cache! Cek daftar file di 900.manifest.";
+    });
+}
+
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
 var isPS4 = match !== null;
@@ -93,7 +111,6 @@ var fwNum = parseFloat(fwVersion);
 if (!isPS4) {
     document.getElementById("msgs").innerHTML = "Only for PS4 Firmware 9.00 (Detected: " + fwVersion + ")";
 } else if (fwNum >= 9.00 && fwNum <= 9.60) {
-    document.getElementById("msgs").innerHTML = "Running PSFree 9.00 Exploit...";
     var script = document.createElement('script');
     script.type = 'module';
     script.src = "900/alert.js";
@@ -105,3 +122,5 @@ if (!isPS4) {
     document.getElementById("msgs").innerHTML = 'Unsupported Firmware: <span style="color: #f87171;">' + fwVersion + '</span>';
 }
 </script>
+</body>
+</html>
