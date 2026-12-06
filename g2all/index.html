@@ -77,11 +77,31 @@
   </div>
 
 <script>
+window.addEventListener("error", function(e) {
+    document.getElementById("msgs").innerHTML = "Error: " + (e.message || "Script gagal dimuat");
+});
+window.addEventListener("unhandledrejection", function(e) {
+    document.getElementById("msgs").innerHTML = "File kurang: " + (e.reason && e.reason.message ? e.reason.message : e.reason);
+});
+
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
 var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
-function onScriptError() {
-    document.getElementById("msgs").
+if (!isPS4) {
+    document.getElementById("msgs").innerHTML = "Only for PS4 Firmware 9.00 (Detected: " + fwVersion + ")";
+} else if (fwNum >= 9.00 && fwNum <= 9.60) {
+    document.getElementById("msgs").innerHTML = "Running PSFree 9.00 Exploit...";
+    var script = document.createElement('script');
+    script.type = 'module';
+    script.src = "900/alert.js";
+    script.onerror = function() {
+        document.getElementById("msgs").innerHTML = "900/alert.js tidak ditemukan!";
+    };
+    document.head.appendChild(script);
+} else {
+    document.getElementById("msgs").innerHTML = 'Unsupported Firmware: <span style="color: #f87171;">' + fwVersion + '</span>';
+}
+</script>
