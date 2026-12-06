@@ -327,6 +327,8 @@
   </style>
 </head>
 <body>
+  <audio id="bgmAudio" src="./bgm.mp3" loop preload="none"></audio>
+
   <main class="wrap">
     <header class="header glass">
       <div class="brand">
@@ -350,6 +352,7 @@
         <span class="badge badge-fw" id="fwBadge">FW: 9.00</span>
         <span class="badge">GoldHEN Multi-FW</span>
         <span class="badge">LxNoir v2.0</span>
+        <button type="button" class="btn btn-sm" id="musicBtn">Putar Lagu</button>
         <button type="button" class="btn btn-sm" id="reloadBtn">Muat Ulang</button>
       </div>
     </header>
@@ -428,6 +431,8 @@
     const fwBadge = document.getElementById("fwBadge");
     const statusText = document.getElementById("statusText");
     const logBox = document.getElementById("logBox");
+    const bgmAudio = document.getElementById("bgmAudio");
+    const musicBtn = document.getElementById("musicBtn");
 
     const FW_PATHS = {
       "5.05": "./505/index.html",
@@ -444,6 +449,14 @@
     function addLog(msg) {
       logBox.textContent += `[${nowTime()}] ${msg}\n`;
       logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function stopMusicForExploit() {
+      if (bgmAudio && !bgmAudio.paused) {
+        bgmAudio.pause();
+        if (musicBtn) musicBtn.textContent = "Putar Lagu";
+        addLog("Musik dijeda otomatis sebelum menjalankan exploit.");
+      }
     }
 
     function detectFirmwareFromUA() {
@@ -476,11 +489,30 @@
     }
 
     function runAction(label, targetUrl) {
+      stopMusicForExploit();
       const activeFw = getActiveFirmware();
       const url = targetUrl || FW_PATHS[activeFw] || "./900goldhen/index.html";
       statusText.textContent = `${label} untuk FW ${activeFw}...`;
       addLog(`${label} (FW ${activeFw}) -> ${url}`);
       window.location.href = url;
+    }
+
+    if (bgmAudio && musicBtn) {
+      musicBtn.addEventListener("click", async () => {
+        if (bgmAudio.paused) {
+          try {
+            await bgmAudio.play();
+            musicBtn.textContent = "Jeda Lagu";
+            addLog("Lagu diputar (./bgm.mp3).");
+          } catch (err) {
+            addLog(`Gagal memutar lagu: ${err.message}`);
+          }
+        } else {
+          bgmAudio.pause();
+          musicBtn.textContent = "Putar Lagu";
+          addLog("Lagu dijeda.");
+        }
+      });
     }
 
     fwSelect.addEventListener("change", () => syncFirmwareStatus(true));
