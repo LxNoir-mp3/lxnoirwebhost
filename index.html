@@ -350,7 +350,6 @@
         <span class="badge badge-fw" id="fwBadge">FW: 9.00</span>
         <span class="badge">GoldHEN Multi-FW</span>
         <span class="badge">LxNoir v2.0</span>
-        <button type="button" class="btn btn-sm" id="musicBtn">Putar Lagu</button>
         <button type="button" class="btn btn-sm" id="reloadBtn">Muat Ulang</button>
       </div>
     </header>
@@ -390,27 +389,27 @@
 
       <article class="card glass-sub">
         <div>
-          <div class="card-title">FTP Server Payload</div>
+          <div class="card-title">Offline Cache Manager</div>
           <p class="card-desc">
-            Mengaktifkan akses FTP di PS4 (port 2121) untuk transfer file via CX File Explorer.
+            Memeriksa dan memperbarui penyimpanan offline WebKit agar host tetap jalan tanpa internet.
           </p>
         </div>
         <div class="card-foot">
-          <span class="pill">Port 2121</span>
-          <button type="button" class="btn btn-sm" id="ftpBtn">Kirim FTP</button>
+          <span class="pill" id="cachePill">Cek Cache</span>
+          <button type="button" class="btn btn-sm" id="cacheBtn">Perbarui Cache</button>
         </div>
       </article>
 
       <article class="card glass-sub">
         <div>
-          <div class="card-title">PayLoader / BinLoader</div>
+          <div class="card-title">DNS Update Blocker</div>
           <p class="card-desc">
-            Membuka kanal pengiriman payload .bin eksternal dari HP/PC ke PS4.
+            Menampilkan konfigurasi Al-Azif DNS untuk memblokir server update sistem Sony PS4.
           </p>
         </div>
         <div class="card-foot">
-          <span class="pill">Port 9090</span>
-          <button type="button" class="btn btn-sm" id="binLoaderBtn">Aktifkan Loader</button>
+          <span class="pill">Al-Azif DNS</span>
+          <button type="button" class="btn btn-sm" id="dnsBtn">Lihat DNS</button>
         </div>
       </article>
     </section>
@@ -429,7 +428,7 @@
     const fwBadge = document.getElementById("fwBadge");
     const statusText = document.getElementById("statusText");
     const logBox = document.getElementById("logBox");
-    const musicBtn = document.getElementById("musicBtn");
+    const cachePill = document.getElementById("cachePill");
 
     const FW_PATHS = {
       "5.05": "./505/index.html",
@@ -439,11 +438,6 @@
       "12.02": "./g2all/index.html"
     };
 
-    let audioCtx = null;
-    let bgmBuffer = null;
-    let bgmSource = null;
-    let isPlayingBgm = false;
-
     function nowTime() {
       return new Date().toTimeString().slice(0, 8);
     }
@@ -451,38 +445,6 @@
     function addLog(msg) {
       logBox.textContent += `[${nowTime()}] ${msg}\n`;
       logBox.scrollTop = logBox.scrollHeight;
-    }
-
-    function stopMusicForExploit() {
-      if (bgmSource) {
-        try {
-          bgmSource.stop();
-        } catch (e) {}
-        bgmSource.disconnect();
-        bgmSource = null;
-      }
-      if (isPlayingBgm) {
-        isPlayingBgm = false;
-        if (musicBtn) musicBtn.textContent = "Putar Lagu";
-        addLog("Musik dihentikan otomatis sebelum menjalankan exploit.");
-      }
-    }
-
-    function playDecodedBuffer() {
-      if (!audioCtx || !bgmBuffer) return;
-      if (bgmSource) {
-        try { bgmSource.stop(); } catch (e) {}
-        bgmSource.disconnect();
-      }
-      const src = audioCtx.createBufferSource();
-      src.buffer = bgmBuffer;
-      src.loop = true;
-      src.connect(audioCtx.destination);
-      src.start(0);
-      bgmSource = src;
-      isPlayingBgm = true;
-      if (musicBtn) musicBtn.textContent = "Jeda Lagu";
-      addLog("Lagu diputar lewat Web Audio API (./bgm.mp3).");
     }
 
     function detectFirmwareFromUA() {
@@ -515,7 +477,6 @@
     }
 
     function runAction(label, targetUrl) {
-      stopMusicForExploit();
       const activeFw = getActiveFirmware();
       const url = targetUrl || FW_PATHS[activeFw] || "./900goldhen/index.html";
       statusText.textContent = `${label} untuk FW ${activeFw}...`;
@@ -523,47 +484,58 @@
       window.location.href = url;
     }
 
-    if (musicBtn) {
-      musicBtn.addEventListener("click", async () => {
-        if (isPlayingBgm) {
-          if (bgmSource) {
-            try { bgmSource.stop(); } catch (e) {}
-            bgmSource.disconnect();
-            bgmSource = null;
-          }
-          isPlayingBgm = false;
-          musicBtn.textContent = "Putar Lagu";
-          addLog("Lagu dijeda.");
-          return;
-        }
+    function initAppCacheMonitor() {
+      const appCache = window.applicationCache;
+      if (!appCache) {
+        if (cachePill) cachePill.textContent = "Tanpa Manifest";
+        return;
+      }
 
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) {
-            addLog("Browser PS4 tidak mendukung AudioContext.");
-            return;
-          }
-          if (!audioCtx) {
-            audioCtx = new AudioContextClass();
-          }
-          if (audioCtx.state === "suspended") {
-            await audioCtx.resume();
-          }
-          if (!bgmBuffer) {
-            addLog("Mengunduh dan men-decode ./bgm.mp3...");
-            const res = await fetch("./bgm.mp3");
-            if (!res.ok) {
-              throw new Error(`HTTP ${res.status}`);
-            }
-            const arrBuf = await res.arrayBuffer();
-            bgmBuffer = await new Promise((resolve, reject) => {
-              audioCtx.decodeAudioData(arrBuf, resolve, reject);
-            });
-          }
-          playDecodedBuffer();
-        } catch (err) {
-          addLog(`Gagal memproses audio di PS4: ${err && err.message ? err.message : err}`);
+      const states = ["UNCACHED", "IDLE", "CHECKING", "DOWNLOADING", "UPDATEREADY", "OBSOLETE"];
+      const currentState = states[appCache.status] || "AKTIF";
+      if (cachePill) cachePill.textContent = currentState;
+
+      appCache.addEventListener("checking", () => {
+        if (cachePill) cachePill.textContent = "CHECKING";
+        addLog("[Cache] Memeriksa pembaruan manifest...");
+      });
+
+      appCache.addEventListener("downloading", () => {
+        if (cachePill) cachePill.textContent = "DOWNLOADING";
+        statusText.textContent = "Mengunduh aset host ke cache offline PS4...";
+        addLog("[Cache] Mengunduh file host untuk mode offline...");
+      });
+
+      appCache.addEventListener("progress", (e) => {
+        if (e && e.lengthComputable && cachePill) {
+          const pct = Math.round((e.loaded / e.total) * 100);
+          cachePill.textContent = `Caching ${pct}%`;
         }
+      });
+
+      appCache.addEventListener("cached", () => {
+        if (cachePill) cachePill.textContent = "100% OFFLINE";
+        statusText.textContent = "Cache offline siap! Host bisa dibuka tanpa internet.";
+        addLog("[Cache] Berhasil disimpan 100%. Aman digunakan tanpa Wi-Fi.");
+      });
+
+      appCache.addEventListener("noupdate", () => {
+        if (cachePill) cachePill.textContent = "100% OFFLINE";
+        addLog("[Cache] Versi offline sudah paling baru.");
+      });
+
+      appCache.addEventListener("updateready", () => {
+        if (cachePill) cachePill.textContent = "UPDATE SIAP";
+        addLog("[Cache] Pembaruan cache siap. Memuat ulang halaman...");
+        try { appCache.swapCache(); } catch (e) {}
+        location.reload();
+      });
+
+      appCache.addEventListener("error", () => {
+        if (cachePill) cachePill.textContent = navigator.onLine ? "CEK MANIFEST" : "MODE OFFLINE";
+        addLog(navigator.onLine
+          ? "[Cache] Gagal memuat manifest atau manifest belum terpasang di tag <html>."
+          : "[Cache] Berjalan dalam mode offline lokal.");
       });
     }
 
@@ -577,16 +549,28 @@
       runAction("Memuat GoldHEN");
     });
 
-    document.getElementById("ftpBtn").addEventListener("click", () => {
-      const activeFw = getActiveFirmware();
-      statusText.textContent = `Mengirim payload FTP (Port 2121) untuk FW ${activeFw}...`;
-      addLog(`Payload FTP (Port 2121) dipicu untuk FW ${activeFw}.`);
+    document.getElementById("cacheBtn").addEventListener("click", () => {
+      const appCache = window.applicationCache;
+      if (!appCache) {
+        statusText.textContent = "Browser ini memakai cache standar (non-AppCache).";
+        addLog("[Cache] window.applicationCache tidak aktif di browser ini.");
+        return;
+      }
+      try {
+        statusText.textContent = "Memeriksa pembaruan offline cache...";
+        addLog("[Cache] Pengecekan manual dimulai...");
+        appCache.update();
+      } catch (err) {
+        addLog(`[Cache] Status: ${err && err.message ? err.message : "Cache sudah siap offline."}`);
+      }
     });
 
-    document.getElementById("binLoaderBtn").addEventListener("click", () => {
-      const activeFw = getActiveFirmware();
-      statusText.textContent = `Mengaktifkan BinLoader (Port 9090) untuk FW ${activeFw}...`;
-      addLog(`BinLoader (Port 9090) diaktifkan untuk FW ${activeFw}.`);
+    document.getElementById("dnsBtn").addEventListener("click", () => {
+      statusText.textContent = "DNS Blocker: Primary 62.210.38.117 | Secondary 192.241.221.79";
+      addLog("=== Konfigurasi DNS Blocker PS4 (Al-Azif) ===");
+      addLog("Primary DNS   : 62.210.38.117  (Alternatif: 165.227.83.145)");
+      addLog("Secondary DNS : 192.241.221.79");
+      addLog("Catatan: Pastikan 'Automatic Downloads' dimatikan di System Settings.");
     });
 
     document.getElementById("reloadBtn").addEventListener("click", () => {
@@ -598,6 +582,7 @@
       logBox.textContent = "";
     });
 
+    initAppCacheMonitor();
     addLog(`User-Agent terdeteksi: ${navigator.userAgent}`);
     syncFirmwareStatus(true);
   </script>
