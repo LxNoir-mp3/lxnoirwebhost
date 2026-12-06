@@ -1,52 +1,281 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-<title>PS4 9.00 FW GoldHEN Host by LxNoir</title>
-<link rel="stylesheet" href="../style.css">
-<script src="int64.js"></script>
-<script src="rop.js"></script>
-<script src="kexploit.js"></script>
-<script src="webkit.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LxNoir — PS4 9.00 FW GoldHEN Host</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --panel: rgba(13, 19, 34, 0.78);
+      --panel-soft: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.16);
+      --accent: #4da3ff;
+      --accent-2: #8b6cff;
+      --text: #f5f8ff;
+      --muted: #b6c4e2;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(77, 163, 255, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(139, 108, 255, 0.20), transparent 45%),
+        linear-gradient(180deg, rgba(6, 9, 18, 0.52) 0%, rgba(6, 9, 18, 0.84) 100%),
+        url('../imgz.jpg');
+      background-size: cover, cover, cover, cover;
+      background-position: center, center, center, center top;
+      background-repeat: no-repeat;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 20px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .topbar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px rgba(77, 163, 255, 0.85);
+    }
+
+    .brand-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      color: #dce7ff;
+    }
+
+    .chip-fw {
+      color: #9ed0ff;
+      border-color: rgba(77, 163, 255, 0.45);
+      background: rgba(77, 163, 255, 0.16);
+    }
+
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(77, 163, 255, 0.14);
+      border: 1px solid rgba(77, 163, 255, 0.38);
+      color: #b7dcff;
+    }
+
+    .loading-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+    }
+
+    .loading-sub {
+      font-size: 0.96rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.5;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 440px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar {
+      width: 55%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      animation: pulseSlide 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseSlide {
+      0% { transform: translateX(-65%); }
+      50% { transform: translateX(85%); }
+      100% { transform: translateX(-65%); }
+    }
+
+    .credits-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .credits-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .credits-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .credit-badge {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #eef4ff;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+  </style>
 </head>
-<body onload="setTimeout(poc, 50);">
-<h1>PS4 9.00 FW GoldHEN Host by LxNoir</h1>
-<hr>
-<br>
-<h1 id="msgs" style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b18.12... Please Wait</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/sleirsgoevy" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@sleirsgoevy</a>ChendoChap<a href="https://twitter.com/Znullptr" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Znullptr</a>SiSTR0</h1>
-<script>
-function allset(){
-msgs.innerHTML = LoadedMSG
-}
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-dot"></span>
+        <span class="brand-name">PS4 9.00 FW GoldHEN Host by LxNoir</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip chip-fw">FW 9.00</span>
+        <span class="chip">GoldHEN v2.4b18.12</span>
+        <span class="chip">LxNoir Host</span>
+      </div>
+    </header>
 
-function load_poc(){
- var req = new XMLHttpRequest();
- req.responseType = "arraybuffer";
- req.open('GET', PLfile);
- req.send();
- req.onreadystatechange = function () {
-  if (req.readyState == 4) {
-   PLD = req.response;
-   var payload_buffer = chain.syscall(477, 0, PLD.byteLength*4 , 7, 0x1002, -1, 0);
-   var pl = p.array_from_address(payload_buffer, PLD.byteLength*4);
-   var padding = new Uint8Array(4 - (req.response.byteLength % 4) % 4);
-   var tmp = new Uint8Array(req.response.byteLength + padding.byteLength);
-   tmp.set(new Uint8Array(req.response), 0);
-   tmp.set(padding, req.response.byteLength);
-   var shellcode = new Uint32Array(tmp.buffer);
-   pl.set(shellcode,0);
-   var pthread = p.malloc(0x10);
-   chain.call(libKernelBase.add32(OFFSET_lk_pthread_create), pthread, 0x0, payload_buffer, 0);
-   allset();
-  }
- };
-}
+    <section class="hero-card">
+      <div class="status-pill">WebKit &amp; Payload Loader</div>
+      <h1 class="loading-title" id="msgs">Loading GoldHEN v2.4b18.12... Please Wait</h1>
+      <p class="loading-sub">
+        Menyiapkan payload dan proses exploit untuk PlayStation 4 Firmware 9.00. Jangan tutup browser sampai notifikasi selesai muncul.
+      </p>
+      <div class="progress-track">
+        <div class="progress-bar"></div>
+      </div>
+    </section>
 
-function jbdone(){
-LoadedMSG = "GoldHEN v2.4b18.12 Loaded ...";
-PLfile = "goldhen_2.4b18.12.bin";
-setTimeout(load_poc, 500);
-}
-</script>
+    <section class="credits-box">
+      <div class="credits-label">Special Thanks to:</div>
+      <div class="credits-list">
+        <span class="credit-badge">sleirsgoevy</span>
+        <span class="credit-badge">ChendoChap</span>
+        <span class="credit-badge">@Znullptr</span>
+        <span class="credit-badge">SiSTR0</span>
+      </div>
+    </section>
+
+    <div class="action-row">
+      <a href="../index.html" class="btn">Kembali ke Hub</a>
+      <button type="button" class="btn" onclick="location.reload()">Muat Ulang</button>
+    </div>
+  </main>
+
+  <!-- TEMPELKAN SCRIPT EXPLOIT GOLDHEN ASLI KAMU DI BAWAH INI -->
 </body>
 </html>
