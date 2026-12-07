@@ -989,27 +989,6 @@
       });
     }
 
-    async function initModernCacheBackup() {
-      if (!("caches" in window)) return;
-      try {
-        const cacheName = `lxnoir-${WEBKIT_VERSION}`;
-        const cache = await caches.open(cacheName);
-        await cache.addAll([
-          "./index.html",
-          "./imgz.jpg",
-          "./updateblocker.bin",
-          "./g2all/index.html",
-          "./g2all/900/config.js",
-          "./g2all/900/lapse.js",
-          "./g2all/900/psfree.js",
-          "./g2all/900/send.js"
-        ]);
-        addLog(`[Cache] Backup Cache Storage siap (${cacheName}).`);
-      } catch (e) {
-        addLog("[Cache] Backup Cache Storage dilewati.");
-      }
-    }
-
     document.getElementById("runExploitBtn").addEventListener("click", () => {
       runAction("Menjalankan exploit");
     });
@@ -1052,7 +1031,6 @@
 
     renderVersionAndChangelog();
     initAppCacheMonitor();
-    initModernCacheBackup();
     addLog(`Versi WebKit aktif: ${WEBKIT_VERSION}`);
     addLog(`User-Agent terdeteksi: ${navigator.userAgent}`);
     syncFirmwareStatus(true);
