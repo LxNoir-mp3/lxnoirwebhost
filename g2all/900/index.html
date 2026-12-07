@@ -2,88 +2,174 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>LxNoir 9.00</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LxNoir — PS4 9.00 No-USB Loader</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background-color: #070b14;
+      color: #f5f8ff;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
     body {
-      background-color: #0b0f19;
-      color: #ffffff;
-      font-family: sans-serif;
+      background-image:
+        linear-gradient(180deg, rgba(6, 9, 18, 0.72) 0%, rgba(6, 9, 18, 0.90) 100%),
+        url('../../imgz.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .panel {
+      background: rgba(13, 19, 34, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+    }
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 20px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .topbar {
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: #4da3ff; }
+    .brand-name { font-size: 1.08rem; font-weight: 800; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 0.82rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #dce7ff;
+    }
+    .chip-fw {
+      color: #b7dcff;
+      border-color: rgba(110, 185, 255, 0.55);
+      background: rgba(77, 163, 255, 0.20);
+    }
+    .hero-card {
+      padding: 34px 24px;
       text-align: center;
-      padding-top: 18%;
-      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
-    #msgs {
-      font-size: 28px;
-      font-weight: bold;
-      color: #ffd56b;
+    .status-pill {
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.80rem; font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(77, 163, 255, 0.20);
+      border: 1px solid rgba(150, 205, 255, 0.45);
+      color: #cfe6ff;
     }
-    #sub {
-      margin-top: 12px;
-      font-size: 16px;
-      color: #9fb0d1;
+    .loading-title { font-size: 1.5rem; font-weight: 800; line-height: 1.25; }
+    .loading-sub { font-size: 0.95rem; color: #c2cee8; max-width: 560px; line-height: 1.5; }
+    .progress-track {
+      width: 100%; max-width: 420px; height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .progress-bar {
+      width: 50%; height: 100%;
+      background: linear-gradient(90deg, #4da3ff, #8b6cff);
+      animation: slide 1.5s linear infinite;
+    }
+    @keyframes slide {
+      0% { transform: translateX(-80%); }
+      100% { transform: translateX(180%); }
+    }
+    .credits-box { padding: 16px 22px; display: flex; flex-direction: column; gap: 10px; }
+    .credits-label { font-size: 0.80rem; font-weight: 800; text-transform: uppercase; color: #c2cee8; }
+    .credits-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .credit-badge {
+      padding: 7px 13px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.90rem; font-weight: 700;
+    }
+    .action-row { display: flex; justify-content: space-between; gap: 12px; }
+    .btn {
+      text-decoration: none;
+      padding: 10px 18px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(20, 28, 48, 0.92);
+      color: #f5f8ff; font-size: 0.92rem; font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div id="msgs">Loading PSFree + Lapse...</div>
-  <div id="sub">Tunggu sebentar, jangan gerakkan analog...</div>
+  <main class="container">
+    <header class="topbar panel">
+      <div class="brand-group">
+        <span class="brand-dot"></span>
+        <span class="brand-name">PS4 9.00 No-USB Host by LxNoir</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip chip-fw">FW 9.00 No-USB</span>
+        <span class="chip" id="payloadChip">GoldHEN v2.4b18.12</span>
+        <span class="chip">LxNoir Host</span>
+      </div>
+    </header>
+
+    <section class="hero-card panel">
+      <div class="status-pill" id="modePill">PSFree + Lapse Loader</div>
+      <h1 class="loading-title" id="msgs">Loading GoldHEN v2.4b18.12... Please Wait</h1>
+      <p class="loading-sub" id="subDesc">
+        Menjalankan exploit No-USB untuk PlayStation 4 Firmware 9.00. Jangan tutup browser sampai notifikasi GoldHEN muncul.
+      </p>
+      <div class="progress-track"><div class="progress-bar"></div></div>
+    </section>
+
+    <section class="credits-box panel">
+      <div class="credits-label">Special Thanks to:</div>
+      <div class="credits-list">
+        <span class="credit-badge">sleirsgoevy</span>
+        <span class="credit-badge">ChendoChap</span>
+        <span class="credit-badge">@Znullptr</span>
+        <span class="credit-badge">SiSTR0</span>
+      </div>
+    </section>
+
+    <div class="action-row">
+      <a href="../../index.html" class="btn">Kembali ke Hub</a>
+      <button type="button" class="btn" onclick="location.reload()">Muat Ulang</button>
+    </div>
+  </main>
 
   <script>
-    var isBlocker = false;
-    try {
-      var qs = new URLSearchParams(window.location.search);
-      if (qs.get("payload") === "updateblocker") isBlocker = true;
-      if (localStorage.getItem("lxnoir_is_blocker") === "1") isBlocker = true;
-    } catch (e) {}
+    const urlParams = new URLSearchParams(window.location.search);
+    const isBlocker = urlParams.get("payload") === "updateblocker";
 
-    var targetBin = isBlocker ? "../../updateblocker.bin" : "../goldhen_2.4b18.14.bin";
+    window.PAYLOAD_BIN_URL = isBlocker ? "../../updateblocker.bin" : "./goldhen.bin";
+    window.pl_path = window.PAYLOAD_BIN_URL;
+    window.payloadFile = window.PAYLOAD_BIN_URL;
 
-    window.payload_path = targetBin;
-    window.payloadPath = targetBin;
-    window.goldhen_path = targetBin;
-    window.goldhenPath = targetBin;
-    window.PAYLOAD_PATH = targetBin;
-    window.BIN_PATH = targetBin;
-
-    try {
-      sessionStorage.setItem("payload_path", targetBin);
-      localStorage.setItem("lxnoir_loader_payload_path", targetBin);
-    } catch (e) {}
-
-    function remapBinUrl(u) {
-      if (typeof u !== "string") return u;
-      var clean = u.split("?")[0].split("#")[0].toLowerCase();
-      if (clean.endsWith(".bin")) return targetBin;
-      return u;
+    if (isBlocker) {
+      document.getElementById("payloadChip").textContent = "Disable Updates";
+      document.getElementById("modePill").textContent = "System Update Blocker";
+      document.getElementById("msgs").textContent = "Loading Disable Updates (updateblocker.bin)...";
+      document.getElementById("subDesc").textContent =
+        "Memblokir pembaruan sistem Sony PS4 secara permanen. Tunggu hingga notifikasi 'Disabled updates!' muncul.";
     }
-
-    if (window.fetch) {
-      var origFetch = window.fetch;
-      window.fetch = function (input, init) {
-        if (typeof input === "string") {
-          input = remapBinUrl(input);
-        } else if (input && typeof input.url === "string") {
-          var mapped = remapBinUrl(input.url);
-          if (mapped !== input.url) input = new Request(mapped, input);
-        }
-        return origFetch.call(this, input, init);
-      };
-    }
-
-    var origOpen = XMLHttpRequest.prototype.open;
-    XMLHttpRequest.prototype.open = function (method, url) {
-      var args = Array.prototype.slice.call(arguments);
-      if (typeof url === "string") args[1] = remapBinUrl(url);
-      return origOpen.apply(this, args);
-    };
   </script>
+
   <script src="./alert.js"></script>
-  <script>
-    window.onload = function () {
-      setTimeout(function () {
-        import("./psfree.js");
-      }, 1500);
-    };
+  <script type="module">
+    import "./psfree.js";
   </script>
 </body>
 </html>
