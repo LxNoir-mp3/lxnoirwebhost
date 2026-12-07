@@ -228,7 +228,8 @@
     </div>
   </main>
 
-  <script>
+  <script src="./alert.js"></script>
+  <script type="module">
     (function () {
       var msgsEl = document.getElementById("msgs");
       var subEl = document.getElementById("subMsg");
@@ -304,21 +305,13 @@
               return;
             }
             setMsg("Menjalankan PSFree + Lapse...", "", 80);
-
-            var alertScript = document.createElement("script");
-            alertScript.src = "./alert.js";
-            document.body.appendChild(alertScript);
-
-            var mod = document.createElement("script");
-            mod.type = "module";
-            mod.textContent =
-              'import "./config.js";\n' +
-              'import "./psfree.js";\n' +
-              'import "./lapse.js";\n' +
-              'import "./send.js";\n';
-            document.body.appendChild(mod);
+            import("./psfree.js").catch(function (err) {
+              setMsg("Error PSFree: " + (err && err.message ? err.message : err), "err", 100);
+            });
           });
         }, 1200);
       });
     })();
   </script>
+</body>
+</html>
