@@ -557,7 +557,7 @@
       word-break: break-word;
     }
 
-    /* === LIQUID GLASS DAILY LIVE CHANGELOG BOARD === */
+    /* === LIQUID GLASS LIVE EVENT & CHANGELOG BOARD === */
     .cl-overlay {
       position: fixed;
       inset: 0;
@@ -579,7 +579,7 @@
       position: relative;
       overflow: hidden;
       width: 100%;
-      max-width: 980px;
+      max-width: 1000px;
       max-height: 88vh;
       border-radius: 26px;
       padding: 26px 30px;
@@ -708,21 +708,20 @@
       margin-bottom: 10px;
     }
 
-    .cl-news-grid {
+    .cl-event-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
 
-    @media (max-width: 760px) {
-      .cl-news-grid {
+    @media (max-width: 780px) {
+      .cl-event-list {
         grid-template-columns: 1fr;
       }
     }
 
-    .cl-card {
-      position: relative;
-      padding: 18px 20px;
+    .cl-event-card {
+      padding: 16px 18px;
       border-radius: 18px;
       background: linear-gradient(
         135deg,
@@ -737,10 +736,10 @@
         0 10px 24px rgba(0, 0, 0, 0.34);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .cl-card.featured {
+    .cl-event-card.next-up {
       grid-column: 1 / -1;
       background: linear-gradient(
         135deg,
@@ -748,10 +747,10 @@
         rgba(135, 115, 255, 0.18) 55%,
         rgba(255, 255, 255, 0.08) 100%
       );
-      border-color: rgba(180, 224, 255, 0.56);
+      border-color: rgba(180, 224, 255, 0.58);
     }
 
-    .cl-card-top {
+    .cl-event-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -759,47 +758,51 @@
       gap: 8px;
     }
 
-    .cl-tag {
-      font-size: 0.76rem;
+    .cl-countdown {
+      font-size: 0.78rem;
       font-weight: 800;
       padding: 4px 11px;
       border-radius: 999px;
-      letter-spacing: 0.5px;
       background: rgba(77, 163, 255, 0.25);
       border: 1px solid rgba(150, 205, 255, 0.55);
       color: #d6ebff;
     }
 
-    .cl-tag.purple {
-      background: rgba(145, 115, 255, 0.28);
-      border-color: rgba(196, 181, 253, 0.58);
-      color: #ede9fe;
-    }
-
-    .cl-tag.green {
+    .cl-countdown.soon {
       background: rgba(52, 211, 153, 0.24);
-      border-color: rgba(110, 231, 183, 0.58);
+      border-color: rgba(110, 231, 183, 0.65);
       color: #d1fae5;
     }
 
-    .cl-date {
-      font-size: 0.80rem;
+    .cl-countdown.ramadan {
+      background: rgba(145, 115, 255, 0.28);
+      border-color: rgba(196, 181, 253, 0.62);
+      color: #ede9fe;
+    }
+
+    .cl-countdown.past {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.20);
+      color: #b8c6e2;
+    }
+
+    .cl-event-date {
+      font-size: 0.82rem;
       font-weight: 700;
       color: #c8d8f8;
     }
 
-    .cl-card-title {
-      font-size: 1.08rem;
+    .cl-event-title {
+      font-size: 1.05rem;
       font-weight: 800;
       color: #ffffff;
       line-height: 1.3;
     }
 
-    .cl-card-body {
-      font-size: 0.94rem;
-      line-height: 1.55;
+    .cl-event-note {
+      font-size: 0.90rem;
+      line-height: 1.48;
       color: #d4e0fa;
-      white-space: pre-line;
     }
 
     .cl-commits {
@@ -995,10 +998,10 @@
     <div class="cl-modal">
       <div class="cl-head">
         <div class="cl-title-wrap">
-          <div class="cl-title" id="clTitle">Berita &amp; Changelog Harian</div>
+          <div class="cl-title" id="clTitle">Live Event, Tanggal Merah &amp; Changelog</div>
           <span class="cl-live-badge" id="clLiveBadge">
             <span class="cl-live-dot"></span>
-            <span id="clLiveText">LIVE • HARIAN</span>
+            <span id="clLiveText">LIVE COUNTDOWN</span>
           </span>
         </div>
         <div class="cl-actions">
@@ -1008,18 +1011,18 @@
       </div>
 
       <div class="cl-status-strip">
-        <span id="clServerStatus">Status Harian: ONLINE • SEMUA FW AKTIF</span>
+        <span id="clNextBanner">Menghitung event terdekat...</span>
         <span class="cl-clock" id="clLiveClock">Memuat waktu...</span>
       </div>
 
       <div class="cl-body">
         <div>
-          <div class="cl-sec-label">Update &amp; Berita Otomatis Hari Ini</div>
-          <div class="cl-news-grid" id="clNewsGrid"></div>
+          <div class="cl-sec-label">Event, Libur, Puasa, Lebaran &amp; Natal (Hitung Mundur Live)</div>
+          <div class="cl-event-list" id="clEventList"></div>
         </div>
 
         <div>
-          <div class="cl-sec-label">Riwayat Commit Repositori (Live)</div>
+          <div class="cl-sec-label">Update Host Terbaru (GitHub Live)</div>
           <div class="cl-commits" id="clCommitList"></div>
         </div>
       </div>
@@ -1218,44 +1221,126 @@
       logBox.textContent = "";
     });
 
-    /* === DAILY AUTO-UPDATING LIVE CHANGELOG === */
+    /* === LIVE EVENT, HOLIDAY & CHANGELOG ENGINE === */
     (function () {
       const clBtn = document.getElementById("changelogBtn");
       const clOverlay = document.getElementById("clOverlay");
       const closeClBtn = document.getElementById("closeChangelogBtn");
       const refreshClBtn = document.getElementById("refreshClBtn");
-      const clNewsGrid = document.getElementById("clNewsGrid");
+      const clEventList = document.getElementById("clEventList");
       const clCommitList = document.getElementById("clCommitList");
       const clLiveClock = document.getElementById("clLiveClock");
-      const clServerStatus = document.getElementById("clServerStatus");
+      const clNextBanner = document.getElementById("clNextBanner");
 
-      const GITHUB_API = "https://api.github.com/repos/LxNoir-mp3/lxnoirwebhost/commits?per_page=6";
+      const GITHUB_API = "https://api.github.com/repos/LxNoir-mp3/lxnoirwebhost/commits?per_page=5";
       let clockTimer = null;
 
-      const DAILY_ROTATION = [
+      // Jadwal & tanggal merah berdasarkan kalender nasional / Hijriah yang ditetapkan
+      const SCHEDULE_EVENTS = [
         {
-          tag: "UPDATE HARIAN",
-          color: "blue",
-          title: "Laporan Stabilitas Host & Payload GoldHEN Hari Ini",
-          body: "Jalur exploit FW 9.00 No-USB (PSFree + Lapse) dan dukungan multi-FW 5.05–12.02 aktif normal. Disarankan bersihkan data situs bila baru berpindah versi host."
+          dateStr: "2026-12-24",
+          displayDate: "Kamis, 24 Desember 2026",
+          title: "Cuti Bersama Natal 2026 (Long Weekend 24–27 Des)",
+          type: "libur",
+          note: "Awal rangkaian libur panjang akhir tahun bersama akhir pekan 26–27 Desember 2026."
         },
         {
-          tag: "MUSIM DINGIN",
-          color: "purple",
-          title: "Info Libur Musim Dingin & Jadwal Rilis Akhir Tahun",
-          body: "Periode liburan musim dingin akhir tahun berlangsung di bulan Desember hingga awal Januari. Catatan pembaruan dan info rilis baru akan terus berganti otomatis setiap hari."
+          dateStr: "2026-12-25",
+          displayDate: "Jumat, 25 Desember 2026",
+          title: "Hari Raya Natal 2026 (Tanggal Merah Nasional)",
+          type: "natal",
+          note: "Libur nasional Kelahiran Yesus Kristus."
         },
         {
-          tag: "TIPS HEN",
-          color: "green",
-          title: "Catatan Penggunaan Offline Cache & Disable Updates",
-          body: "Setelah cache offline 100%, host bisa diakses tanpa koneksi internet. Gunakan tombol Blokir Update bila ingin mengunci firmware konsol agar tidak ter-update otomatis."
+          dateStr: "2027-01-01",
+          displayDate: "Jumat, 1 Januari 2027",
+          title: "Tahun Baru 2027 Masehi (Tanggal Merah)",
+          type: "libur",
+          note: "Libur nasional pergantian tahun masehi."
         },
         {
-          tag: "MULTI-FW HUB",
-          color: "blue",
-          title: "Ringkasan Dukungan Firmware LxNoir v2.0",
-          body: "Deteksi User-Agent otomatis menyamakan target firmware PS4 kamu, atau pilih manual sesuai kebutuhan sebelum menjalankan exploit."
+          dateStr: "2027-01-05",
+          displayDate: "Selasa, 5 Januari 2027",
+          title: "Isra Mikraj Nabi Muhammad SAW (Tanggal Merah)",
+          type: "libur",
+          note: "Hari libur nasional kalender 2027."
+        },
+        {
+          dateStr: "2027-02-05",
+          displayDate: "5–6 Februari 2027",
+          title: "Cuti Bersama & Tahun Baru Imlek 2578 Kongzili",
+          type: "libur",
+          note: "Cuti bersama Jumat 5 Feb dan libur nasional Sabtu 6 Feb 2027."
+        },
+        {
+          dateStr: "2027-02-08",
+          displayDate: "Senin, 8 Februari 2027",
+          title: "Perkiraan Awal Puasa Ramadan 1448 H",
+          type: "puasa",
+          note: "Perkiraan 1 Ramadan 1448 H (penetapan resmi menunggu sidang isbat)."
+        },
+        {
+          dateStr: "2027-03-08",
+          displayDate: "Senin, 8 Maret 2027",
+          title: "Hari Suci Nyepi (Tahun Baru Saka 1949)",
+          type: "libur",
+          note: "Tanggal merah nasional tepat sebelum periode libur Lebaran 2027."
+        },
+        {
+          dateStr: "2027-03-09",
+          displayDate: "9–15 Maret 2027",
+          title: "Lebaran / Idul Fitri 1448 H & Cuti Bersama",
+          type: "lebaran",
+          note: "Lebaran versi Muhammadiyah 9 Maret; libur nasional 10–11 Maret; cuti bersama 9, 12, dan 15 Maret 2027."
+        },
+        {
+          dateStr: "2027-03-26",
+          displayDate: "26 & 28 Maret 2027",
+          title: "Wafat Yesus Kristus & Paskah 2027",
+          type: "libur",
+          note: "Tanggal merah Wafat Yesus Kristus (26 Mar) dan Paskah (28 Mar), cuti bersama 25 Mar."
+        },
+        {
+          dateStr: "2027-05-01",
+          displayDate: "Sabtu, 1 Mei 2027",
+          title: "Hari Buruh Internasional (Tanggal Merah)",
+          type: "libur",
+          note: "Libur nasional 1 Mei 2027."
+        },
+        {
+          dateStr: "2027-05-17",
+          displayDate: "17–20 Mei 2027",
+          title: "Iduladha 1448 H & Hari Raya Waisak 2571 BE",
+          type: "libur",
+          note: "Rangkaian libur Iduladha (17 Mei), cuti bersama (18–19 Mei), dan Waisak (20 Mei)."
+        },
+        {
+          dateStr: "2027-06-01",
+          displayDate: "Selasa, 1 Juni 2027",
+          title: "Hari Lahir Pancasila (Tanggal Merah)",
+          type: "libur",
+          note: "Libur nasional 1 Juni 2027."
+        },
+        {
+          dateStr: "2027-06-06",
+          displayDate: "Minggu, 6 Juni 2027",
+          title: "1 Muharam — Tahun Baru Islam 1449 H",
+          type: "libur",
+          note: "Tanggal merah Tahun Baru Islam 1449 Hijriah."
+        },
+        {
+          dateStr: "2027-08-17",
+          displayDate: "Selasa, 17 Agustus 2027",
+          title: "Proklamasi Kemerdekaan RI (Tanggal Merah)",
+          type: "libur",
+          note: "Hari Kemerdekaan Indonesia (setelah Maulid Nabi 15 Agustus 2027)."
+        },
+        {
+          dateStr: "2027-12-25",
+          displayDate: "24–26 Desember 2027",
+          title: "Natal 2027, Cuti Bersama & Isra Mikraj 1449 H",
+          type: "natal",
+          note: "Cuti bersama 24 Des, Natal 25 Des, dan Isra Mikraj 1449 H pada 26 Desember 2027."
         }
       ];
 
@@ -1267,27 +1352,23 @@
           .replace(/"/g, "&quot;");
       }
 
-      function getTodayLabel() {
-        const now = new Date();
-        return now.toLocaleDateString("id-ID", {
-          weekday: "long",
-          day: "2-digit",
-          month: "long",
-          year: "numeric"
-        });
+      function getStartOfDay(d) {
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate());
       }
 
-      function getWinterHolidayCountdown() {
-        const now = new Date();
-        const year = now.getFullYear();
-        let target = new Date(year, 11, 21); // 21 Desember (awal libur musim dingin)
-        if (now > target) {
-          target = new Date(year + 1, 11, 21);
-        }
-        const diffDays = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
-        return diffDays === 0
-          ? "Masa Libur Musim Dingin sedang berlangsung!"
-          : `${diffDays} hari lagi menuju 21 Desember (awal libur musim dingin)`;
+      function getDaysDiff(targetIso) {
+        const nowDay = getStartOfDay(new Date());
+        const parts = targetIso.split("-").map(Number);
+        const evDay = new Date(parts[0], parts[1] - 1, parts[2]);
+        return Math.round((evDay - nowDay) / (1000 * 60 * 60 * 24));
+      }
+
+      function formatCountdownLabel(diffDays) {
+        if (diffDays === 0) return { text: "HARI INI!", cls: "soon" };
+        if (diffDays === 1) return { text: "BESOK (H-1)", cls: "soon" };
+        if (diffDays > 1 && diffDays <= 14) return { text: `${diffDays} HARI LAGI`, cls: "soon" };
+        if (diffDays > 14) return { text: `${diffDays} HARI LAGI`, cls: "" };
+        return { text: "SUDAH LEWAT", cls: "past" };
       }
 
       function updateLiveClock() {
@@ -1302,44 +1383,48 @@
         clLiveClock.textContent = `LIVE • ${tgl} • ${jam}`;
       }
 
-      function buildDailyCards() {
-        const now = new Date();
-        const dayIndex = now.getDate() % DAILY_ROTATION.length;
-        const todayStr = getTodayLabel();
-        const countdownStr = getWinterHolidayCountdown();
+      function renderLiveEvents() {
+        const enriched = SCHEDULE_EVENTS.map((ev) => ({
+          ...ev,
+          diff: getDaysDiff(ev.dateStr)
+        }));
 
-        const leadCard = {
-          tag: "LIVE TODAY",
-          color: "blue",
-          title: `Buletin Harian — ${todayStr}`,
-          body: `Status otomatis hari ini: Semua modul host siap dipakai. Hitung mundur liburan musim dingin: ${countdownStr}.`
-        };
+        const upcoming = enriched.filter((e) => e.diff >= 0);
+        const past = enriched.filter((e) => e.diff < 0);
 
-        const ordered = [
-          leadCard,
-          DAILY_ROTATION[dayIndex],
-          DAILY_ROTATION[(dayIndex + 1) % DAILY_ROTATION.length]
-        ];
+        if (upcoming.length > 0) {
+          const nextEvent = upcoming[0];
+          clNextBanner.textContent = nextEvent.diff === 0
+            ? `Event Hari Ini: ${nextEvent.title}`
+            : `Terdekat: ${nextEvent.title} (${nextEvent.diff} hari lagi)`;
+        } else {
+          clNextBanner.textContent = "Semua event terjadwal telah lewat.";
+        }
 
-        clServerStatus.textContent = `Status Live: ONLINE • ${todayStr.toUpperCase()}`;
+        const displayList = [...upcoming, ...past.slice(-2)];
 
-        clNewsGrid.innerHTML = ordered.map((item, idx) => {
-          const colorCls = item.color === "purple" ? "purple" : (item.color === "green" ? "green" : "");
+        clEventList.innerHTML = displayList.map((ev, idx) => {
+          const cd = formatCountdownLabel(ev.diff);
+          const isNext = idx === 0 && ev.diff >= 0;
+          const badgeCls = (ev.type === "puasa" || ev.type === "lebaran")
+            ? "ramadan"
+            : cd.cls;
+
           return `
-            <article class="cl-card ${idx === 0 ? "featured" : ""}">
-              <div class="cl-card-top">
-                <span class="cl-tag ${colorCls}">${escapeHtml(item.tag)}</span>
-                <span class="cl-date">${escapeHtml(todayStr)}</span>
+            <article class="cl-event-card ${isNext ? "next-up" : ""}">
+              <div class="cl-event-top">
+                <span class="cl-countdown ${badgeCls}">${escapeHtml(cd.text)}</span>
+                <span class="cl-event-date">${escapeHtml(ev.displayDate)}</span>
               </div>
-              <div class="cl-card-title">${escapeHtml(item.title)}</div>
-              <div class="cl-card-body">${escapeHtml(item.body)}</div>
+              <div class="cl-event-title">${escapeHtml(ev.title)}</div>
+              <div class="cl-event-note">${escapeHtml(ev.note)}</div>
             </article>
           `;
         }).join("");
       }
 
       function formatIndoDate(iso) {
-        if (!iso) return getTodayLabel();
+        if (!iso) return "";
         try {
           return new Date(iso).toLocaleString("id-ID", {
             day: "2-digit",
@@ -1349,16 +1434,16 @@
             minute: "2-digit"
           });
         } catch (e) {
-          return getTodayLabel();
+          return "";
         }
       }
 
-      function fetchDailyCommits() {
-        buildDailyCards();
+      function syncLiveBoard() {
+        renderLiveEvents();
         clCommitList.innerHTML = `
           <div class="cl-commit-row">
-            <span class="cl-commit-msg">Menyinkronkan riwayat commit terbaru...</span>
-            <span class="cl-date">LIVE</span>
+            <span class="cl-commit-msg">Mengambil riwayat commit terbaru...</span>
+            <span class="cl-event-date">LIVE</span>
           </div>
         `;
 
@@ -1382,7 +1467,7 @@
                   <span class="cl-commit-msg">${escapeHtml(msg)}</span>
                   <div style="display:flex;align-items:center;gap:6px;">
                     <span class="cl-sha">#${escapeHtml(sha)}</span>
-                    <span class="cl-date">${escapeHtml(dt)}</span>
+                    <span class="cl-event-date">${escapeHtml(dt)}</span>
                   </div>
                 </div>
               `;
@@ -1391,8 +1476,8 @@
           .catch(() => {
             clCommitList.innerHTML = `
               <div class="cl-commit-row">
-                <span class="cl-commit-msg">Mode Offline / Lokal — Buletin Harian tetap berjalan otomatis setiap hari.</span>
-                <span class="cl-date">${escapeHtml(getTodayLabel())}</span>
+                <span class="cl-commit-msg">Mode Offline — Hitung mundur tanggal &amp; event tetap berjalan live.</span>
+                <span class="cl-event-date">${escapeHtml(nowTime())}</span>
               </div>
             `;
           });
@@ -1403,12 +1488,12 @@
         updateLiveClock();
         if (clockTimer) clearInterval(clockTimer);
         clockTimer = setInterval(updateLiveClock, 1000);
-        fetchDailyCommits();
+        syncLiveBoard();
       });
 
       refreshClBtn.addEventListener("click", () => {
         updateLiveClock();
-        fetchDailyCommits();
+        syncLiveBoard();
       });
 
       closeClBtn.addEventListener("click", () => {
