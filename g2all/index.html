@@ -232,66 +232,33 @@
         }
       }
 
-      const candidatePayloads = isBlocker
-        ? ["../updateblocker.bin", `./${fwFolder}/updateblocker.bin`, "./updateblocker.bin"]
-        : [`./${fwFolder}/goldhen.bin`, "./goldhen.bin", `../${fwFolder}/goldhen.bin`];
+      const payloadTarget = isBlocker ? "../updateblocker.bin" : `./${fwFolder}/goldhen.bin`;
+      try {
+        localStorage.setItem("lxnoir_payload_target", payloadTarget);
+        localStorage.setItem("lxnoir_is_blocker", isBlocker ? "1" : "0");
+      } catch (e) {}
 
-      function resolvePayloadUrl(urls, idx) {
-        if (idx >= urls.length) {
-          return urls[0];
-        }
-        return new Promise((resolve) => {
-          const xhr = new XMLHttpRequest();
-          xhr.open("HEAD", urls[idx], true);
-          xhr.onload = function () {
-            if (xhr.status >= 200 && xhr.status < 300) {
-              resolve(urls[idx]);
-            } else {
-              resolve(resolvePayloadUrl(urls, idx + 1));
-            }
-          };
-          xhr.onerror = function () {
-            resolve(resolvePayloadUrl(urls, idx + 1));
-          };
-          xhr.send();
-        });
+      window.pl_path = payloadTarget;
+      window.payloadFile = payloadTarget;
+      window.PAYLOAD_BIN_URL = payloadTarget;
+      window.GOLDHEN_PATH = `./${fwFolder}/goldhen.bin`;
+
+      const targetPage = isBlocker
+        ? `./${fwFolder}/index.html?payload=updateblocker`
+        : `./${fwFolder}/index.html`;
+
+      if (isBlocker) {
+        subEl.textContent = "PS4 SYSTEM UPDATE BLOCKER BY LXNOIR";
+        msgsEl.textContent = `Mengalihkan ke loader FW ${fwFolder} (updateblocker.bin)...`;
+      } else {
+        msgsEl.textContent = `Mengalihkan ke exploit & GoldHEN FW ${fwFolder}...`;
       }
 
-      async function boot() {
-        const payloadTarget = await resolvePayloadUrl(candidatePayloads, 0);
-        try {
-          localStorage.setItem("lxnoir_payload_target", payloadTarget);
-          localStorage.setItem("lxnoir_is_blocker", isBlocker ? "1" : "0");
-        } catch (e) {}
+      loaderWrap.classList.add("done");
 
-        window.pl_path = payloadTarget;
-        window.payloadFile = payloadTarget;
-        window.PAYLOAD_BIN_URL = payloadTarget;
-        window.GOLDHEN_PATH = payloadTarget;
-
-        const targetPage = isBlocker
-          ? `./${fwFolder}/index.html?payload=updateblocker`
-          : `./${fwFolder}/index.html`;
-
-        if (isBlocker) {
-          subEl.textContent = "PS4 SYSTEM UPDATE BLOCKER BY LXNOIR";
-          msgsEl.textContent = `Mengalihkan ke loader FW ${fwFolder} (updateblocker.bin)...`;
-        } else {
-          msgsEl.textContent = `Mengalihkan ke exploit & GoldHEN FW ${fwFolder}...`;
-        }
-
-        loaderWrap.classList.add("done");
-
-        setTimeout(() => {
-          try {
-            window.location.replace(targetPage);
-          } catch (e) {
-            window.location.href = targetPage;
-          }
-        }, 250);
-      }
-
-      boot();
+      setTimeout(() => {
+        window.location.href = targetPage;
+      }, 200);
     })();
   </script>
 </body>
