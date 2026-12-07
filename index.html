@@ -172,12 +172,6 @@
       background: rgba(77, 163, 255, 0.18);
     }
 
-    .badge-webkit {
-      color: #c7b8ff;
-      border-color: rgba(155, 135, 255, 0.55);
-      background: rgba(124, 108, 255, 0.22);
-    }
-
     .status-panel {
       position: relative;
       z-index: 30;
@@ -212,6 +206,7 @@
       gap: 12px;
     }
 
+    /* === LIQUID GLASS DROPDOWN === */
     .fw-dropdown {
       position: relative;
       min-width: 248px;
@@ -433,6 +428,7 @@
       border-color: rgba(215, 238, 255, 0.8);
       color: #ffffff;
     }
+    /* === END LIQUID GLASS DROPDOWN === */
 
     .btn {
       padding: 13px 22px;
@@ -525,77 +521,6 @@
       color: #dce8ff;
     }
 
-    .changelog-panel {
-      border-radius: var(--radius-lg);
-      padding: 20px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .changelog-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .changelog-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    @media (max-width: 820px) {
-      .changelog-list {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .changelog-item {
-      border-radius: var(--radius-sm);
-      padding: 15px 18px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .changelog-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .changelog-ver {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #96cbff;
-    }
-
-    .changelog-date {
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #dce8ff;
-    }
-
-    .changelog-notes {
-      padding-left: 18px;
-      font-size: 0.94rem;
-      line-height: 1.55;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
     .log-panel {
       border-radius: var(--radius-lg);
       padding: 20px 26px;
@@ -656,8 +581,8 @@
 
       <div class="badges">
         <span class="badge badge-fw" id="fwBadge">FW: 9.00</span>
-        <span class="badge badge-webkit" id="webkitVerBadge">WebKit: vLXN2.0</span>
         <span class="badge">GoldHEN Multi-FW</span>
+        <span class="badge">LxNoir v2.0</span>
         <button type="button" class="btn btn-sm" id="reloadBtn">Muat Ulang</button>
       </div>
     </header>
@@ -776,14 +701,6 @@
       </article>
     </section>
 
-    <section class="changelog-panel glass">
-      <div class="changelog-top">
-        <div class="log-title">Update Changelog</div>
-        <span class="badge badge-webkit" id="changelogVerBadge">vLXN2.0 (Aktif)</span>
-      </div>
-      <div class="changelog-list" id="changelogList"></div>
-    </section>
-
     <section class="log-panel glass">
       <div class="log-top">
         <div class="log-title">Log Aktivitas WebKit</div>
@@ -794,36 +711,11 @@
   </main>
 
   <script>
-    const WEBKIT_VERSION = "vLXN2.0";
-
-    const CHANGELOG_ENTRIES = [
-      {
-        version: "vLXN2.0",
-        tag: "Rilis Terbaru",
-        notes: [
-          "Menambahkan indikator versi WebKit aktif di header dan panel changelog.",
-          "Mengganti blokir update menjadi payload updateblocker.bin.",
-          "Menghubungkan jalur FW 9.00 ke paket ./g2all/index.html dengan indikator loading."
-        ]
-      },
-      {
-        version: "vLXN1.5",
-        tag: "Sebelumnya",
-        notes: [
-          "Penyempurnaan tampilan liquid glass gelap dan dropdown pemilihan firmware.",
-          "Integrasi pemantauan status Application Cache untuk mode offline."
-        ]
-      }
-    ];
-
     const fwDropdown = document.getElementById("fwDropdown");
     const fwTrigger = document.getElementById("fwTrigger");
     const fwTriggerLabel = document.getElementById("fwTriggerLabel");
     const fwOptions = document.querySelectorAll(".fw-option");
     const fwBadge = document.getElementById("fwBadge");
-    const webkitVerBadge = document.getElementById("webkitVerBadge");
-    const changelogVerBadge = document.getElementById("changelogVerBadge");
-    const changelogList = document.getElementById("changelogList");
     const statusText = document.getElementById("statusText");
     const logBox = document.getElementById("logBox");
     const cachePill = document.getElementById("cachePill");
@@ -837,25 +729,6 @@
       "11.00": "./g2all/index.html",
       "12.02": "./g2all/index.html"
     };
-
-    function renderVersionAndChangelog() {
-      if (webkitVerBadge) webkitVerBadge.textContent = `WebKit: ${WEBKIT_VERSION}`;
-      if (changelogVerBadge) changelogVerBadge.textContent = `${WEBKIT_VERSION} (Aktif)`;
-      if (!changelogList) return;
-
-      changelogList.innerHTML = CHANGELOG_ENTRIES.map((item) => {
-        const bullets = item.notes.map((n) => `<li>${n}</li>`).join("");
-        return `
-          <article class="changelog-item">
-            <div class="changelog-head">
-              <span class="changelog-ver">${item.version}</span>
-              <span class="changelog-date">${item.tag}</span>
-            </div>
-            <ul class="changelog-notes">${bullets}</ul>
-          </article>
-        `;
-      }).join("");
-    }
 
     function nowTime() {
       return new Date().toTimeString().slice(0, 8);
@@ -895,18 +768,12 @@
       }
     }
 
-    function runAction(label, targetUrl, isBlocker = false) {
+    function runAction(label, targetUrl) {
       const activeFw = getActiveFirmware();
-      const fwCode = activeFw.replace(".", "");
       const url = targetUrl || FW_PATHS[activeFw] || "./g2all/index.html";
-      try {
-        localStorage.removeItem("lxnoir_loader_payload_path");
-        localStorage.setItem("lxnoir_fw_folder", fwCode);
-        localStorage.setItem("lxnoir_is_blocker", isBlocker ? "1" : "0");
-      } catch (e) {}
       statusText.textContent = `${label} untuk FW ${activeFw}...`;
       addLog(`${label} (FW ${activeFw}) -> ${url}`);
-      window.location.assign(url);
+      window.location.href = url;
     }
 
     function toggleDropdown(forceState) {
@@ -990,17 +857,17 @@
       appCache.addEventListener("error", () => {
         if (cachePill) cachePill.textContent = navigator.onLine ? "CEK MANIFEST" : "MODE OFFLINE";
         addLog(navigator.onLine
-          ? "[Cache] Gagal sinkron manifest: cek root.manifest atau MIME type di vercel.json."
+          ? "[Cache] Gagal memuat manifest atau manifest belum terpasang di tag <html>."
           : "[Cache] Berjalan dalam mode offline lokal.");
       });
     }
 
     document.getElementById("runExploitBtn").addEventListener("click", () => {
-      runAction("Menjalankan exploit", null, false);
+      runAction("Menjalankan exploit");
     });
 
     document.getElementById("loadHenBtn").addEventListener("click", () => {
-      runAction("Memuat GoldHEN", null, false);
+      runAction("Memuat GoldHEN");
     });
 
     document.getElementById("cacheBtn").addEventListener("click", () => {
@@ -1023,7 +890,7 @@
       const activeFw = getActiveFirmware();
       const basePath = FW_PATHS[activeFw] || "./g2all/index.html";
       const targetUrl = `${basePath}?payload=updateblocker`;
-      runAction("Memuat payload Disable Updates (updateblocker.bin)", targetUrl, true);
+      runAction("Memuat payload Disable Updates (updateblocker.bin)", targetUrl);
     });
 
     document.getElementById("reloadBtn").addEventListener("click", () => {
@@ -1035,9 +902,7 @@
       logBox.textContent = "";
     });
 
-    renderVersionAndChangelog();
     initAppCacheMonitor();
-    addLog(`Versi WebKit aktif: ${WEBKIT_VERSION}`);
     addLog(`User-Agent terdeteksi: ${navigator.userAgent}`);
     syncFirmwareStatus(true);
   </script>

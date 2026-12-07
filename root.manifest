@@ -1,20 +1,11 @@
 CACHE MANIFEST
-# v7.0 - LxNoir Root Offline Cache
+# v2.7 - LxNoir PS4 Offline Hub
 
 CACHE:
 index.html
 imgz.jpg
 updateblocker.bin
 g2all/index.html
-g2all/cache900.html
-g2all/900.manifest
-g2all/goldhen_2.4b18.14.bin
-g2all/900/index.html
-g2all/900/alert.js
-g2all/900/config.js
-g2all/900/lapse.js
-g2all/900/psfree.js
-g2all/900/send.js
 
 NETWORK:
 *
