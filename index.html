@@ -725,7 +725,7 @@
     const FW_PATHS = {
       "5.05": "./505/index.html",
       "6.72": "./672goldhen/index.html",
-      "9.00": "./g2all/900/index.html",
+      "9.00": "./g2all/index.html",
       "11.00": "./g2all/index.html",
       "12.02": "./g2all/index.html"
     };
@@ -770,7 +770,7 @@
 
     function runAction(label, targetUrl) {
       const activeFw = getActiveFirmware();
-      const url = targetUrl || FW_PATHS[activeFw] || "./g2all/900/index.html";
+      const url = targetUrl || FW_PATHS[activeFw] || "./g2all/index.html";
       statusText.textContent = `${label} untuk FW ${activeFw}...`;
       addLog(`${label} (FW ${activeFw}) -> ${url}`);
       window.location.href = url;
@@ -888,7 +888,7 @@
 
     document.getElementById("blockerBtn").addEventListener("click", () => {
       const activeFw = getActiveFirmware();
-      const basePath = FW_PATHS[activeFw] || "./g2all/900/index.html";
+      const basePath = FW_PATHS[activeFw] || "./g2all/index.html";
       const targetUrl = `${basePath}?payload=updateblocker`;
       runAction("Memuat payload Disable Updates (updateblocker.bin)", targetUrl);
     });
