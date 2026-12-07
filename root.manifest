@@ -1,10 +1,9 @@
 CACHE MANIFEST
-# v2.3 - LxNoir PS4 Multi-FW No-USB Offline Cache
+# v2.4 - LxNoir PS4 No-USB Cache
 
 CACHE:
 index.html
 imgz.jpg
-foto.png
 updateblocker.bin
 g2all/900/index.html
 g2all/900/alert.js
@@ -12,7 +11,6 @@ g2all/900/config.js
 g2all/900/send.js
 g2all/900/psfree.js
 g2all/900/lapse.js
-g2all/900/goldhen.bin
 
 NETWORK:
 *
