@@ -242,35 +242,43 @@
         msgsEl.textContent = "Memuat Disable Updates (updateblocker.bin)...";
       }
 
-      const offlineWatchdog = setTimeout(() => {
-        if (!loaderWrap.classList.contains("done") && !loaderWrap.classList.contains("err")) {
-          loaderWrap.classList.add("err");
-          msgsEl.textContent = "Gagal memuat modul/payload di mode offline.";
-        }
-      }, 12000);
+      const scriptsToLoad = [
+        `./${fwFolder}/config.js`,
+        `./${fwFolder}/psfree.js`,
+        `./${fwFolder}/lapse.js`,
+        `./${fwFolder}/send.js`
+      ];
 
-      const checkState = setInterval(() => {
-        const txt = (document.body.innerText || "").toLowerCase();
-        if (
-          txt.includes("loaded") ||
-          txt.includes("done") ||
-          txt.includes("success") ||
-          txt.includes("disabled updates")
-        ) {
-          loaderWrap.classList.add("done");
-          clearTimeout(offlineWatchdog);
-          clearInterval(checkState);
-        } else if (txt.includes("failed") || txt.includes("error")) {
-          loaderWrap.classList.add("err");
-          clearTimeout(offlineWatchdog);
-          clearInterval(checkState);
-        }
-      }, 300);
+      let loadedCount = 0;
 
-      const modScript = document.createElement("script");
-      modScript.type = "module";
-      modScript.textContent = `import "./${fwFolder}/psfree.js";`;
-      document.body.appendChild(modScript);
+      function loadNext(idx) {
+        if (idx >= scriptsToLoad.length) {
+          if (loadedCount > 0) {
+            loaderWrap.classList.add("done");
+            msgsEl.textContent = isBlocker
+              ? "Payload updateblocker.bin siap / diproses."
+              : "Modul exploit FW 9.00 termuat.";
+          } else {
+            loaderWrap.classList.add("err");
+            msgsEl.textContent = "Skrip exploit tidak ditemukan di cache offline.";
+          }
+          return;
+        }
+
+        const s = document.createElement("script");
+        s.src = scriptsToLoad[idx];
+        s.async = false;
+        s.onload = () => {
+          loadedCount++;
+          loadNext(idx + 1);
+        };
+        s.onerror = () => {
+          loadNext(idx + 1);
+        };
+        document.body.appendChild(s);
+      }
+
+      loadNext(0);
     })();
   </script>
 </body>
