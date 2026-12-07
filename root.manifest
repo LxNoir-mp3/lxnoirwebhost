@@ -1,16 +1,12 @@
 CACHE MANIFEST
-# v2.1 - LxNoir WebKit Host with bgm.mp3
+# LxNoir WebKit Host v2.2 - Offline Cache
 
 CACHE:
 ./index.html
-./style.css
 ./imgz.jpg
 ./foto.png
-./bgm.mp3
-./505/index.html
-./672goldhen/index.html
-./900goldhen/index.html
-./g2all/index.html
+./style.css
+./updateblocker.bin
 
 NETWORK:
 *
