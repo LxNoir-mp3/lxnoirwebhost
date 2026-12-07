@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v4.1 - LxNoir PS4 Offline Hub
+# v4.2 - LxNoir PS4 Offline Hub
 
 CACHE:
 index.html
@@ -11,6 +11,7 @@ g2all/900/config.js
 g2all/900/lapse.js
 g2all/900/psfree.js
 g2all/900/send.js
+g2all/900/goldhen.bin
 
 NETWORK:
 *
