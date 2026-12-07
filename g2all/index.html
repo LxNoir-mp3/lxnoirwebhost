@@ -243,22 +243,33 @@
       window.PAYLOAD_BIN_URL = payloadTarget;
       window.GOLDHEN_PATH = `./${fwFolder}/goldhen.bin`;
 
+      const targetPage = isBlocker
+        ? `./${fwFolder}/index.html?payload=updateblocker`
+        : `./${fwFolder}/index.html`;
+
       if (isBlocker) {
         subEl.textContent = "PS4 SYSTEM UPDATE BLOCKER BY LXNOIR";
-        msgsEl.textContent = "Mengalihkan ke loader FW 9.00 (updateblocker.bin)...";
+        msgsEl.textContent = `Mengalihkan ke loader FW ${fwFolder} (updateblocker.bin)...`;
       } else {
         msgsEl.textContent = `Mengalihkan ke exploit & GoldHEN FW ${fwFolder}...`;
       }
 
       loaderWrap.classList.add("done");
 
-      const targetPage = isBlocker
-        ? `./${fwFolder}/index.html?payload=updateblocker`
-        : `./${fwFolder}/index.html`;
+      function goToTarget() {
+        try {
+          window.location.replace(targetPage);
+        } catch (e) {
+          window.location.href = targetPage;
+        }
+      }
 
+      setTimeout(goToTarget, 250);
       setTimeout(() => {
-        window.location.replace(targetPage);
-      }, 350);
+        if (window.location.pathname.indexOf(`/${fwFolder}/`) === -1) {
+          window.location.href = targetPage;
+        }
+      }, 1200);
     })();
   </script>
 </body>
