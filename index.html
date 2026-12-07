@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" manifest="cache.manifest">
+<html lang="id" manifest="root.manifest">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -594,7 +594,6 @@
       </div>
 
       <div class="controls">
-        <!-- Liquid Glass Firmware Dropdown -->
         <div class="fw-dropdown" id="fwDropdown">
           <button type="button" class="fw-trigger" id="fwTrigger" aria-haspopup="listbox" aria-expanded="false">
             <span class="fw-trigger-left">
@@ -690,14 +689,14 @@
 
       <article class="card glass-sub">
         <div>
-          <div class="card-title">DNS Update Blocker</div>
+          <div class="card-title">Disable Updates</div>
           <p class="card-desc">
-            Menampilkan konfigurasi Al-Azif DNS untuk memblokir server update sistem Sony PS4.
+            Memblokir update firmware sistem PS4 secara permanen langsung di partisi internal.
           </p>
         </div>
         <div class="card-foot">
-          <span class="pill">Al-Azif DNS</span>
-          <button type="button" class="btn btn-sm" id="dnsBtn">Lihat DNS</button>
+          <span class="pill">updateblocker.bin</span>
+          <button type="button" class="btn btn-sm" id="blockerBtn">Blokir Update</button>
         </div>
       </article>
     </section>
@@ -887,12 +886,11 @@
       }
     });
 
-    document.getElementById("dnsBtn").addEventListener("click", () => {
-      statusText.textContent = "DNS Blocker: Primary 62.210.38.117 | Secondary 192.241.221.79";
-      addLog("=== Konfigurasi DNS Blocker PS4 (Al-Azif) ===");
-      addLog("Primary DNS   : 62.210.38.117  (Alternatif: 165.227.83.145)");
-      addLog("Secondary DNS : 192.241.221.79");
-      addLog("Catatan: Pastikan 'Automatic Downloads' dimatikan di System Settings.");
+    document.getElementById("blockerBtn").addEventListener("click", () => {
+      const activeFw = getActiveFirmware();
+      const basePath = FW_PATHS[activeFw] || "./900goldhen/index.html";
+      const targetUrl = `${basePath}?payload=updateblocker`;
+      runAction("Memuat payload Disable Updates (updateblocker.bin)", targetUrl);
     });
 
     document.getElementById("reloadBtn").addEventListener("click", () => {
