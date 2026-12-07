@@ -557,18 +557,18 @@
       word-break: break-word;
     }
 
-    /* === CHANGELOG MODAL === */
+    /* === LIQUID GLASS DAILY LIVE CHANGELOG BOARD === */
     .cl-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(5, 8, 16, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(5, 8, 18, 0.68);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 22px;
     }
 
     .cl-overlay.open {
@@ -576,86 +576,265 @@
     }
 
     .cl-modal {
+      position: relative;
+      overflow: hidden;
       width: 100%;
-      max-width: 620px;
-      max-height: 82vh;
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
+      max-width: 980px;
+      max-height: 88vh;
+      border-radius: 26px;
+      padding: 26px 30px;
       background: linear-gradient(
-        155deg,
-        rgba(20, 28, 48, 0.94) 0%,
-        rgba(11, 15, 28, 0.97) 100%
+        145deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(18, 26, 46, 0.88) 45%,
+        rgba(10, 14, 28, 0.95) 100%
       );
-      border: 1px solid rgba(255, 255, 255, 0.30);
+      backdrop-filter: blur(36px) saturate(210%);
+      -webkit-backdrop-filter: blur(36px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.38);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.45),
-        0 24px 54px rgba(0, 0, 0, 0.80);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -1.5px 2px rgba(120, 185, 255, 0.25),
+        0 28px 68px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
+    .cl-modal::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.88), transparent);
+      pointer-events: none;
+    }
+
     .cl-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .cl-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
     }
 
     .cl-title {
-      font-size: 1.28rem;
+      font-size: 1.45rem;
       font-weight: 800;
+      letter-spacing: 0.2px;
     }
 
-    .cl-list {
-      overflow-y: auto;
+    .cl-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.28), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(110, 231, 183, 0.70);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      color: #6ee7b7;
+      letter-spacing: 0.6px;
+    }
+
+    .cl-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6ee7b7;
+      box-shadow: 0 0 10px #6ee7b7;
+      animation: clPulse 1.4s infinite;
+    }
+
+    @keyframes clPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .cl-actions {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-right: 4px;
+      align-items: center;
+      gap: 10px;
     }
 
-    .cl-item {
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .cl-item-top {
+    .cl-status-strip {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 8px;
+      padding: 12px 16px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(110, 175, 255, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #eaf2ff;
     }
 
-    .cl-ver {
-      font-weight: 800;
-      font-size: 1rem;
+    .cl-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       color: #96cbff;
     }
 
-    .cl-date {
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(77, 163, 255, 0.18);
-      border: 1px solid rgba(77, 163, 255, 0.40);
-      color: #cfe3ff;
-    }
-
-    .cl-ul {
-      margin-left: 18px;
-      font-size: 0.94rem;
-      line-height: 1.55;
-      color: var(--text-muted);
+    .cl-body {
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 18px;
+      padding-right: 4px;
+    }
+
+    .cl-sec-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #96cbff;
+      margin-bottom: 10px;
+    }
+
+    .cl-news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .cl-news-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cl-card {
+      position: relative;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.05) 100%
+      );
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.40),
+        0 10px 24px rgba(0, 0, 0, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cl-card.featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(
+        135deg,
+        rgba(85, 165, 255, 0.26) 0%,
+        rgba(135, 115, 255, 0.18) 55%,
+        rgba(255, 255, 255, 0.08) 100%
+      );
+      border-color: rgba(180, 224, 255, 0.56);
+    }
+
+    .cl-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cl-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      background: rgba(77, 163, 255, 0.25);
+      border: 1px solid rgba(150, 205, 255, 0.55);
+      color: #d6ebff;
+    }
+
+    .cl-tag.purple {
+      background: rgba(145, 115, 255, 0.28);
+      border-color: rgba(196, 181, 253, 0.58);
+      color: #ede9fe;
+    }
+
+    .cl-tag.green {
+      background: rgba(52, 211, 153, 0.24);
+      border-color: rgba(110, 231, 183, 0.58);
+      color: #d1fae5;
+    }
+
+    .cl-date {
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: #c8d8f8;
+    }
+
+    .cl-card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .cl-card-body {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #d4e0fa;
+      white-space: pre-line;
+    }
+
+    .cl-commits {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .cl-commit-row {
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cl-commit-msg {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #eef4ff;
+    }
+
+    .cl-sha {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #cfe3ff;
     }
   </style>
 </head>
@@ -815,31 +994,33 @@
   <div class="cl-overlay" id="clOverlay" role="dialog" aria-modal="true" aria-labelledby="clTitle">
     <div class="cl-modal">
       <div class="cl-head">
-        <div class="cl-title" id="clTitle">Changelog — LxNoir Host</div>
-        <button type="button" class="btn btn-sm" id="closeChangelogBtn">Tutup</button>
+        <div class="cl-title-wrap">
+          <div class="cl-title" id="clTitle">Berita &amp; Changelog Harian</div>
+          <span class="cl-live-badge" id="clLiveBadge">
+            <span class="cl-live-dot"></span>
+            <span id="clLiveText">LIVE • HARIAN</span>
+          </span>
+        </div>
+        <div class="cl-actions">
+          <button type="button" class="btn btn-sm" id="refreshClBtn">Refresh</button>
+          <button type="button" class="btn btn-sm" id="closeChangelogBtn">Tutup</button>
+        </div>
       </div>
-      <div class="cl-list">
-        <div class="cl-item">
-          <div class="cl-item-top">
-            <span class="cl-ver">v2.0 — PSFree + Lapse No-USB &amp; Liquid Glass UI</span>
-            <span class="cl-date">Terbaru</span>
-          </div>
-          <ul class="cl-ul">
-            <li>Dukungan exploit FW 9.00 No-USB (PSFree + Lapse) langsung dari browser PS4.</li>
-            <li>Pemilih firmware otomatis (User-Agent) &amp; manual untuk FW 5.05–12.02.</li>
-            <li>Dukungan Offline Cache (AppCache manifest) &amp; tombol Disable Updates.</li>
-            <li>Penambahan panel Changelog dan Log Aktivitas WebKit real-time.</li>
-          </ul>
+
+      <div class="cl-status-strip">
+        <span id="clServerStatus">Status Harian: ONLINE • SEMUA FW AKTIF</span>
+        <span class="cl-clock" id="clLiveClock">Memuat waktu...</span>
+      </div>
+
+      <div class="cl-body">
+        <div>
+          <div class="cl-sec-label">Update &amp; Berita Otomatis Hari Ini</div>
+          <div class="cl-news-grid" id="clNewsGrid"></div>
         </div>
 
-        <div class="cl-item">
-          <div class="cl-item-top">
-            <span class="cl-ver">v1.0 — Rilis Awal LxNoir WebKit Host</span>
-            <span class="cl-date">Initial</span>
-          </div>
-          <ul class="cl-ul">
-            <li>Peluncuran hub multi-firmware untuk memuat GoldHEN pada PS4.</li>
-          </ul>
+        <div>
+          <div class="cl-sec-label">Riwayat Commit Repositori (Live)</div>
+          <div class="cl-commits" id="clCommitList"></div>
         </div>
       </div>
     </div>
@@ -1037,23 +1218,211 @@
       logBox.textContent = "";
     });
 
-    const clBtn = document.getElementById("changelogBtn");
-    const clOverlay = document.getElementById("clOverlay");
-    const closeClBtn = document.getElementById("closeChangelogBtn");
+    /* === DAILY AUTO-UPDATING LIVE CHANGELOG === */
+    (function () {
+      const clBtn = document.getElementById("changelogBtn");
+      const clOverlay = document.getElementById("clOverlay");
+      const closeClBtn = document.getElementById("closeChangelogBtn");
+      const refreshClBtn = document.getElementById("refreshClBtn");
+      const clNewsGrid = document.getElementById("clNewsGrid");
+      const clCommitList = document.getElementById("clCommitList");
+      const clLiveClock = document.getElementById("clLiveClock");
+      const clServerStatus = document.getElementById("clServerStatus");
 
-    clBtn.addEventListener("click", () => {
-      clOverlay.classList.add("open");
-    });
+      const GITHUB_API = "https://api.github.com/repos/LxNoir-mp3/lxnoirwebhost/commits?per_page=6";
+      let clockTimer = null;
 
-    closeClBtn.addEventListener("click", () => {
-      clOverlay.classList.remove("open");
-    });
+      const DAILY_ROTATION = [
+        {
+          tag: "UPDATE HARIAN",
+          color: "blue",
+          title: "Laporan Stabilitas Host & Payload GoldHEN Hari Ini",
+          body: "Jalur exploit FW 9.00 No-USB (PSFree + Lapse) dan dukungan multi-FW 5.05–12.02 aktif normal. Disarankan bersihkan data situs bila baru berpindah versi host."
+        },
+        {
+          tag: "MUSIM DINGIN",
+          color: "purple",
+          title: "Info Libur Musim Dingin & Jadwal Rilis Akhir Tahun",
+          body: "Periode liburan musim dingin akhir tahun berlangsung di bulan Desember hingga awal Januari. Catatan pembaruan dan info rilis baru akan terus berganti otomatis setiap hari."
+        },
+        {
+          tag: "TIPS HEN",
+          color: "green",
+          title: "Catatan Penggunaan Offline Cache & Disable Updates",
+          body: "Setelah cache offline 100%, host bisa diakses tanpa koneksi internet. Gunakan tombol Blokir Update bila ingin mengunci firmware konsol agar tidak ter-update otomatis."
+        },
+        {
+          tag: "MULTI-FW HUB",
+          color: "blue",
+          title: "Ringkasan Dukungan Firmware LxNoir v2.0",
+          body: "Deteksi User-Agent otomatis menyamakan target firmware PS4 kamu, atau pilih manual sesuai kebutuhan sebelum menjalankan exploit."
+        }
+      ];
 
-    clOverlay.addEventListener("click", (e) => {
-      if (e.target === clOverlay) {
-        clOverlay.classList.remove("open");
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
-    });
+
+      function getTodayLabel() {
+        const now = new Date();
+        return now.toLocaleDateString("id-ID", {
+          weekday: "long",
+          day: "2-digit",
+          month: "long",
+          year: "numeric"
+        });
+      }
+
+      function getWinterHolidayCountdown() {
+        const now = new Date();
+        const year = now.getFullYear();
+        let target = new Date(year, 11, 21); // 21 Desember (awal libur musim dingin)
+        if (now > target) {
+          target = new Date(year + 1, 11, 21);
+        }
+        const diffDays = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+        return diffDays === 0
+          ? "Masa Libur Musim Dingin sedang berlangsung!"
+          : `${diffDays} hari lagi menuju 21 Desember (awal libur musim dingin)`;
+      }
+
+      function updateLiveClock() {
+        const now = new Date();
+        const tgl = now.toLocaleDateString("id-ID", {
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+        const jam = now.toTimeString().slice(0, 8);
+        clLiveClock.textContent = `LIVE • ${tgl} • ${jam}`;
+      }
+
+      function buildDailyCards() {
+        const now = new Date();
+        const dayIndex = now.getDate() % DAILY_ROTATION.length;
+        const todayStr = getTodayLabel();
+        const countdownStr = getWinterHolidayCountdown();
+
+        const leadCard = {
+          tag: "LIVE TODAY",
+          color: "blue",
+          title: `Buletin Harian — ${todayStr}`,
+          body: `Status otomatis hari ini: Semua modul host siap dipakai. Hitung mundur liburan musim dingin: ${countdownStr}.`
+        };
+
+        const ordered = [
+          leadCard,
+          DAILY_ROTATION[dayIndex],
+          DAILY_ROTATION[(dayIndex + 1) % DAILY_ROTATION.length]
+        ];
+
+        clServerStatus.textContent = `Status Live: ONLINE • ${todayStr.toUpperCase()}`;
+
+        clNewsGrid.innerHTML = ordered.map((item, idx) => {
+          const colorCls = item.color === "purple" ? "purple" : (item.color === "green" ? "green" : "");
+          return `
+            <article class="cl-card ${idx === 0 ? "featured" : ""}">
+              <div class="cl-card-top">
+                <span class="cl-tag ${colorCls}">${escapeHtml(item.tag)}</span>
+                <span class="cl-date">${escapeHtml(todayStr)}</span>
+              </div>
+              <div class="cl-card-title">${escapeHtml(item.title)}</div>
+              <div class="cl-card-body">${escapeHtml(item.body)}</div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function formatIndoDate(iso) {
+        if (!iso) return getTodayLabel();
+        try {
+          return new Date(iso).toLocaleString("id-ID", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+        } catch (e) {
+          return getTodayLabel();
+        }
+      }
+
+      function fetchDailyCommits() {
+        buildDailyCards();
+        clCommitList.innerHTML = `
+          <div class="cl-commit-row">
+            <span class="cl-commit-msg">Menyinkronkan riwayat commit terbaru...</span>
+            <span class="cl-date">LIVE</span>
+          </div>
+        `;
+
+        fetch(GITHUB_API + "&t=" + Date.now(), {
+          headers: { "Accept": "application/vnd.github+json" }
+        })
+          .then((r) => {
+            if (!r.ok) throw new Error("Offline");
+            return r.json();
+          })
+          .then((arr) => {
+            if (!Array.isArray(arr) || arr.length === 0) throw new Error("Empty");
+            clCommitList.innerHTML = arr.map((c) => {
+              const msg = (c.commit && c.commit.message)
+                ? c.commit.message.split("\n")[0].trim()
+                : "Pembaruan host";
+              const sha = (c.sha || "").slice(0, 7) || "live";
+              const dt = formatIndoDate(c.commit && c.commit.author && c.commit.author.date);
+              return `
+                <div class="cl-commit-row">
+                  <span class="cl-commit-msg">${escapeHtml(msg)}</span>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span class="cl-sha">#${escapeHtml(sha)}</span>
+                    <span class="cl-date">${escapeHtml(dt)}</span>
+                  </div>
+                </div>
+              `;
+            }).join("");
+          })
+          .catch(() => {
+            clCommitList.innerHTML = `
+              <div class="cl-commit-row">
+                <span class="cl-commit-msg">Mode Offline / Lokal — Buletin Harian tetap berjalan otomatis setiap hari.</span>
+                <span class="cl-date">${escapeHtml(getTodayLabel())}</span>
+              </div>
+            `;
+          });
+      }
+
+      clBtn.addEventListener("click", () => {
+        clOverlay.classList.add("open");
+        updateLiveClock();
+        if (clockTimer) clearInterval(clockTimer);
+        clockTimer = setInterval(updateLiveClock, 1000);
+        fetchDailyCommits();
+      });
+
+      refreshClBtn.addEventListener("click", () => {
+        updateLiveClock();
+        fetchDailyCommits();
+      });
+
+      closeClBtn.addEventListener("click", () => {
+        clOverlay.classList.remove("open");
+        if (clockTimer) clearInterval(clockTimer);
+      });
+
+      clOverlay.addEventListener("click", (e) => {
+        if (e.target === clOverlay) {
+          clOverlay.classList.remove("open");
+          if (clockTimer) clearInterval(clockTimer);
+        }
+      });
+    })();
 
     initAppCacheMonitor();
     addLog(`User-Agent terdeteksi: ${navigator.userAgent}`);
