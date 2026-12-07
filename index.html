@@ -895,9 +895,14 @@
       }
     }
 
-    function runAction(label, targetUrl) {
+    function runAction(label, targetUrl, isBlocker = false) {
       const activeFw = getActiveFirmware();
+      const fwCode = activeFw.replace(".", "");
       const url = targetUrl || FW_PATHS[activeFw] || "./g2all/index.html";
+      try {
+        localStorage.setItem("lxnoir_fw_folder", fwCode);
+        localStorage.setItem("lxnoir_is_blocker", isBlocker ? "1" : "0");
+      } catch (e) {}
       statusText.textContent = `${label} untuk FW ${activeFw}...`;
       addLog(`${label} (FW ${activeFw}) -> ${url}`);
       window.location.href = url;
@@ -984,17 +989,17 @@
       appCache.addEventListener("error", () => {
         if (cachePill) cachePill.textContent = navigator.onLine ? "CEK MANIFEST" : "MODE OFFLINE";
         addLog(navigator.onLine
-          ? "[Cache] Gagal memuat manifest atau manifest belum terpasang di tag <html>."
+          ? "[Cache] Gagal sinkron manifest: cek apakah ada file di root.manifest yang 404 atau MIME type bukan text/cache-manifest."
           : "[Cache] Berjalan dalam mode offline lokal.");
       });
     }
 
     document.getElementById("runExploitBtn").addEventListener("click", () => {
-      runAction("Menjalankan exploit");
+      runAction("Menjalankan exploit", null, false);
     });
 
     document.getElementById("loadHenBtn").addEventListener("click", () => {
-      runAction("Memuat GoldHEN");
+      runAction("Memuat GoldHEN", null, false);
     });
 
     document.getElementById("cacheBtn").addEventListener("click", () => {
@@ -1017,7 +1022,7 @@
       const activeFw = getActiveFirmware();
       const basePath = FW_PATHS[activeFw] || "./g2all/index.html";
       const targetUrl = `${basePath}?payload=updateblocker`;
-      runAction("Memuat payload Disable Updates (updateblocker.bin)", targetUrl);
+      runAction("Memuat payload Disable Updates (updateblocker.bin)", targetUrl, true);
     });
 
     document.getElementById("reloadBtn").addEventListener("click", () => {
