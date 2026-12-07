@@ -1,12 +1,12 @@
 CACHE MANIFEST
-# LxNoir WebKit Host v2.2 - Offline Cache
+# LxNoir WebKit Host v2.5
 
 CACHE:
 ./index.html
 ./imgz.jpg
-./foto.png
 ./style.css
 ./updateblocker.bin
+./900goldhen/index.html
 
 NETWORK:
 *
