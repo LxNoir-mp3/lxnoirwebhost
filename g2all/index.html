@@ -219,6 +219,8 @@
       const urlParams = new URLSearchParams(window.location.search);
       const isBlocker = urlParams.get("payload") === "updateblocker";
       const msgsEl = document.getElementById("msgs");
+      const statusEl = document.getElementById("status");
+      const consoleEl = document.getElementById("console");
       const subEl = document.getElementById("subTitle");
       const loaderWrap = document.getElementById("lxLoaderWrap");
 
@@ -236,10 +238,59 @@
       window.pl_path = payloadTarget;
       window.payloadFile = payloadTarget;
       window.PAYLOAD_BIN_URL = payloadTarget;
+      window.GOLDHEN_PATH = `./${fwFolder}/goldhen.bin`;
 
       if (isBlocker) {
         subEl.textContent = "PS4 SYSTEM UPDATE BLOCKER BY LXNOIR";
-        msgsEl.textContent = "Memuat Disable Updates (updateblocker.bin)...";
+        msgsEl.textContent = "Menyiapkan updateblocker.bin...";
+      } else {
+        msgsEl.textContent = `Menyiapkan exploit & GoldHEN FW ${fwFolder}...`;
+      }
+
+      function syncLiveStatus() {
+        const st = (statusEl && statusEl.textContent ? statusEl.textContent : "").trim();
+        const cn = (consoleEl && consoleEl.textContent ? consoleEl.textContent : "").trim();
+        const latest = st || cn;
+        if (latest) {
+          msgsEl.textContent = latest;
+        }
+        const low = `${st} ${cn}`.toLowerCase();
+        if (
+          low.includes("goldhen loaded") ||
+          low.includes("payload sent") ||
+          low.includes("jailbreak done") ||
+          low.includes("done!") ||
+          low.includes("success")
+        ) {
+          loaderWrap.classList.add("done");
+          clearInterval(statusWatcher);
+        } else if (
+          low.includes("failed") ||
+          low.includes("error") ||
+          low.includes("not supported")
+        ) {
+          loaderWrap.classList.add("err");
+          clearInterval(statusWatcher);
+        }
+      }
+
+      const statusWatcher = setInterval(syncLiveStatus, 250);
+
+      function triggerLoadedModules() {
+        const candidates = [
+          window.startExploit,
+          window.runExploit,
+          window.psfree_main,
+          window.lapse_main,
+          window.main
+        ];
+        for (let i = 0; i < candidates.length; i++) {
+          if (typeof candidates[i] === "function") {
+            try {
+              candidates[i]();
+            } catch (e) {}
+          }
+        }
       }
 
       const scriptsToLoad = [
@@ -249,19 +300,9 @@
         `./${fwFolder}/send.js`
       ];
 
-      let loadedCount = 0;
-
       function loadNext(idx) {
         if (idx >= scriptsToLoad.length) {
-          if (loadedCount > 0) {
-            loaderWrap.classList.add("done");
-            msgsEl.textContent = isBlocker
-              ? "Payload updateblocker.bin siap / diproses."
-              : "Modul exploit FW 9.00 termuat.";
-          } else {
-            loaderWrap.classList.add("err");
-            msgsEl.textContent = "Skrip exploit tidak ditemukan di cache offline.";
-          }
+          triggerLoadedModules();
           return;
         }
 
@@ -269,11 +310,13 @@
         s.src = scriptsToLoad[idx];
         s.async = false;
         s.onload = () => {
-          loadedCount++;
+          msgsEl.textContent = `Memuat ${scriptsToLoad[idx].split("/").pop()}...`;
           loadNext(idx + 1);
         };
         s.onerror = () => {
-          loadNext(idx + 1);
+          msgsEl.textContent = `Gagal memuat ${scriptsToLoad[idx].split("/").pop()} (cek cache).`;
+          loaderWrap.classList.add("err");
+          clearInterval(statusWatcher);
         };
         document.body.appendChild(s);
       }
@@ -281,5 +324,4 @@
       loadNext(0);
     })();
   </script>
-</body>
-</html>
+
