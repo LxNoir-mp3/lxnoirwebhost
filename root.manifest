@@ -1,11 +1,13 @@
 CACHE MANIFEST
-# v6.3 - LxNoir PS4 FW 9.00 Offline Host
+# v7.0 - LxNoir Root Offline Cache
 
 CACHE:
 index.html
 imgz.jpg
 updateblocker.bin
 g2all/index.html
+g2all/cache900.html
+g2all/900.manifest
 g2all/goldhen_2.4b18.14.bin
 g2all/900/index.html
 g2all/900/alert.js
