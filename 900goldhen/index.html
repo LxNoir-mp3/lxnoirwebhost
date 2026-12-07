@@ -5,67 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LxNoir — PS4 9.00 FW Payload Loader</title>
   <style>
-    :root {
-      --bg-dark: #070b14;
-      --glass-bg: linear-gradient(145deg, rgba(22, 32, 56, 0.72), rgba(11, 16, 30, 0.84));
-      --glass-sub: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
-      --border: rgba(255, 255, 255, 0.28);
-      --accent: #4da3ff;
-      --accent-2: #8b6cff;
-      --text: #f5f8ff;
-      --muted: #c2cee8;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 13px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       min-height: 100%;
-      background-color: var(--bg-dark);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow-x: hidden;
+      background-color: #070b14;
+      color: #f5f8ff;
+      font-family: system-ui, -apple-system, sans-serif;
     }
-
     body {
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(77, 163, 255, 0.24), transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(139, 108, 255, 0.22), transparent 45%),
-        linear-gradient(180deg, rgba(6, 9, 18, 0.50) 0%, rgba(6, 9, 18, 0.84) 100%),
+        linear-gradient(180deg, rgba(6, 9, 18, 0.72) 0%, rgba(6, 9, 18, 0.90) 100%),
         url('../imgz.jpg');
-      background-size: cover, cover, cover, cover;
-      background-position: center, center, center, center top;
-      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
     }
-
-    .liquid-panel {
-      background: var(--glass-bg);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-      border: 1px solid var(--border);
-      box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.10),
-        0 18px 42px rgba(0, 0, 0, 0.52);
+    .panel {
+      background: rgba(13, 19, 34, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
     }
-
     .container {
-      max-width: 980px;
+      max-width: 960px;
       margin: 24px auto;
       padding: 0 20px 36px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
-
     .topbar {
-      border-radius: var(--radius-lg);
       padding: 16px 22px;
       display: flex;
       flex-wrap: wrap;
@@ -73,52 +41,26 @@
       justify-content: space-between;
       gap: 12px;
     }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand-group { display: flex; align-items: center; gap: 12px; }
     .brand-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 30%, #ffffff, var(--accent));
-      box-shadow: 0 0 14px rgba(77, 163, 255, 0.95);
+      width: 11px; height: 11px; border-radius: 50%;
+      background: #4da3ff;
     }
-
-    .brand-name {
-      font-size: 1.08rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .brand-name { font-size: 1.08rem; font-weight: 800; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--glass-sub);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      font-size: 0.82rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #dce7ff;
     }
-
     .chip-fw {
       color: #b7dcff;
-      border-color: rgba(110, 185, 255, 0.6);
-      background: rgba(77, 163, 255, 0.22);
+      border-color: rgba(110, 185, 255, 0.55);
+      background: rgba(77, 163, 255, 0.20);
     }
-
     .hero-card {
-      border-radius: var(--radius-lg);
       padding: 34px 24px;
       text-align: center;
       display: flex;
@@ -126,127 +68,55 @@
       align-items: center;
       gap: 14px;
     }
-
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.80rem; font-weight: 700;
       text-transform: uppercase;
       background: rgba(77, 163, 255, 0.20);
-      border: 1px solid rgba(150, 205, 255, 0.55);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(150, 205, 255, 0.45);
       color: #cfe6ff;
     }
-
-    .loading-title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      line-height: 1.25;
-    }
-
-    .loading-sub {
-      font-size: 0.96rem;
-      color: var(--muted);
-      max-width: 560px;
-      line-height: 1.5;
-    }
-
+    .loading-title { font-size: 1.5rem; font-weight: 800; line-height: 1.25; }
+    .loading-sub { font-size: 0.95rem; color: #c2cee8; max-width: 560px; line-height: 1.5; }
     .progress-track {
-      width: 100%;
-      max-width: 440px;
-      height: 7px;
+      width: 100%; max-width: 420px; height: 6px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 4px;
     }
-
     .progress-bar {
-      width: 55%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      animation: pulseSlide 1.6s ease-in-out infinite;
+      width: 50%; height: 100%;
+      background: linear-gradient(90deg, #4da3ff, #8b6cff);
+      animation: slide 1.5s linear infinite;
     }
-
-    @keyframes pulseSlide {
-      0% { transform: translateX(-65%); }
-      50% { transform: translateX(85%); }
-      100% { transform: translateX(-65%); }
+    @keyframes slide {
+      0% { transform: translateX(-80%); }
+      100% { transform: translateX(180%); }
     }
-
-    .credits-box {
-      border-radius: var(--radius-md);
-      padding: 18px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .credits-label {
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .credits-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
+    .credits-box { padding: 16px 22px; display: flex; flex-direction: column; gap: 10px; }
+    .credits-label { font-size: 0.80rem; font-weight: 800; text-transform: uppercase; color: #c2cee8; }
+    .credits-list { display: flex; flex-wrap: wrap; gap: 10px; }
     .credit-badge {
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--glass-sub);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #eef4ff;
+      padding: 7px 13px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.90rem; font-weight: 700;
     }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .action-row { display: flex; justify-content: space-between; gap: 12px; }
     .btn {
-      display: inline-block;
       text-decoration: none;
-      padding: 11px 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: var(--glass-sub);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 700;
+      padding: 10px 18px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(20, 28, 48, 0.92);
+      color: #f5f8ff; font-size: 0.92rem; font-weight: 700;
       cursor: pointer;
-    }
-
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.20);
-      border-color: rgba(255, 255, 255, 0.45);
     }
   </style>
 </head>
-<body onload="setTimeout(startExploitChain, 500)">
+<body onload="setTimeout(bootExploit, 600)">
   <main class="container">
-    <header class="topbar liquid-panel">
+    <header class="topbar panel">
       <div class="brand-group">
         <span class="brand-dot"></span>
         <span class="brand-name">PS4 9.00 FW Host by LxNoir</span>
@@ -258,18 +128,16 @@
       </div>
     </header>
 
-    <section class="hero-card liquid-panel">
+    <section class="hero-card panel">
       <div class="status-pill" id="modePill">WebKit &amp; Payload Loader</div>
       <h1 class="loading-title" id="msgs">Loading GoldHEN v2.4b18.12... Please Wait</h1>
       <p class="loading-sub" id="subDesc">
         Menyiapkan payload dan proses exploit untuk PlayStation 4 Firmware 9.00. Jangan tutup browser sampai notifikasi selesai muncul.
       </p>
-      <div class="progress-track">
-        <div class="progress-bar"></div>
-      </div>
+      <div class="progress-track"><div class="progress-bar"></div></div>
     </section>
 
-    <section class="credits-box liquid-panel">
+    <section class="credits-box panel">
       <div class="credits-label">Special Thanks to:</div>
       <div class="credits-list">
         <span class="credit-badge">sleirsgoevy</span>
@@ -289,7 +157,6 @@
     const urlParams = new URLSearchParams(window.location.search);
     const isBlocker = urlParams.get("payload") === "updateblocker";
 
-    // Target file payload biner (GoldHEN default atau Disable Updates)
     window.PAYLOAD_BIN_URL = isBlocker ? "../updateblocker.bin" : "./goldhen.bin";
     window.pl_path = window.PAYLOAD_BIN_URL;
     window.payloadFile = window.PAYLOAD_BIN_URL;
@@ -299,12 +166,13 @@
       document.getElementById("modePill").textContent = "System Update Blocker";
       document.getElementById("msgs").textContent = "Loading Disable Updates (updateblocker.bin)...";
       document.getElementById("subDesc").textContent =
-        "Memblokir pembaruan sistem Sony PS4 secara permanen di partisi internal. Tunggu hingga notifikasi 'Disabled updates!' muncul.";
+        "Memblokir pembaruan sistem Sony PS4 secara permanen. Tunggu hingga notifikasi 'Disabled updates!' muncul.";
     }
 
-    function loadScriptAsync(src) {
+    function addScript(src, isModule) {
       return new Promise((resolve) => {
         const s = document.createElement("script");
+        if (isModule) s.type = "module";
         s.src = src;
         s.onload = () => resolve(true);
         s.onerror = () => resolve(false);
@@ -312,53 +180,29 @@
       });
     }
 
-    function loadModuleAsync(src) {
-      return new Promise((resolve) => {
-        const s = document.createElement("script");
-        s.type = "module";
-        s.src = src;
-        s.onload = () => resolve(true);
-        s.onerror = () => resolve(false);
-        document.body.appendChild(s);
-      });
-    }
-
-    async function startExploitChain() {
-      const msgEl = document.getElementById("msgs");
-
-      // 1. Cek engine PSFree + Lapse (9.00 No-USB modern)
-      const hasPsfree = await loadModuleAsync("./psfree.mjs") || await loadScriptAsync("./psfree.js");
-      if (hasPsfree) {
-        await loadModuleAsync("./lapse.mjs") || await loadScriptAsync("./lapse.js");
-        await loadScriptAsync("./config.js") || await loadScriptAsync("./payload.js");
-        if (typeof window.runExploit === "function") window.runExploit();
+    async function bootExploit() {
+      // Jalankan PSFree / Lapse jika pakai module
+      if (await addScript("./psfree.mjs", true)) {
+        await addScript("./lapse.mjs", true);
+        await addScript("./config.js", false);
         return;
       }
-
-      // 2. Cek engine pOOBs4 / WebKit klasik (int64 + rop + kexploit + payload)
-      const hasClassic = await loadScriptAsync("./int64.js");
-      if (hasClassic) {
-        await loadScriptAsync("./rop.js");
-        await loadScriptAsync("./kexploit.js");
-        await loadScriptAsync("./webkit.js");
-        await loadScriptAsync("./payload.js");
-        if (typeof window.poc === "function") window.poc();
+      // Jalankan versi JS standar
+      if (await addScript("./psfree.js", false)) {
+        await addScript("./lapse.js", false);
+        await addScript("./payload.js", false);
         return;
       }
+      // Jalankan engine klasik / all-in-one
+      await addScript("./int64.js", false);
+      await addScript("./rop.js", false);
+      await addScript("./kexploit.js", false);
+      await addScript("./webkit.js", false);
+      await addScript("./exploit.js", false);
+      await addScript("./payload.js", false);
 
-      // 3. Cek loader all-in-one (exploit.js)
-      const hasSingle = await loadScriptAsync("./exploit.js");
-      if (hasSingle) {
-        await loadScriptAsync("./payload.js");
-        if (typeof window.poc === "function") window.poc();
-        if (typeof window.runExploit === "function") window.runExploit();
-        return;
-      }
-
-      // 4. Jika di folder 900goldhen/ belum ada satu pun file engine JS, tampilkan peringatan jelas
-      msgEl.textContent = "File Exploit JS (psfree.js / exploit.js) Belum Ada di Folder 900goldhen!";
-      document.getElementById("subDesc").textContent =
-        "Unggah file engine exploit 9.00 (.js / .mjs) dan goldhen.bin ke dalam folder 900goldhen/ di repositori GitHub kamu.";
+      if (typeof window.poc === "function") window.poc();
+      if (typeof window.runExploit === "function") window.runExploit();
     }
   </script>
 </body>
