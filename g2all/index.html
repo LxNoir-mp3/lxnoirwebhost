@@ -1,126 +1,211 @@
 <!DOCTYPE html>
-<html lang="en" manifest="900.manifest">
+<html lang="id">
 <head>
-<meta charset="UTF-8">
-<title>PS4 9.00 GoldHEN Host by LxNoir</title>
-<link rel="stylesheet" href="../style.css">
-<style>
-  body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    overflow: hidden;
-  }
-  .loader-card {
-    background: rgba(10, 10, 14, 0.68);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 22px;
-    padding: 44px 56px;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-    max-width: 520px;
-    width: 85%;
-  }
-  .brand {
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: #ffffff;
-    margin: 0 0 6px 0;
-    text-transform: uppercase;
-  }
-  .sub {
-    font-size: 13px;
-    color: #a1a1aa;
-    letter-spacing: 1.5px;
-    margin: 0 0 28px 0;
-  }
-  .spinner {
-    width: 46px;
-    height: 46px;
-    border: 3px solid rgba(255, 255, 255, 0.12);
-    border-top-color: #ffffff;
-    border-radius: 50%;
-    margin: 0 auto 22px auto;
-    animation: spin 0.9s linear infinite;
-  }
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-  #msgs {
-    font-size: 18px;
-    color: #f4f4f5;
-    margin: 0 0 24px 0;
-    font-weight: 500;
-  }
-  .credits {
-    font-size: 12px;
-    color: #71717a;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 16px;
-    margin: 0;
-    letter-spacing: 1px;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LXNOIR — PS4 9.00 No-USB GoldHEN Host</title>
+  <style>
+    :root {
+      --glass-bg: rgba(14, 19, 32, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --glass-highlight: rgba(255, 255, 255, 0.34);
+      --text-main: #f4f7ff;
+      --text-muted: #c2cee8;
+      --accent-blue: #4da3ff;
+      --accent-purple: #9b87ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: #090d16;
+      background-image:
+        linear-gradient(180deg, rgba(7, 10, 18, 0.45) 0%, rgba(7, 10, 18, 0.68) 100%),
+        url('../imgz.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .glass-card {
+      width: 100%;
+      max-width: 620px;
+      padding: 38px 32px;
+      border-radius: 26px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1.5px 1px var(--glass-highlight),
+        0 24px 54px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .title {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #96cbff;
+    }
+
+    /* === LXNOIR LIQUID GLASS SPINNER & LOADING BAR === */
+    .lx-loader-wrap {
+      margin: 14px auto 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .lx-spinner {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3.5px solid rgba(255, 255, 255, 0.16);
+      border-top-color: var(--accent-blue);
+      border-right-color: var(--accent-purple);
+      box-shadow: 0 0 22px rgba(77, 163, 255, 0.5);
+      animation: lxSpin 0.85s linear infinite;
+    }
+
+    .lx-progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .lx-progress-bar {
+      width: 44%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-blue));
+      box-shadow: 0 0 16px rgba(77, 163, 255, 0.85);
+      animation: lxSlide 1.35s ease-in-out infinite;
+    }
+
+    .lx-loader-wrap.done .lx-spinner {
+      animation: none;
+      border-color: #38e59b;
+      box-shadow: 0 0 20px rgba(56, 229, 155, 0.6);
+    }
+
+    .lx-loader-wrap.done .lx-progress-bar {
+      animation: none;
+      width: 100%;
+      background: linear-gradient(90deg, #27c985, #56f0b0);
+      box-shadow: 0 0 16px rgba(56, 229, 155, 0.75);
+    }
+
+    @keyframes lxSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes lxSlide {
+      0% { transform: translateX(-110%); }
+      50% { transform: translateX(85%); }
+      100% { transform: translateX(250%); }
+    }
+
+    .status-msg {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .footer-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .back-btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+  </style>
 </head>
 <body>
-  <div class="loader-card">
-    <h1 class="brand">LxNoir</h1>
-    <p class="sub">PS4 9.00 GOLDHEN HOST BY LXNOIR</p>
-    <div class="spinner"></div>
-    <p id="msgs">Loading GoldHEN v2.4b18.14... Please Wait</p>
-    <p class="credits">PS4 9.00 No-USB WebKit Host by LxNoir</p>
-  </div>
+  <main class="glass-card">
+    <div class="title">LXNOIR</div>
+    <div class="subtitle">PS4 9.00 GOLDHEN HOST BY LXNOIR</div>
 
-<script>
-window.addEventListener("error", function(e) {
-    document.getElementById("msgs").innerHTML = "Error: " + (e.message || "Script gagal dimuat");
-});
-window.addEventListener("unhandledrejection", function(e) {
-    document.getElementById("msgs").innerHTML = "File kurang: " + (e.reason && e.reason.message ? e.reason.message : e.reason);
-});
+    <div class="lx-loader-wrap" id="lxLoaderWrap" aria-hidden="true">
+      <div class="lx-spinner"></div>
+      <div class="lx-progress-track">
+        <div class="lx-progress-bar"></div>
+      </div>
+    </div>
 
-if (window.applicationCache) {
-    window.applicationCache.addEventListener("downloading", function() {
-        document.getElementById("msgs").innerHTML = "Menyimpan Offline Cache...";
-    });
-    window.applicationCache.addEventListener("progress", function(e) {
-        if (e.lengthComputable) {
-            var pct = Math.round((e.loaded / e.total) * 100);
-            document.getElementById("msgs").innerHTML = "Installing Offline Cache: " + pct + "%";
+    <div class="status-msg" id="msgs">Memuat Exploit &amp; GoldHEN...</div>
+    <div class="footer-note">PS4 9.00 No-USB WebKit Host by LxNoir</div>
+    <a href="../index.html" class="back-btn">Kembali ke Hub</a>
+  </main>
+
+  <script>
+    (function () {
+      const loaderWrap = document.getElementById("lxLoaderWrap");
+      const checkDone = setInterval(() => {
+        const txt = (document.body.innerText || "").toLowerCase();
+        if (
+          txt.includes("loaded") ||
+          txt.includes("done") ||
+          txt.includes("success") ||
+          txt.includes("disabled updates")
+        ) {
+          if (loaderWrap) loaderWrap.classList.add("done");
+          clearInterval(checkDone);
         }
-    });
-    window.applicationCache.addEventListener("cached", function() {
-        document.getElementById("msgs").innerHTML = "Offline Cache Selesai! Tutup & Buka Ulang Browser.";
-    });
-    window.applicationCache.addEventListener("error", function() {
-        document.getElementById("msgs").innerHTML = "Gagal Cache! Cek daftar file di 900.manifest.";
-    });
-}
+      }, 300);
+    })();
+  </script>
 
-var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
-var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1] : "Unknown";
-var fwNum = parseFloat(fwVersion);
-
-if (!isPS4) {
-    document.getElementById("msgs").innerHTML = "Only for PS4 Firmware 9.00 (Detected: " + fwVersion + ")";
-} else if (fwNum >= 9.00 && fwNum <= 9.60) {
-    var script = document.createElement('script');
-    script.type = 'module';
-    script.src = "900/alert.js";
-    script.onerror = function() {
-        document.getElementById("msgs").innerHTML = "900/alert.js tidak ditemukan!";
-    };
-    document.head.appendChild(script);
-} else {
-    document.getElementById("msgs").innerHTML = 'Unsupported Firmware: <span style="color: #f87171;">' + fwVersion + '</span>';
-}
-</script>
+  <!-- TEMPELKAN SCRIPT EXPLOIT ASLI G2ALL KAMU DI BAWAH INI -->
 </body>
 </html>
