@@ -556,6 +556,107 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
+
+    /* === CHANGELOG MODAL === */
+    .cl-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 8, 16, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .cl-overlay.open {
+      display: flex;
+    }
+
+    .cl-modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 82vh;
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      background: linear-gradient(
+        155deg,
+        rgba(20, 28, 48, 0.94) 0%,
+        rgba(11, 15, 28, 0.97) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 24px 54px rgba(0, 0, 0, 0.80);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .cl-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+    }
+
+    .cl-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-right: 4px;
+    }
+
+    .cl-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .cl-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .cl-ver {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #96cbff;
+    }
+
+    .cl-date {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(77, 163, 255, 0.18);
+      border: 1px solid rgba(77, 163, 255, 0.40);
+      color: #cfe3ff;
+    }
+
+    .cl-ul {
+      margin-left: 18px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
   </style>
 </head>
 <body>
@@ -583,6 +684,7 @@
         <span class="badge badge-fw" id="fwBadge">FW: 9.00</span>
         <span class="badge">GoldHEN Multi-FW</span>
         <span class="badge">LxNoir v2.0</span>
+        <button type="button" class="btn btn-sm" id="changelogBtn">Changelog</button>
         <button type="button" class="btn btn-sm" id="reloadBtn">Muat Ulang</button>
       </div>
     </header>
@@ -709,6 +811,39 @@
       <div class="log-box" id="logBox"></div>
     </section>
   </main>
+
+  <div class="cl-overlay" id="clOverlay" role="dialog" aria-modal="true" aria-labelledby="clTitle">
+    <div class="cl-modal">
+      <div class="cl-head">
+        <div class="cl-title" id="clTitle">Changelog — LxNoir Host</div>
+        <button type="button" class="btn btn-sm" id="closeChangelogBtn">Tutup</button>
+      </div>
+      <div class="cl-list">
+        <div class="cl-item">
+          <div class="cl-item-top">
+            <span class="cl-ver">v2.0 — PSFree + Lapse No-USB &amp; Liquid Glass UI</span>
+            <span class="cl-date">Terbaru</span>
+          </div>
+          <ul class="cl-ul">
+            <li>Dukungan exploit FW 9.00 No-USB (PSFree + Lapse) langsung dari browser PS4.</li>
+            <li>Pemilih firmware otomatis (User-Agent) &amp; manual untuk FW 5.05–12.02.</li>
+            <li>Dukungan Offline Cache (AppCache manifest) &amp; tombol Disable Updates.</li>
+            <li>Penambahan panel Changelog dan Log Aktivitas WebKit real-time.</li>
+          </ul>
+        </div>
+
+        <div class="cl-item">
+          <div class="cl-item-top">
+            <span class="cl-ver">v1.0 — Rilis Awal LxNoir WebKit Host</span>
+            <span class="cl-date">Initial</span>
+          </div>
+          <ul class="cl-ul">
+            <li>Peluncuran hub multi-firmware untuk memuat GoldHEN pada PS4.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const fwDropdown = document.getElementById("fwDropdown");
@@ -900,6 +1035,24 @@
 
     document.getElementById("clearLogBtn").addEventListener("click", () => {
       logBox.textContent = "";
+    });
+
+    const clBtn = document.getElementById("changelogBtn");
+    const clOverlay = document.getElementById("clOverlay");
+    const closeClBtn = document.getElementById("closeChangelogBtn");
+
+    clBtn.addEventListener("click", () => {
+      clOverlay.classList.add("open");
+    });
+
+    closeClBtn.addEventListener("click", () => {
+      clOverlay.classList.remove("open");
+    });
+
+    clOverlay.addEventListener("click", (e) => {
+      if (e.target === clOverlay) {
+        clOverlay.classList.remove("open");
+      }
     });
 
     initAppCacheMonitor();
