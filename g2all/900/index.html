@@ -154,7 +154,6 @@
     const urlParams = new URLSearchParams(window.location.search);
     const isBlocker = urlParams.get("payload") === "updateblocker";
 
-    // Target binary payload (mundur 2 folder ke root jika updateblocker.bin di root)
     window.PAYLOAD_BIN_URL = isBlocker ? "../../updateblocker.bin" : "./goldhen.bin";
     window.pl_path = window.PAYLOAD_BIN_URL;
     window.payloadFile = window.PAYLOAD_BIN_URL;
@@ -168,11 +167,9 @@
     }
   </script>
 
-  <!-- Urutan skrip asli di dalam folder g2all/900/ -->
   <script src="./alert.js"></script>
-  <script src="./config.js"></script>
-  <script src="./send.js"></script>
   <script type="module" src="./psfree.js"></script>
   <script type="module" src="./lapse.js"></script>
 </body>
 </html>
+
