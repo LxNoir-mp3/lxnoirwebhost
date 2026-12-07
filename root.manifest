@@ -1,11 +1,12 @@
 CACHE MANIFEST
-# v3.6 - LxNoir PS4 Offline Hub
+# v4.1 - LxNoir PS4 Offline Hub
 
 CACHE:
 index.html
 imgz.jpg
 updateblocker.bin
 g2all/index.html
+g2all/900/index.html
 g2all/900/config.js
 g2all/900/lapse.js
 g2all/900/psfree.js
