@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" manifest="../root.manifest">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -75,7 +75,6 @@
       color: #96cbff;
     }
 
-    /* === LXNOIR LIQUID GLASS SPINNER & LOADING BAR === */
     .lx-loader-wrap {
       margin: 14px auto 8px;
       display: flex;
@@ -223,7 +222,6 @@
       const subEl = document.getElementById("subTitle");
       const loaderWrap = document.getElementById("lxLoaderWrap");
 
-      // Deteksi folder FW otomatis (default 900)
       const ua = navigator.userAgent || "";
       const fwMatch = ua.match(/PlayStation 4\/([0-9]+\.[0-9]+)/i);
       let fwFolder = "900";
@@ -234,7 +232,6 @@
         }
       }
 
-      // Target payload otomatis (GoldHEN atau Disable Updates)
       const payloadTarget = isBlocker ? "../updateblocker.bin" : `./${fwFolder}/goldhen.bin`;
       window.pl_path = payloadTarget;
       window.payloadFile = payloadTarget;
@@ -245,7 +242,13 @@
         msgsEl.textContent = "Memuat Disable Updates (updateblocker.bin)...";
       }
 
-      // Pantau status selesai atau gagal untuk mengubah warna spinner
+      const offlineWatchdog = setTimeout(() => {
+        if (!loaderWrap.classList.contains("done") && !loaderWrap.classList.contains("err")) {
+          loaderWrap.classList.add("err");
+          msgsEl.textContent = "Gagal memuat modul/payload di mode offline.";
+        }
+      }, 12000);
+
       const checkState = setInterval(() => {
         const txt = (document.body.innerText || "").toLowerCase();
         if (
@@ -255,29 +258,19 @@
           txt.includes("disabled updates")
         ) {
           loaderWrap.classList.add("done");
+          clearTimeout(offlineWatchdog);
           clearInterval(checkState);
         } else if (txt.includes("failed") || txt.includes("error")) {
           loaderWrap.classList.add("err");
+          clearTimeout(offlineWatchdog);
           clearInterval(checkState);
         }
       }, 300);
 
-      // Muat mesin exploit bawaan folder g2all/900/ secara berurutan
-      const alertScript = document.createElement("script");
-      alertScript.src = `./${fwFolder}/alert.js`;
-      alertScript.onload = () => {
-        const modScript = document.createElement("script");
-        modScript.type = "module";
-        modScript.textContent = `import "./${fwFolder}/psfree.js";`;
-        document.body.appendChild(modScript);
-      };
-      alertScript.onerror = () => {
-        const modScript = document.createElement("script");
-        modScript.type = "module";
-        modScript.textContent = `import "./${fwFolder}/psfree.js";`;
-        document.body.appendChild(modScript);
-      };
-      document.body.appendChild(alertScript);
+      const modScript = document.createElement("script");
+      modScript.type = "module";
+      modScript.textContent = `import "./${fwFolder}/psfree.js";`;
+      document.body.appendChild(modScript);
     })();
   </script>
 </body>
