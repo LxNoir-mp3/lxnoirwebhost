@@ -900,12 +900,13 @@
       const fwCode = activeFw.replace(".", "");
       const url = targetUrl || FW_PATHS[activeFw] || "./g2all/index.html";
       try {
+        localStorage.removeItem("lxnoir_loader_payload_path");
         localStorage.setItem("lxnoir_fw_folder", fwCode);
         localStorage.setItem("lxnoir_is_blocker", isBlocker ? "1" : "0");
       } catch (e) {}
       statusText.textContent = `${label} untuk FW ${activeFw}...`;
       addLog(`${label} (FW ${activeFw}) -> ${url}`);
-      window.location.href = url;
+      window.location.assign(url);
     }
 
     function toggleDropdown(forceState) {
@@ -989,7 +990,7 @@
       appCache.addEventListener("error", () => {
         if (cachePill) cachePill.textContent = navigator.onLine ? "CEK MANIFEST" : "MODE OFFLINE";
         addLog(navigator.onLine
-          ? "[Cache] Gagal sinkron manifest: cek apakah ada file di root.manifest yang 404 atau MIME type bukan text/cache-manifest."
+          ? "[Cache] Gagal sinkron manifest: cek root.manifest atau MIME type di vercel.json."
           : "[Cache] Berjalan dalam mode offline lokal.");
       });
     }
