@@ -13,8 +13,6 @@
       --text-muted: #c2cee8;
       --accent-blue: #4da3ff;
       --accent-purple: #9b87ff;
-      --ok-green: #38e59b;
-      --err-red: #ff5c7c;
     }
 
     * {
@@ -119,7 +117,7 @@
 
     .lx-loader-wrap.done .lx-spinner {
       animation: none;
-      border-color: var(--ok-green);
+      border-color: #38e59b;
       box-shadow: 0 0 20px rgba(56, 229, 155, 0.6);
     }
 
@@ -132,7 +130,7 @@
 
     .lx-loader-wrap.err .lx-spinner {
       animation: none;
-      border-color: var(--err-red);
+      border-color: #ff5c7c;
       box-shadow: 0 0 20px rgba(255, 92, 124, 0.6);
     }
 
@@ -154,30 +152,10 @@
     }
 
     .status-msg {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: #ffffff;
       margin-top: 4px;
-    }
-
-    .cache-badge {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #96cbff;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .cache-badge.ok {
-      color: var(--ok-green);
-      border-color: rgba(56, 229, 155, 0.45);
-    }
-
-    .cache-badge.err {
-      color: var(--err-red);
-      border-color: rgba(255, 92, 124, 0.45);
     }
 
     .footer-note {
@@ -226,14 +204,12 @@
     </div>
 
     <div class="status-msg" id="msgs">Memuat Exploit &amp; GoldHEN...</div>
-    <div class="cache-badge" id="cacheStatus">Cache: Mengecek manifest...</div>
     <div id="status" style="display:none;"></div>
     <div id="console" style="display:none;"></div>
     <div class="footer-note">PS4 9.00 No-USB WebKit Host by LxNoir</div>
 
     <div class="btn-row">
       <a href="../index.html" class="back-btn">Kembali ke Hub</a>
-      <a href="./900/index.html" id="manualGoBtn" class="back-btn">Masuk 900</a>
       <button type="button" class="back-btn" onclick="location.reload()">Muat Ulang</button>
     </div>
   </main>
@@ -244,8 +220,6 @@
       const isBlocker = urlParams.get("payload") === "updateblocker";
       const msgsEl = document.getElementById("msgs");
       const subEl = document.getElementById("subTitle");
-      const cacheEl = document.getElementById("cacheStatus");
-      const manualBtn = document.getElementById("manualGoBtn");
       const loaderWrap = document.getElementById("lxLoaderWrap");
 
       const ua = navigator.userAgent || "";
@@ -258,89 +232,78 @@
         }
       }
 
-      // Path relatif dari dalam /g2all/ ke /g2all/<fw>/goldhen.bin dan /updateblocker.bin
-      const payloadTarget = isBlocker
-        ? "../updateblocker.bin"
-        : `./${fwFolder}/goldhen.bin`;
-
-      // Path relatif dari dalam /g2all/<fw>/index.html ke file payload
-      const loaderPayloadPath = isBlocker
-        ? "../../updateblocker.bin"
-        : "./goldhen.bin";
-
+      const payloadTarget = isBlocker ? "../updateblocker.bin" : `./${fwFolder}/goldhen.bin`;
       try {
-        localStorage.setItem("lxnoir_fw_folder", fwFolder);
         localStorage.setItem("lxnoir_payload_target", payloadTarget);
-        localStorage.setItem("lxnoir_loader_payload_path", loaderPayloadPath);
         localStorage.setItem("lxnoir_is_blocker", isBlocker ? "1" : "0");
       } catch (e) {}
 
-      const targetPage = isBlocker
-        ? `./${fwFolder}/index.html?payload=updateblocker&fw=${fwFolder}`
-        : `./${fwFolder}/index.html?fw=${fwFolder}`;
+      window.pl_path = payloadTarget;
+      window.payloadFile = payloadTarget;
+      window.PAYLOAD_BIN_URL = payloadTarget;
+      window.GOLDHEN_PATH = `./${fwFolder}/goldhen.bin`;
 
-      if (manualBtn) {
-        manualBtn.setAttribute("href", targetPage);
-      }
+      const targetPage = isBlocker
+        ? `./${fwFolder}/index.html?payload=updateblocker`
+        : `./${fwFolder}/index.html`;
 
       if (isBlocker) {
         subEl.textContent = "PS4 SYSTEM UPDATE BLOCKER BY LXNOIR";
-        msgsEl.textContent = `Menyiapkan loader FW ${fwFolder} (updateblocker.bin)...`;
+        msgsEl.textContent = `Mengalihkan ke loader FW ${fwFolder} (updateblocker.bin)...`;
       } else {
-        msgsEl.textContent = `Menyiapkan exploit & GoldHEN FW ${fwFolder}...`;
+        msgsEl.textContent = `Mengalihkan ke exploit & GoldHEN FW ${fwFolder}...`;
       }
 
-      let redirected = false;
-      function goNext() {
-        if (redirected) return;
-        redirected = true;
+      let moved = false;
+      function proceed() {
+        if (moved) return;
+        moved = true;
         loaderWrap.classList.remove("err");
         loaderWrap.classList.add("done");
-        window.location.href = targetPage;
+        setTimeout(() => {
+          window.location.href = targetPage;
+        }, 200);
       }
 
       const appCache = window.applicationCache;
-      if (appCache) {
-        appCache.addEventListener("checking", function () {
-          cacheEl.textContent = "Cache: Memeriksa update manifest...";
-        }, false);
+      if (appCache && appCache.status !== appCache.UNCACHED) {
+        if (appCache.status === appCache.UPDATEREADY) {
+          try { appCache.swapCache(); } catch (e) {}
+          proceed();
+          return;
+        }
+        if (appCache.status === appCache.IDLE) {
+          proceed();
+          return;
+        }
 
-        appCache.addEventListener("downloading", function () {
-          cacheEl.textContent = "Cache: Mengunduh file offline...";
-        }, false);
+        const safetyTimer = setTimeout(proceed, 1800);
 
         appCache.addEventListener("cached", function () {
-          cacheEl.textContent = "Cache: Tersimpan (Offline Siap)";
-          cacheEl.classList.add("ok");
-          setTimeout(goNext, 250);
+          clearTimeout(safetyTimer);
+          proceed();
         }, false);
 
         appCache.addEventListener("updateready", function () {
-          try {
-            appCache.swapCache();
-          } catch (e) {}
-          cacheEl.textContent = "Cache: Diperbarui (Offline Siap)";
-          cacheEl.classList.add("ok");
-          setTimeout(goNext, 250);
+          clearTimeout(safetyTimer);
+          try { appCache.swapCache(); } catch (e) {}
+          proceed();
         }, false);
 
         appCache.addEventListener("noupdate", function () {
-          cacheEl.textContent = "Cache: Sudah terbaru";
-          cacheEl.classList.add("ok");
-          setTimeout(goNext, 250);
+          clearTimeout(safetyTimer);
+          proceed();
         }, false);
 
         appCache.addEventListener("error", function () {
-          cacheEl.textContent = "Cache: Gagal sinkron manifest (cek file 404 di root.manifest)";
-          cacheEl.classList.remove("ok");
-          cacheEl.classList.add("err");
+          clearTimeout(safetyTimer);
           loaderWrap.classList.remove("done");
           loaderWrap.classList.add("err");
-          msgsEl.textContent = "Offline cache gagal — cek path file di root.manifest";
-          // Tetap izinkan masuk manual via tombol 'Masuk 900' tanpa loop paksa
+          msgsEl.textContent = "Peringatan cache manifest — tetap mengalihkan ke loader...";
+          setTimeout(proceed, 600);
         }, false);
       } else {
-        setTimeout(goNext, 300);
+        proceed();
       }
     })();
   </script>
