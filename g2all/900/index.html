@@ -125,7 +125,7 @@
     }
 
     .bar-fill {
-      width: 35%;
+      width: 45%;
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #4da3ff, #8e78ff);
@@ -228,14 +228,8 @@
     </div>
   </main>
 
-  <script src="./alert.js"></script>
-  <script type="module">
+  <script>
     (function () {
-      var msgsEl = document.getElementById("msgs");
-      var subEl = document.getElementById("subMsg");
-      var barEl = document.getElementById("progBar");
-      var pillEl = document.getElementById("payloadPill");
-
       var isBlocker = false;
       try {
         var qs = new URLSearchParams(window.location.search);
@@ -243,75 +237,58 @@
         if (localStorage.getItem("lxnoir_is_blocker") === "1") isBlocker = true;
       } catch (e) {}
 
-      if (isBlocker && pillEl) {
-        pillEl.textContent = "updateblocker.bin";
+      var targetBin = isBlocker ? "../../updateblocker.bin" : "../goldhen_2.4b18.14.bin";
+
+      var pillEl = document.getElementById("payloadPill");
+      if (isBlocker && pillEl) pillEl.textContent = "updateblocker.bin";
+
+      window.payload_path = targetBin;
+      window.payloadPath = targetBin;
+      window.goldhen_path = targetBin;
+      window.goldhenPath = targetBin;
+      window.PAYLOAD_PATH = targetBin;
+      window.BIN_PATH = targetBin;
+
+      try {
+        sessionStorage.setItem("payload_path", targetBin);
+        localStorage.setItem("lxnoir_loader_payload_path", targetBin);
+      } catch (e) {}
+
+      function remapBinUrl(u) {
+        if (typeof u !== "string") return u;
+        var clean = u.split("?")[0].split("#")[0].toLowerCase();
+        if (clean.endsWith(".bin")) {
+          return targetBin;
+        }
+        return u;
       }
 
-      window.setMsg = function (text, cls, pct) {
-        if (msgsEl) {
-          msgsEl.textContent = text;
-          msgsEl.className = cls || "";
-        }
-        if (barEl && typeof pct === "number") {
-          barEl.style.width = pct + "%";
-        }
-      };
-
-      function resolvePayloadUrl(cb) {
-        var candidates = isBlocker
-          ? ["../../updateblocker.bin", "../updateblocker.bin", "/updateblocker.bin"]
-          : ["../goldhen_2.4b18.14.bin", "./goldhen_2.4b18.14.bin", "/g2all/goldhen_2.4b18.14.bin"];
-
-        var idx = 0;
-        function testNext() {
-          if (idx >= candidates.length) {
-            cb(null);
-            return;
+      if (window.fetch) {
+        var origFetch = window.fetch;
+        window.fetch = function (input, init) {
+          if (typeof input === "string") {
+            input = remapBinUrl(input);
+          } else if (input && typeof input.url === "string") {
+            var mapped = remapBinUrl(input.url);
+            if (mapped !== input.url) {
+              input = new Request(mapped, input);
+            }
           }
-          var url = candidates[idx++];
-          var xhr = new XMLHttpRequest();
-          xhr.open("GET", url, true);
-          xhr.responseType = "arraybuffer";
-          xhr.onload = function () {
-            var ok = (xhr.status === 200 || xhr.status === 0) && xhr.response && xhr.response.byteLength > 1024;
-            if (ok) {
-              var u8 = new Uint8Array(xhr.response);
-              var isHtml = u8[0] === 0x3c && (u8[1] === 0x21 || u8[1] === 0x68 || u8[1] === 0x48);
-              if (!isHtml) {
-                window.payloadPath = url;
-                window.goldhenPath = url;
-                window.lxPayloadBytes = u8;
-                cb(url);
-                return;
-              }
-            }
-            testNext();
-          };
-          xhr.onerror = testNext;
-          xhr.send();
-        }
-        testNext();
+          return origFetch.call(this, input, init);
+        };
       }
 
-      window.addEventListener("load", function () {
-        setTimeout(function () {
-          setMsg("Memeriksa file payload...", "", 55);
-          resolvePayloadUrl(function (foundUrl) {
-            if (!foundUrl) {
-              setMsg("File payload (.bin) tidak ditemukan (404)!", "err", 100);
-              if (subEl) {
-                subEl.textContent = "Pastikan goldhen_2.4b18.14.bin ada di folder g2all/ atau updateblocker.bin di root.";
-              }
-              return;
-            }
-            setMsg("Menjalankan PSFree + Lapse...", "", 80);
-            import("./psfree.js").catch(function (err) {
-              setMsg("Error PSFree: " + (err && err.message ? err.message : err), "err", 100);
-            });
-          });
-        }, 1200);
-      });
+      var origOpen = XMLHttpRequest.prototype.open;
+      XMLHttpRequest.prototype.open = function (method, url) {
+        var args = Array.prototype.slice.call(arguments);
+        if (typeof url === "string") {
+          args[1] = remapBinUrl(url);
+        }
+        return origOpen.apply(this, args);
+      };
     })();
   </script>
+  <script src="./alert.js"></script>
+  <script type="module" src="./psfree.js"></script>
 </body>
 </html>
