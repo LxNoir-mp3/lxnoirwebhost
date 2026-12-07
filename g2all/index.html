@@ -219,8 +219,6 @@
       const urlParams = new URLSearchParams(window.location.search);
       const isBlocker = urlParams.get("payload") === "updateblocker";
       const msgsEl = document.getElementById("msgs");
-      const statusEl = document.getElementById("status");
-      const consoleEl = document.getElementById("console");
       const subEl = document.getElementById("subTitle");
       const loaderWrap = document.getElementById("lxLoaderWrap");
 
@@ -235,6 +233,11 @@
       }
 
       const payloadTarget = isBlocker ? "../updateblocker.bin" : `./${fwFolder}/goldhen.bin`;
+      try {
+        localStorage.setItem("lxnoir_payload_target", payloadTarget);
+        localStorage.setItem("lxnoir_is_blocker", isBlocker ? "1" : "0");
+      } catch (e) {}
+
       window.pl_path = payloadTarget;
       window.payloadFile = payloadTarget;
       window.PAYLOAD_BIN_URL = payloadTarget;
@@ -242,86 +245,21 @@
 
       if (isBlocker) {
         subEl.textContent = "PS4 SYSTEM UPDATE BLOCKER BY LXNOIR";
-        msgsEl.textContent = "Menyiapkan updateblocker.bin...";
+        msgsEl.textContent = "Mengalihkan ke loader FW 9.00 (updateblocker.bin)...";
       } else {
-        msgsEl.textContent = `Menyiapkan exploit & GoldHEN FW ${fwFolder}...`;
+        msgsEl.textContent = `Mengalihkan ke exploit & GoldHEN FW ${fwFolder}...`;
       }
 
-      function syncLiveStatus() {
-        const st = (statusEl && statusEl.textContent ? statusEl.textContent : "").trim();
-        const cn = (consoleEl && consoleEl.textContent ? consoleEl.textContent : "").trim();
-        const latest = st || cn;
-        if (latest) {
-          msgsEl.textContent = latest;
-        }
-        const low = `${st} ${cn}`.toLowerCase();
-        if (
-          low.includes("goldhen loaded") ||
-          low.includes("payload sent") ||
-          low.includes("jailbreak done") ||
-          low.includes("done!") ||
-          low.includes("success")
-        ) {
-          loaderWrap.classList.add("done");
-          clearInterval(statusWatcher);
-        } else if (
-          low.includes("failed") ||
-          low.includes("error") ||
-          low.includes("not supported")
-        ) {
-          loaderWrap.classList.add("err");
-          clearInterval(statusWatcher);
-        }
-      }
+      loaderWrap.classList.add("done");
 
-      const statusWatcher = setInterval(syncLiveStatus, 250);
+      const targetPage = isBlocker
+        ? `./${fwFolder}/index.html?payload=updateblocker`
+        : `./${fwFolder}/index.html`;
 
-      function triggerLoadedModules() {
-        const candidates = [
-          window.startExploit,
-          window.runExploit,
-          window.psfree_main,
-          window.lapse_main,
-          window.main
-        ];
-        for (let i = 0; i < candidates.length; i++) {
-          if (typeof candidates[i] === "function") {
-            try {
-              candidates[i]();
-            } catch (e) {}
-          }
-        }
-      }
-
-      const scriptsToLoad = [
-        `./${fwFolder}/config.js`,
-        `./${fwFolder}/psfree.js`,
-        `./${fwFolder}/lapse.js`,
-        `./${fwFolder}/send.js`
-      ];
-
-      function loadNext(idx) {
-        if (idx >= scriptsToLoad.length) {
-          triggerLoadedModules();
-          return;
-        }
-
-        const s = document.createElement("script");
-        s.src = scriptsToLoad[idx];
-        s.async = false;
-        s.onload = () => {
-          msgsEl.textContent = `Memuat ${scriptsToLoad[idx].split("/").pop()}...`;
-          loadNext(idx + 1);
-        };
-        s.onerror = () => {
-          msgsEl.textContent = `Gagal memuat ${scriptsToLoad[idx].split("/").pop()} (cek cache).`;
-          loaderWrap.classList.add("err");
-          clearInterval(statusWatcher);
-        };
-        document.body.appendChild(s);
-      }
-
-      loadNext(0);
+      setTimeout(() => {
+        window.location.replace(targetPage);
+      }, 350);
     })();
   </script>
-
+</body>
+</html>
