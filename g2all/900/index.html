@@ -246,7 +246,7 @@
         pillEl.textContent = "updateblocker.bin";
       }
 
-      function setMsg(text, cls, pct) {
+      window.setMsg = function (text, cls, pct) {
         if (msgsEl) {
           msgsEl.textContent = text;
           msgsEl.className = cls || "";
@@ -254,12 +254,12 @@
         if (barEl && typeof pct === "number") {
           barEl.style.width = pct + "%";
         }
-      }
+      };
 
       function resolvePayloadUrl(cb) {
         var candidates = isBlocker
           ? ["../../updateblocker.bin", "../updateblocker.bin", "/updateblocker.bin"]
-          : ["../goldhen_2.4b18.14.bin", "./goldhen_2.4b18.14.bin", "/g2all/goldhen_2.4b18.14.bin", "../goldhen.bin"];
+          : ["../goldhen_2.4b18.14.bin", "./goldhen_2.4b18.14.bin", "/g2all/goldhen_2.4b18.14.bin"];
 
         var idx = 0;
         function testNext() {
@@ -292,24 +292,6 @@
         testNext();
       }
 
-      function loadScriptSequential(list, done) {
-        var i = 0;
-        function next() {
-          if (i >= list.length) {
-            if (done) done();
-            return;
-          }
-          var s = document.createElement("script");
-          s.src = list[i++];
-          s.onload = next;
-          s.onerror = function () {
-            setMsg("Gagal memuat skrip: " + s.src, "err", 100);
-          };
-          document.body.appendChild(s);
-        }
-        next();
-      }
-
       window.addEventListener("load", function () {
         setTimeout(function () {
           setMsg("Memeriksa file payload...", "", 55);
@@ -317,22 +299,26 @@
             if (!foundUrl) {
               setMsg("File payload (.bin) tidak ditemukan (404)!", "err", 100);
               if (subEl) {
-                subEl.textContent = "Pastikan file goldhen_2.4b18.14.bin ada di folder g2all/ atau updateblocker.bin di root.";
+                subEl.textContent = "Pastikan goldhen_2.4b18.14.bin ada di folder g2all/ atau updateblocker.bin di root.";
               }
               return;
             }
             setMsg("Menjalankan PSFree + Lapse...", "", 80);
-            loadScriptSequential(["./alert.js", "./config.js", "./psfree.js", "./lapse.js", "./send.js"], function () {
-              if (typeof window.runExploit === "function") {
-                window.runExploit();
-              } else if (typeof window.exploit === "function") {
-                window.exploit();
-              }
-            });
+
+            var alertScript = document.createElement("script");
+            alertScript.src = "./alert.js";
+            document.body.appendChild(alertScript);
+
+            var mod = document.createElement("script");
+            mod.type = "module";
+            mod.textContent =
+              'import "./config.js";\n' +
+              'import "./psfree.js";\n' +
+              'import "./lapse.js";\n' +
+              'import "./send.js";\n';
+            document.body.appendChild(mod);
           });
         }, 1200);
       });
     })();
   </script>
-</body>
-</html>
