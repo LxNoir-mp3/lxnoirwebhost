@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LxNoir — PS4 9.00 FW GoldHEN Host</title>
+  <title>LxNoir — PS4 9.00 FW Payload Loader</title>
   <style>
     :root {
       --bg-dark: #070b14;
-      --panel: rgba(13, 19, 34, 0.78);
-      --panel-soft: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.16);
+      --glass-bg: linear-gradient(145deg, rgba(22, 32, 56, 0.62), rgba(11, 16, 30, 0.76));
+      --glass-sub: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+      --border: rgba(255, 255, 255, 0.28);
       --accent: #4da3ff;
       --accent-2: #8b6cff;
       --text: #f5f8ff;
-      --muted: #b6c4e2;
+      --muted: #c2cee8;
       --radius-lg: 22px;
       --radius-md: 16px;
-      --radius-sm: 12px;
+      --radius-sm: 13px;
     }
 
     * {
@@ -35,13 +35,24 @@
 
     body {
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(77, 163, 255, 0.22), transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(139, 108, 255, 0.20), transparent 45%),
-        linear-gradient(180deg, rgba(6, 9, 18, 0.52) 0%, rgba(6, 9, 18, 0.84) 100%),
+        radial-gradient(circle at 15% 10%, rgba(77, 163, 255, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(139, 108, 255, 0.22), transparent 45%),
+        linear-gradient(180deg, rgba(6, 9, 18, 0.48) 0%, rgba(6, 9, 18, 0.80) 100%),
         url('../imgz.jpg');
       background-size: cover, cover, cover, cover;
       background-position: center, center, center, center top;
       background-repeat: no-repeat;
+    }
+
+    .liquid-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--border);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.10),
+        0 18px 42px rgba(0, 0, 0, 0.52);
     }
 
     .container {
@@ -54,8 +65,6 @@
     }
 
     .topbar {
-      background: var(--panel);
-      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 16px 22px;
       display: flex;
@@ -63,7 +72,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
     }
 
     .brand-group {
@@ -76,8 +84,8 @@
       width: 11px;
       height: 11px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 14px rgba(77, 163, 255, 0.85);
+      background: radial-gradient(circle at 30% 30%, #ffffff, var(--accent));
+      box-shadow: 0 0 14px rgba(77, 163, 255, 0.95);
     }
 
     .brand-name {
@@ -97,43 +105,42 @@
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 999px;
-      background: var(--panel-soft);
-      border: 1px solid var(--border);
+      background: var(--glass-sub);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
       color: #dce7ff;
     }
 
     .chip-fw {
-      color: #9ed0ff;
-      border-color: rgba(77, 163, 255, 0.45);
-      background: rgba(77, 163, 255, 0.16);
+      color: #b7dcff;
+      border-color: rgba(110, 185, 255, 0.6);
+      background: rgba(77, 163, 255, 0.22);
     }
 
     .hero-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 32px 24px;
+      padding: 34px 24px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      background: rgba(77, 163, 255, 0.14);
-      border: 1px solid rgba(77, 163, 255, 0.38);
-      color: #b7dcff;
+      background: rgba(77, 163, 255, 0.20);
+      border: 1px solid rgba(150, 205, 255, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      color: #cfe6ff;
     }
 
     .loading-title {
@@ -155,7 +162,7 @@
       max-width: 440px;
       height: 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.12);
       overflow: hidden;
       margin-top: 6px;
     }
@@ -175,14 +182,11 @@
     }
 
     .credits-box {
-      background: var(--panel);
-      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 18px 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
     }
 
     .credits-label {
@@ -202,8 +206,9 @@
     .credit-badge {
       padding: 8px 14px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--glass-sub);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
       font-size: 0.92rem;
       font-weight: 700;
       color: #eef4ff;
@@ -222,8 +227,11 @@
       text-decoration: none;
       padding: 11px 18px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: var(--glass-sub);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
       color: var(--text);
       font-size: 0.92rem;
       font-weight: 700;
@@ -231,28 +239,29 @@
     }
 
     .btn:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.20);
+      border-color: rgba(255, 255, 255, 0.45);
     }
   </style>
 </head>
 <body>
   <main class="container">
-    <header class="topbar">
+    <header class="topbar liquid-panel">
       <div class="brand-group">
         <span class="brand-dot"></span>
-        <span class="brand-name">PS4 9.00 FW GoldHEN Host by LxNoir</span>
+        <span class="brand-name">PS4 9.00 FW Host by LxNoir</span>
       </div>
       <div class="chip-row">
         <span class="chip chip-fw">FW 9.00</span>
-        <span class="chip">GoldHEN v2.4b18.12</span>
+        <span class="chip" id="payloadChip">GoldHEN v2.4b18.12</span>
         <span class="chip">LxNoir Host</span>
       </div>
     </header>
 
-    <section class="hero-card">
-      <div class="status-pill">WebKit &amp; Payload Loader</div>
+    <section class="hero-card liquid-panel">
+      <div class="status-pill" id="modePill">WebKit &amp; Payload Loader</div>
       <h1 class="loading-title" id="msgs">Loading GoldHEN v2.4b18.12... Please Wait</h1>
-      <p class="loading-sub">
+      <p class="loading-sub" id="subDesc">
         Menyiapkan payload dan proses exploit untuk PlayStation 4 Firmware 9.00. Jangan tutup browser sampai notifikasi selesai muncul.
       </p>
       <div class="progress-track">
@@ -260,7 +269,7 @@
       </div>
     </section>
 
-    <section class="credits-box">
+    <section class="credits-box liquid-panel">
       <div class="credits-label">Special Thanks to:</div>
       <div class="credits-list">
         <span class="credit-badge">sleirsgoevy</span>
@@ -276,6 +285,22 @@
     </div>
   </main>
 
-  <!-- TEMPELKAN SCRIPT EXPLOIT GOLDHEN ASLI KAMU DI BAWAH INI -->
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const isBlocker = urlParams.get("payload") === "updateblocker";
+
+    // Variabel path file .bin yang akan dipakai skrip exploit di bawah
+    const ACTIVE_PAYLOAD_BIN = isBlocker ? "../updateblocker.bin" : "./goldhen.bin";
+
+    if (isBlocker) {
+      document.getElementById("payloadChip").textContent = "Disable Updates";
+      document.getElementById("modePill").textContent = "System Update Blocker";
+      document.getElementById("msgs").textContent = "Loading Disable Updates (updateblocker.bin)...";
+      document.getElementById("subDesc").textContent =
+        "Memblokir pembaruan sistem Sony PS4 secara permanen di partisi internal. Tunggu hingga notifikasi 'Disabled updates!' muncul.";
+    }
+  </script>
+
+  <!-- TEMPELKAN FILE JS EXPLOIT 9.00 (misal exploit.js / payload.js) DI BAWAH INI -->
 </body>
 </html>
