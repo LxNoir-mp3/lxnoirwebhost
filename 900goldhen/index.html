@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg-dark: #070b14;
-      --glass-bg: linear-gradient(145deg, rgba(22, 32, 56, 0.62), rgba(11, 16, 30, 0.76));
+      --glass-bg: linear-gradient(145deg, rgba(22, 32, 56, 0.72), rgba(11, 16, 30, 0.84));
       --glass-sub: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
       --border: rgba(255, 255, 255, 0.28);
       --accent: #4da3ff;
@@ -37,7 +37,7 @@
       background-image:
         radial-gradient(circle at 15% 10%, rgba(77, 163, 255, 0.24), transparent 42%),
         radial-gradient(circle at 85% 20%, rgba(139, 108, 255, 0.22), transparent 45%),
-        linear-gradient(180deg, rgba(6, 9, 18, 0.48) 0%, rgba(6, 9, 18, 0.80) 100%),
+        linear-gradient(180deg, rgba(6, 9, 18, 0.50) 0%, rgba(6, 9, 18, 0.84) 100%),
         url('../imgz.jpg');
       background-size: cover, cover, cover, cover;
       background-position: center, center, center, center top;
@@ -244,7 +244,7 @@
     }
   </style>
 </head>
-<body>
+<body onload="setTimeout(startExploitChain, 500)">
   <main class="container">
     <header class="topbar liquid-panel">
       <div class="brand-group">
@@ -289,8 +289,10 @@
     const urlParams = new URLSearchParams(window.location.search);
     const isBlocker = urlParams.get("payload") === "updateblocker";
 
-    // Variabel path file .bin yang akan dipakai skrip exploit di bawah
-    const ACTIVE_PAYLOAD_BIN = isBlocker ? "../updateblocker.bin" : "./goldhen.bin";
+    // Target file payload biner (GoldHEN default atau Disable Updates)
+    window.PAYLOAD_BIN_URL = isBlocker ? "../updateblocker.bin" : "./goldhen.bin";
+    window.pl_path = window.PAYLOAD_BIN_URL;
+    window.payloadFile = window.PAYLOAD_BIN_URL;
 
     if (isBlocker) {
       document.getElementById("payloadChip").textContent = "Disable Updates";
@@ -299,8 +301,65 @@
       document.getElementById("subDesc").textContent =
         "Memblokir pembaruan sistem Sony PS4 secara permanen di partisi internal. Tunggu hingga notifikasi 'Disabled updates!' muncul.";
     }
-  </script>
 
-  <!-- TEMPELKAN FILE JS EXPLOIT 9.00 (misal exploit.js / payload.js) DI BAWAH INI -->
+    function loadScriptAsync(src) {
+      return new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = () => resolve(true);
+        s.onerror = () => resolve(false);
+        document.body.appendChild(s);
+      });
+    }
+
+    function loadModuleAsync(src) {
+      return new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.type = "module";
+        s.src = src;
+        s.onload = () => resolve(true);
+        s.onerror = () => resolve(false);
+        document.body.appendChild(s);
+      });
+    }
+
+    async function startExploitChain() {
+      const msgEl = document.getElementById("msgs");
+
+      // 1. Cek engine PSFree + Lapse (9.00 No-USB modern)
+      const hasPsfree = await loadModuleAsync("./psfree.mjs") || await loadScriptAsync("./psfree.js");
+      if (hasPsfree) {
+        await loadModuleAsync("./lapse.mjs") || await loadScriptAsync("./lapse.js");
+        await loadScriptAsync("./config.js") || await loadScriptAsync("./payload.js");
+        if (typeof window.runExploit === "function") window.runExploit();
+        return;
+      }
+
+      // 2. Cek engine pOOBs4 / WebKit klasik (int64 + rop + kexploit + payload)
+      const hasClassic = await loadScriptAsync("./int64.js");
+      if (hasClassic) {
+        await loadScriptAsync("./rop.js");
+        await loadScriptAsync("./kexploit.js");
+        await loadScriptAsync("./webkit.js");
+        await loadScriptAsync("./payload.js");
+        if (typeof window.poc === "function") window.poc();
+        return;
+      }
+
+      // 3. Cek loader all-in-one (exploit.js)
+      const hasSingle = await loadScriptAsync("./exploit.js");
+      if (hasSingle) {
+        await loadScriptAsync("./payload.js");
+        if (typeof window.poc === "function") window.poc();
+        if (typeof window.runExploit === "function") window.runExploit();
+        return;
+      }
+
+      // 4. Jika di folder 900goldhen/ belum ada satu pun file engine JS, tampilkan peringatan jelas
+      msgEl.textContent = "File Exploit JS (psfree.js / exploit.js) Belum Ada di Folder 900goldhen!";
+      document.getElementById("subDesc").textContent =
+        "Unggah file engine exploit 9.00 (.js / .mjs) dan goldhen.bin ke dalam folder 900goldhen/ di repositori GitHub kamu.";
+    }
+  </script>
 </body>
 </html>
