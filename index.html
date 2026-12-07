@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" manifest="cache.manifest">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,6 +13,8 @@
       --glass-highlight: rgba(255, 255, 255, 0.30);
       --text-main: #f4f7ff;
       --text-muted: #c2cee8;
+      --accent-blue: #4da3ff;
+      --accent-purple: #7c6cff;
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
@@ -158,6 +160,8 @@
     }
 
     .status-panel {
+      position: relative;
+      z-index: 30;
       border-radius: var(--radius-lg);
       padding: 20px 26px;
       display: flex;
@@ -189,17 +193,166 @@
       gap: 12px;
     }
 
-    select.fw-select {
-      padding: 13px 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(12, 16, 28, 0.78);
-      color: var(--text-main);
-      font-size: 1.02rem;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
+    /* === MODERN CUSTOM DROPDOWN === */
+    .fw-dropdown {
+      position: relative;
+      min-width: 245px;
     }
+
+    .fw-trigger {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(14, 19, 34, 0.82);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .fw-trigger:hover,
+    .fw-dropdown.open .fw-trigger {
+      border-color: rgba(110, 180, 255, 0.72);
+      background: rgba(20, 28, 48, 0.95);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 0 0 3px rgba(77, 163, 255, 0.18);
+    }
+
+    .fw-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fw-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4da3ff;
+      box-shadow: 0 0 10px #4da3ff;
+      flex-shrink: 0;
+    }
+
+    .fw-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+
+    .fw-dropdown.open .fw-chevron {
+      transform: rotate(180deg);
+      color: #96cbff;
+    }
+
+    .fw-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      right: 0;
+      min-width: 280px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(13, 18, 32, 0.94);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 20px 46px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px) scale(0.98);
+      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s;
+      z-index: 99;
+    }
+
+    .fw-dropdown.open .fw-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .fw-option {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .fw-option:hover,
+    .fw-option:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .fw-option.active {
+      background: linear-gradient(135deg, rgba(77, 163, 255, 0.26), rgba(124, 108, 255, 0.24));
+      border-color: rgba(125, 190, 255, 0.55);
+      color: #ffffff;
+    }
+
+    .fw-opt-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .fw-opt-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .fw-opt-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .fw-opt-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #b9d7ff;
+      white-space: nowrap;
+    }
+
+    .fw-option.active .fw-opt-tag {
+      background: rgba(77, 163, 255, 0.35);
+      border-color: rgba(165, 212, 255, 0.65);
+      color: #ffffff;
+    }
+    /* === END CUSTOM DROPDOWN === */
 
     .btn {
       padding: 13px 22px;
@@ -247,6 +400,9 @@
     @media (max-width: 960px) {
       .grid {
         grid-template-columns: 1fr;
+      }
+      .fw-dropdown {
+        width: 100%;
       }
     }
 
@@ -361,14 +517,69 @@
       </div>
 
       <div class="controls">
-        <select id="fwSelect" class="fw-select" aria-label="Pilih Firmware PS4">
-          <option value="auto" selected>Otomatis (Deteksi UA)</option>
-          <option value="5.05">FW 5.05</option>
-          <option value="6.72">FW 6.72</option>
-          <option value="9.00">FW 9.00</option>
-          <option value="11.00">FW 11.00</option>
-          <option value="12.02">FW 12.02</option>
-        </select>
+        <!-- Custom Glass Dropdown -->
+        <div class="fw-dropdown" id="fwDropdown">
+          <button type="button" class="fw-trigger" id="fwTrigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="fw-trigger-left">
+              <span class="fw-dot"></span>
+              <span id="fwTriggerLabel">Otomatis (Deteksi UA)</span>
+            </span>
+            <svg class="fw-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="fw-menu" id="fwMenu" role="listbox">
+            <button type="button" class="fw-option active" data-value="auto" data-label="Otomatis (Deteksi UA)">
+              <span class="fw-opt-info">
+                <span class="fw-opt-title">Otomatis (Deteksi UA)</span>
+                <span class="fw-opt-sub">Sesuaikan otomatis dengan sistem PS4</span>
+              </span>
+              <span class="fw-opt-tag">AUTO</span>
+            </button>
+
+            <button type="button" class="fw-option" data-value="5.05" data-label="FW 5.05">
+              <span class="fw-opt-info">
+                <span class="fw-opt-title">FW 5.05</span>
+                <span class="fw-opt-sub">Legacy WebKit Exploit</span>
+              </span>
+              <span class="fw-opt-tag">5.05</span>
+            </button>
+
+            <button type="button" class="fw-option" data-value="6.72" data-label="FW 6.72">
+              <span class="fw-opt-info">
+                <span class="fw-opt-title">FW 6.72</span>
+                <span class="fw-opt-sub">GoldHEN 6.72 Loader</span>
+              </span>
+              <span class="fw-opt-tag">6.72</span>
+            </button>
+
+            <button type="button" class="fw-option" data-value="9.00" data-label="FW 9.00">
+              <span class="fw-opt-info">
+                <span class="fw-opt-title">FW 9.00</span>
+                <span class="fw-opt-sub">pOOBs4 + GoldHEN v2.4b18.12</span>
+              </span>
+              <span class="fw-opt-tag">REKOMENDASI</span>
+            </button>
+
+            <button type="button" class="fw-option" data-value="11.00" data-label="FW 11.00">
+              <span class="fw-opt-info">
+                <span class="fw-opt-title">FW 11.00</span>
+                <span class="fw-opt-sub">PPPwn / G2All Host</span>
+              </span>
+              <span class="fw-opt-tag">11.00</span>
+            </button>
+
+            <button type="button" class="fw-option" data-value="12.02" data-label="FW 12.02">
+              <span class="fw-opt-info">
+                <span class="fw-opt-title">FW 12.02</span>
+                <span class="fw-opt-sub">G2All Multi-FW Loader</span>
+              </span>
+              <span class="fw-opt-tag">12.02</span>
+            </button>
+          </div>
+        </div>
+
         <button type="button" class="btn btn-primary" id="runExploitBtn">Jalankan Exploit</button>
       </div>
     </section>
@@ -424,11 +635,16 @@
   </main>
 
   <script>
-    const fwSelect = document.getElementById("fwSelect");
+    const fwDropdown = document.getElementById("fwDropdown");
+    const fwTrigger = document.getElementById("fwTrigger");
+    const fwTriggerLabel = document.getElementById("fwTriggerLabel");
+    const fwOptions = document.querySelectorAll(".fw-option");
     const fwBadge = document.getElementById("fwBadge");
     const statusText = document.getElementById("statusText");
     const logBox = document.getElementById("logBox");
     const cachePill = document.getElementById("cachePill");
+
+    let selectedFwValue = "auto";
 
     const FW_PATHS = {
       "5.05": "./505/index.html",
@@ -457,16 +673,16 @@
     }
 
     function getActiveFirmware() {
-      if (fwSelect.value === "auto") {
+      if (selectedFwValue === "auto") {
         return detectFirmwareFromUA();
       }
-      return fwSelect.value;
+      return selectedFwValue;
     }
 
     function syncFirmwareStatus(announce = false) {
       const activeFw = getActiveFirmware();
       fwBadge.textContent = `FW: ${activeFw}`;
-      if (fwSelect.value === "auto") {
+      if (selectedFwValue === "auto") {
         statusText.textContent = `Siap. Firmware terdeteksi: ${activeFw}. Pilih aksi untuk memulai.`;
       } else {
         statusText.textContent = `Siap. Firmware dipilih: ${activeFw}. Pilih aksi untuk memulai.`;
@@ -483,6 +699,38 @@
       addLog(`${label} (FW ${activeFw}) -> ${url}`);
       window.location.href = url;
     }
+
+    // Custom Dropdown Interaction
+    function toggleDropdown(forceState) {
+      const isOpen = typeof forceState === "boolean"
+        ? forceState
+        : !fwDropdown.classList.contains("open");
+      fwDropdown.classList.toggle("open", isOpen);
+      fwTrigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    fwTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleDropdown();
+    });
+
+    fwOptions.forEach((opt) => {
+      opt.addEventListener("click", (e) => {
+        e.stopPropagation();
+        fwOptions.forEach((item) => item.classList.remove("active"));
+        opt.classList.add("active");
+        selectedFwValue = opt.getAttribute("data-value");
+        fwTriggerLabel.textContent = opt.getAttribute("data-label");
+        toggleDropdown(false);
+        syncFirmwareStatus(true);
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!fwDropdown.contains(e.target)) {
+        toggleDropdown(false);
+      }
+    });
 
     function initAppCacheMonitor() {
       const appCache = window.applicationCache;
@@ -538,8 +786,6 @@
           : "[Cache] Berjalan dalam mode offline lokal.");
       });
     }
-
-    fwSelect.addEventListener("change", () => syncFirmwareStatus(true));
 
     document.getElementById("runExploitBtn").addEventListener("click", () => {
       runAction("Menjalankan exploit");
