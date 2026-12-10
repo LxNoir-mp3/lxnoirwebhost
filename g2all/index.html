@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" manifest="900.manifest">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -75,13 +75,23 @@
       color: #96cbff;
     }
 
+    .cache-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #8bb8ff;
+      background: rgba(77, 163, 255, 0.14);
+      border: 1px solid rgba(77, 163, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
     /* === PILIHAN HEN === */
     .hen-selector {
       display: flex;
       gap: 12px;
       width: 100%;
       max-width: 440px;
-      margin: 10px 0 4px;
+      margin: 6px 0 4px;
     }
 
     .hen-btn {
@@ -91,7 +101,7 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.10);
       color: #ffffff;
-      text-decoration: none;
+      font-family: inherit;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -231,6 +241,7 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
+      font-family: inherit;
       font-size: 0.92rem;
       font-weight: 700;
       text-decoration: none;
@@ -248,16 +259,17 @@
   <main class="glass-card">
     <div class="title">LXNOIR</div>
     <div class="subtitle" id="subTitle">PS4 9.00 NO-USB HEN HOST BY LXNOIR</div>
+    <div class="cache-badge" id="cacheStatus">Memeriksa Offline Cache...</div>
 
     <div class="hen-selector" id="henSelector">
-      <a href="?payload=goldhen" class="hen-btn">
+      <button type="button" class="hen-btn" onclick="startHen('goldhen')">
         <span class="hen-name">GoldHEN</span>
         <span class="hen-ver">v2.4b18.14</span>
-      </a>
-      <a href="?payload=nexhen" class="hen-btn nex">
+      </button>
+      <button type="button" class="hen-btn nex" onclick="startHen('nexhen')">
         <span class="hen-name">nexHEN</span>
         <span class="hen-ver">v1.05</span>
-      </a>
+      </button>
     </div>
 
     <div class="lx-loader-wrap" id="lxLoaderWrap" aria-hidden="true">
@@ -274,32 +286,67 @@
 
     <div class="btn-row">
       <a href="../index.html" class="back-btn">Kembali ke Hub</a>
-      <a href="index.html" class="back-btn" id="switchBtn" style="display:none;">Ganti HEN</a>
+      <button type="button" class="back-btn" id="switchBtn" style="display:none;" onclick="location.reload()">Ganti HEN</button>
       <button type="button" class="back-btn" onclick="location.reload()">Muat Ulang</button>
     </div>
   </main>
 
   <script>
+    // === 1. PEMANTAU STATUS OFFLINE CACHE OTOMATIS ===
     (function () {
-      const urlParams = new URLSearchParams(window.location.search);
-      const selected = urlParams.get("payload");
+      const cacheEl = document.getElementById("cacheStatus");
+      if (!window.applicationCache) {
+        cacheEl.textContent = "Cache Offline Tidak Didukung";
+        return;
+      }
+      const appCache = window.applicationCache;
+      appCache.addEventListener("checking", function () {
+        cacheEl.textContent = "Memeriksa Pembaruan Cache...";
+      }, false);
+      appCache.addEventListener("downloading", function () {
+        cacheEl.textContent = "Mengunduh File Offline...";
+      }, false);
+      appCache.addEventListener("progress", function (e) {
+        if (e.lengthComputable) {
+          const pct = Math.round((e.loaded / e.total) * 100);
+          cacheEl.textContent = "Menyimpan Cache Offline: " + pct + "%";
+        }
+      }, false);
+      appCache.addEventListener("cached", function () {
+        cacheEl.textContent = "Offline Cache Siap 100%!";
+        cacheEl.style.color = "#56f0b0";
+        cacheEl.style.borderColor = "rgba(86, 240, 176, 0.45)";
+      }, false);
+      appCache.addEventListener("updateready", function () {
+        cacheEl.textContent = "Offline Cache Diperbarui 100%!";
+        cacheEl.style.color = "#56f0b0";
+      }, false);
+      appCache.addEventListener("noupdate", function () {
+        cacheEl.textContent = "Mode Offline Siap (100% Tersimpan)";
+        cacheEl.style.color = "#56f0b0";
+        cacheEl.style.borderColor = "rgba(86, 240, 176, 0.45)";
+      }, false);
+      appCache.addEventListener("error", function () {
+        cacheEl.textContent = navigator.onLine ? "Cache Gagal (Cek 900.manifest)" : "Mode Offline Aktif";
+      }, false);
+    })();
+
+    // === 2. JALANKAN HEN TANPA BERPINDAH URL (BEBAS WV-33898-1) ===
+    let henStarted = false;
+    function startHen(selected) {
+      if (henStarted) return;
+      henStarted = true;
+
       const msgsEl = document.getElementById("msgs");
       const subEl = document.getElementById("subTitle");
       const loaderWrap = document.getElementById("lxLoaderWrap");
       const selectorEl = document.getElementById("henSelector");
       const switchBtn = document.getElementById("switchBtn");
 
-      // Jika belum memilih payload, tampilkan menu pilihan GoldHEN vs nexHEN
-      if (!selected) {
-        return;
-      }
-
-      // Sembunyikan pemilih, tampilkan spinner & tombol Ganti HEN
       selectorEl.style.display = "none";
       switchBtn.style.display = "inline-block";
       loaderWrap.classList.add("active");
 
-      // Deteksi folder FW otomatis (default 900)
       const ua = navigator.userAgent || "";
       const fwMatch = ua.match(/PlayStation 4\/([0-9]+\.[0-9]+)/i);
       let fwFolder = "900";
@@ -310,7 +357,6 @@
         }
       }
 
-      // Tentukan file payload berdasarkan tombol yang dipilih
       let payloadTarget = "./goldhen_2.4b18.14.bin";
       if (selected === "updateblocker") {
         payloadTarget = "../updateblocker.bin";
@@ -329,7 +375,6 @@
       window.payloadFile = payloadTarget;
       window.PAYLOAD_BIN_URL = payloadTarget;
 
-      // Pantau status selesai atau gagal untuk mengubah warna spinner
       const checkState = setInterval(() => {
         const txt = (document.body.innerText || "").toLowerCase();
         if (
@@ -346,7 +391,6 @@
         }
       }, 300);
 
-      // Muat mesin exploit bawaan folder g2all/900/ secara berurutan
       const alertScript = document.createElement("script");
       alertScript.src = `./${fwFolder}/alert.js`;
       alertScript.onload = () => {
@@ -362,6 +406,15 @@
         document.body.appendChild(modScript);
       };
       document.body.appendChild(alertScript);
+    }
+
+    // Tetap dukung jika dibuka dengan ?payload=... saat online
+    (function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const selected = urlParams.get("payload");
+      if (selected) {
+        startHen(selected);
+      }
     })();
   </script>
 </body>
