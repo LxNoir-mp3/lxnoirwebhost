@@ -1,11 +1,37 @@
 CACHE MANIFEST
-# v2.7 - LxNoir PS4 Offline Hub
+# v6 LxNoir Direct Root
 
 CACHE:
 index.html
 imgz.jpg
+style.css
 updateblocker.bin
 g2all/index.html
+g2all/goldhen_2.4b18.14.bin
+g2all/nexHEN-PS4.bin
+g2all/900/index.html
+g2all/900/alert.js
+g2all/900/config.js
+g2all/900/lapse.js
+g2all/900/psfree.js
+g2all/900/send.js
+g2all/900/kpatch/900.elf
+g2all/900/kpatch/903.elf
+g2all/900/kpatch/950.elf
+g2all/900/lapse/900.js
+g2all/900/lapse/903.js
+g2all/900/lapse/950.js
+g2all/900/module/chain.js
+g2all/900/module/constants.js
+g2all/900/module/int64.js
+g2all/900/module/mem.js
+g2all/900/module/memtools.js
+g2all/900/module/offset.js
+g2all/900/module/rw.js
+g2all/900/module/utils.js
+g2all/900/module/view.js
+g2all/900/rop/900.js
+g2all/900/rop/950.js
 
 NETWORK:
 *
