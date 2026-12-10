@@ -1,12 +1,15 @@
 CACHE MANIFEST
-# v1.06
+# v1.07
 
 index.html
-style.css
+alert.js
+psfree.js
 config.js
 send.js
 goldhen.bin
-nexhen.bin
-updateblocker.bin
-imgz.jpg
-bgm.mp3
+../../imgz.jpg
+../../updateblocker.bin
+../../index.html
+
+NETWORK:
+*
