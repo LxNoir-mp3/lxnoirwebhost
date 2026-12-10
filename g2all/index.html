@@ -85,7 +85,6 @@
       border-radius: 999px;
     }
 
-    /* === PILIHAN HEN === */
     .hen-selector {
       display: flex;
       gap: 12px;
@@ -133,7 +132,6 @@
       color: var(--text-muted);
     }
 
-    /* === LXNOIR LIQUID GLASS SPINNER & LOADING BAR === */
     .lx-loader-wrap {
       margin: 14px auto 8px;
       display: none;
@@ -292,7 +290,6 @@
   </main>
 
   <script>
-    // === 1. PEMANTAU STATUS OFFLINE CACHE OTOMATIS ===
     (function () {
       const cacheEl = document.getElementById("cacheStatus");
       if (!window.applicationCache) {
@@ -331,7 +328,6 @@
       }, false);
     })();
 
-    // === 2. JALANKAN HEN TANPA BERPINDAH URL (BEBAS WV-33898-1) ===
     let henStarted = false;
     function startHen(selected) {
       if (henStarted) return;
@@ -408,7 +404,6 @@
       document.body.appendChild(alertScript);
     }
 
-    // Tetap dukung jika dibuka dengan ?payload=... saat online
     (function () {
       const urlParams = new URLSearchParams(window.location.search);
       const selected = urlParams.get("payload");
