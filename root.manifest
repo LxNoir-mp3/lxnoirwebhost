@@ -1,15 +1,12 @@
 CACHE MANIFEST
-# v7 LxNoir Hub Full Offline
+# v8 LxNoir Clean Root
 
 CACHE:
 index.html
 imgz.jpg
-style.css
 updateblocker.bin
-g2all/index.html
 g2all/goldhen_2.4b18.14.bin
 g2all/nexHEN-PS4.bin
-g2all/900/index.html
 g2all/900/alert.js
 g2all/900/config.js
 g2all/900/lapse.js
