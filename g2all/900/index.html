@@ -172,6 +172,27 @@
     window.pl_path = targetBin;
     window.payloadFile = targetBin;
 
+    // Belokkan semua request .bin dari psfree.js / lapse.js ke targetBin yang dipilih
+    (function () {
+      const origOpen = XMLHttpRequest.prototype.open;
+      XMLHttpRequest.prototype.open = function (method, url) {
+        if (typeof url === "string" && /\.bin(\?.*)?$/i.test(url)) {
+          url = targetBin;
+        }
+        return origOpen.apply(this, [method, url, ...Array.prototype.slice.call(arguments, 2)]);
+      };
+
+      if (window.fetch) {
+        const origFetch = window.fetch;
+        window.fetch = function (input, init) {
+          if (typeof input === "string" && /\.bin(\?.*)?$/i.test(input)) {
+            input = targetBin;
+          }
+          return origFetch.call(this, input, init);
+        };
+      }
+    })();
+
     if (targetBin.indexOf("updateblocker") !== -1) {
       document.getElementById("payloadChip").textContent = "Disable Updates";
       document.getElementById("modePill").textContent = "System Update Blocker";
