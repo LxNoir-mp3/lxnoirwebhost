@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LXNOIR — PS4 9.00 No-USB GoldHEN Host</title>
+  <title>LXNOIR — PS4 9.00 No-USB HEN Host</title>
   <style>
     :root {
       --glass-bg: rgba(14, 19, 32, 0.62);
@@ -75,15 +75,67 @@
       color: #96cbff;
     }
 
+    /* === PILIHAN HEN === */
+    .hen-selector {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      max-width: 440px;
+      margin: 10px 0 4px;
+    }
+
+    .hen-btn {
+      flex: 1;
+      padding: 16px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hen-btn:hover {
+      background: rgba(77, 163, 255, 0.24);
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .hen-btn.nex:hover {
+      background: rgba(155, 135, 255, 0.26);
+      border-color: var(--accent-purple);
+    }
+
+    .hen-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .hen-ver {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
     /* === LXNOIR LIQUID GLASS SPINNER & LOADING BAR === */
     .lx-loader-wrap {
       margin: 14px auto 8px;
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
       gap: 16px;
       width: 100%;
       max-width: 360px;
+    }
+
+    .lx-loader-wrap.active {
+      display: flex;
     }
 
     .lx-spinner {
@@ -153,7 +205,7 @@
     }
 
     .status-msg {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: #ffffff;
       margin-top: 4px;
@@ -195,7 +247,18 @@
 <body>
   <main class="glass-card">
     <div class="title">LXNOIR</div>
-    <div class="subtitle" id="subTitle">PS4 9.00 GOLDHEN HOST BY LXNOIR</div>
+    <div class="subtitle" id="subTitle">PS4 9.00 NO-USB HEN HOST BY LXNOIR</div>
+
+    <div class="hen-selector" id="henSelector">
+      <a href="?payload=goldhen" class="hen-btn">
+        <span class="hen-name">GoldHEN</span>
+        <span class="hen-ver">v2.4b18.14</span>
+      </a>
+      <a href="?payload=nexhen" class="hen-btn nex">
+        <span class="hen-name">nexHEN</span>
+        <span class="hen-ver">v1.05</span>
+      </a>
+    </div>
 
     <div class="lx-loader-wrap" id="lxLoaderWrap" aria-hidden="true">
       <div class="lx-spinner"></div>
@@ -204,13 +267,14 @@
       </div>
     </div>
 
-    <div class="status-msg" id="msgs">Memuat Exploit &amp; GoldHEN...</div>
+    <div class="status-msg" id="msgs">Pilih HEN yang ingin dijalankan</div>
     <div id="status" style="display:none;"></div>
     <div id="console" style="display:none;"></div>
     <div class="footer-note">PS4 9.00 No-USB WebKit Host by LxNoir</div>
 
     <div class="btn-row">
       <a href="../index.html" class="back-btn">Kembali ke Hub</a>
+      <a href="index.html" class="back-btn" id="switchBtn" style="display:none;">Ganti HEN</a>
       <button type="button" class="back-btn" onclick="location.reload()">Muat Ulang</button>
     </div>
   </main>
@@ -218,10 +282,22 @@
   <script>
     (function () {
       const urlParams = new URLSearchParams(window.location.search);
-      const isBlocker = urlParams.get("payload") === "updateblocker";
+      const selected = urlParams.get("payload");
       const msgsEl = document.getElementById("msgs");
       const subEl = document.getElementById("subTitle");
       const loaderWrap = document.getElementById("lxLoaderWrap");
+      const selectorEl = document.getElementById("henSelector");
+      const switchBtn = document.getElementById("switchBtn");
+
+      // Jika belum memilih payload, tampilkan menu pilihan GoldHEN vs nexHEN
+      if (!selected) {
+        return;
+      }
+
+      // Sembunyikan pemilih, tampilkan spinner & tombol Ganti HEN
+      selectorEl.style.display = "none";
+      switchBtn.style.display = "inline-block";
+      loaderWrap.classList.add("active");
 
       // Deteksi folder FW otomatis (default 900)
       const ua = navigator.userAgent || "";
@@ -234,16 +310,24 @@
         }
       }
 
-      // Target payload otomatis (GoldHEN atau Disable Updates)
-      const payloadTarget = isBlocker ? "../updateblocker.bin" : `./${fwFolder}/goldhen.bin`;
+      // Tentukan file payload berdasarkan tombol yang dipilih
+      let payloadTarget = "./goldhen_2.4b18.14.bin";
+      if (selected === "updateblocker") {
+        payloadTarget = "../updateblocker.bin";
+        subEl.textContent = "PS4 SYSTEM UPDATE BLOCKER BY LXNOIR";
+        msgsEl.textContent = "Memuat Disable Updates (updateblocker.bin)...";
+      } else if (selected === "nexhen") {
+        payloadTarget = "./nexHEN-PS4.bin";
+        subEl.textContent = "PS4 9.00 NEXHEN V1.05 HOST BY LXNOIR";
+        msgsEl.textContent = "Memuat Exploit & nexHEN v1.05...";
+      } else {
+        subEl.textContent = "PS4 9.00 GOLDHEN V2.4B18.14 HOST BY LXNOIR";
+        msgsEl.textContent = "Memuat Exploit & GoldHEN v2.4b18.14...";
+      }
+
       window.pl_path = payloadTarget;
       window.payloadFile = payloadTarget;
       window.PAYLOAD_BIN_URL = payloadTarget;
-
-      if (isBlocker) {
-        subEl.textContent = "PS4 SYSTEM UPDATE BLOCKER BY LXNOIR";
-        msgsEl.textContent = "Memuat Disable Updates (updateblocker.bin)...";
-      }
 
       // Pantau status selesai atau gagal untuk mengubah warna spinner
       const checkState = setInterval(() => {
