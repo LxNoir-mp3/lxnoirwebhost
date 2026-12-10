@@ -1,12 +1,14 @@
 CACHE MANIFEST
-# v3 LxNoir
+# v4 LxNoir
 
 CACHE:
 ../imgz.jpg
 ../style.css
+../updateblocker.bin
 goldhen_2.4b18.14.bin
 nexHEN-PS4.bin
 index.html
+900/index.html
 900/alert.js
 900/config.js
 900/lapse.js
