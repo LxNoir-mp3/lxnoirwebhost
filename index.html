@@ -1021,12 +1021,11 @@
     const cachePill = document.getElementById("cachePill");
 
     let selectedFwValue = "auto";
-    let exploitRunning = false;
 
     const FW_PATHS = {
       "5.05": "./505/index.html",
       "6.72": "./672goldhen/index.html",
-      "9.00": "./g2all/index.html",
+      "9.00": "./g2all/900/index.html",
       "11.00": "./g2all/index.html",
       "12.02": "./g2all/index.html"
     };
@@ -1076,38 +1075,20 @@
         return;
       }
 
-      if (exploitRunning) {
-        addLog("Exploit sedang berjalan, tunggu proses selesai...");
-        return;
+      let binPath = "../goldhen_2.4b18.14.bin";
+      if (mode === "nexhen") {
+        binPath = "../nexHEN-PS4.bin";
+      } else if (mode === "updateblocker") {
+        binPath = "../../updateblocker.bin";
       }
-      exploitRunning = true;
+
+      try {
+        sessionStorage.setItem("lx_payload", binPath);
+      } catch (e) {}
 
       statusText.textContent = `${label} (FW ${activeFw})...`;
-      addLog(`${label} -> menjalankan engine dari g2all/index.html...`);
-
-      const oldFrame = document.getElementById("jbFrame");
-      if (oldFrame) oldFrame.remove();
-
-      const frame = document.createElement("iframe");
-      frame.id = "jbFrame";
-      frame.src = "./g2all/index.html";
-      frame.style.display = "none";
-      frame.onload = function () {
-        try {
-          const win = frame.contentWindow;
-          if (typeof win.startHen === "function") {
-            win.startHen(mode);
-            addLog(`Engine JB aktif (${mode}). Tunggu notifikasi pop-up PS4...`);
-          } else {
-            addLog("Error: fungsi startHen tidak ditemukan di g2all/index.html.");
-            exploitRunning = false;
-          }
-        } catch (err) {
-          addLog("Error iframe: " + err.message);
-          exploitRunning = false;
-        }
-      };
-      document.body.appendChild(frame);
+      addLog(`${label} -> membuka loader ./g2all/900/index.html (${binPath})...`);
+      window.location.href = "./g2all/900/index.html";
     }
 
     function runAction(label) {
