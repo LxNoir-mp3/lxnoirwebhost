@@ -1,10 +1,12 @@
 CACHE MANIFEST
-# v8 LxNoir Clean Root
+# v9 LxNoir Full Hub + Engine
 
 CACHE:
 index.html
 imgz.jpg
 updateblocker.bin
+g2all/index.html
+g2all/900.manifest
 g2all/goldhen_2.4b18.14.bin
 g2all/nexHEN-PS4.bin
 g2all/900/alert.js
