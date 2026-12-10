@@ -206,7 +206,6 @@
       gap: 12px;
     }
 
-    /* === LIQUID GLASS DROPDOWN === */
     .fw-dropdown {
       position: relative;
       min-width: 248px;
@@ -556,7 +555,6 @@
       word-break: break-word;
     }
 
-    /* === CENTERED LIQUID GLASS CHANGELOG MODAL FOR PS4 WEBKIT === */
     .cl-overlay {
       position: fixed;
       top: 0;
@@ -977,10 +975,6 @@
     </section>
   </main>
 
-  <div id="msgs" style="display:none;"></div>
-  <div id="status" style="display:none;"></div>
-  <div id="console" style="display:none;"></div>
-
   <div class="cl-overlay" id="clOverlay" role="dialog" aria-modal="true" aria-labelledby="clTitle">
     <div class="cl-modal">
       <div class="cl-head">
@@ -1075,13 +1069,10 @@
       }
     }
 
-    function launchDirectPayload(label, payloadFile) {
+    function launchDirectPayload(label, mode) {
       const activeFw = getActiveFirmware();
       if (activeFw === "5.05" || activeFw === "6.72") {
-        const url = FW_PATHS[activeFw];
-        statusText.textContent = `${label} untuk FW ${activeFw}...`;
-        addLog(`${label} (FW ${activeFw}) -> ${url}`);
-        window.location.href = url;
+        window.location.href = FW_PATHS[activeFw];
         return;
       }
 
@@ -1092,31 +1083,35 @@
       exploitRunning = true;
 
       statusText.textContent = `${label} (FW ${activeFw})...`;
-      addLog(`${label} -> memuat ${payloadFile} langsung di halaman ini...`);
+      addLog(`${label} -> menjalankan engine dari g2all/index.html...`);
 
-      window.pl_path = payloadFile;
-      window.payloadFile = payloadFile;
-      window.PAYLOAD_BIN_URL = payloadFile;
+      const oldFrame = document.getElementById("jbFrame");
+      if (oldFrame) oldFrame.remove();
 
-      const alertScript = document.createElement("script");
-      alertScript.src = "./g2all/900/alert.js";
-      alertScript.onload = () => {
-        const modScript = document.createElement("script");
-        modScript.type = "module";
-        modScript.textContent = `import "./g2all/900/psfree.js";`;
-        document.body.appendChild(modScript);
+      const frame = document.createElement("iframe");
+      frame.id = "jbFrame";
+      frame.src = "./g2all/index.html";
+      frame.style.display = "none";
+      frame.onload = function () {
+        try {
+          const win = frame.contentWindow;
+          if (typeof win.startHen === "function") {
+            win.startHen(mode);
+            addLog(`Engine JB aktif (${mode}). Tunggu notifikasi pop-up PS4...`);
+          } else {
+            addLog("Error: fungsi startHen tidak ditemukan di g2all/index.html.");
+            exploitRunning = false;
+          }
+        } catch (err) {
+          addLog("Error iframe: " + err.message);
+          exploitRunning = false;
+        }
       };
-      alertScript.onerror = () => {
-        const modScript = document.createElement("script");
-        modScript.type = "module";
-        modScript.textContent = `import "./g2all/900/psfree.js";`;
-        document.body.appendChild(modScript);
-      };
-      document.body.appendChild(alertScript);
+      document.body.appendChild(frame);
     }
 
     function runAction(label) {
-      launchDirectPayload(label, "./g2all/goldhen_2.4b18.14.bin");
+      launchDirectPayload(label, "goldhen");
     }
 
     function toggleDropdown(forceState) {
@@ -1210,11 +1205,11 @@
     });
 
     document.getElementById("loadHenBtn").addEventListener("click", () => {
-      runAction("Memuat GoldHEN v2.4b18.14");
+      launchDirectPayload("Memuat GoldHEN v2.4b18.14", "goldhen");
     });
 
     document.getElementById("loadNexBtn").addEventListener("click", () => {
-      launchDirectPayload("Memuat nexHEN v1.05", "./g2all/nexHEN-PS4.bin");
+      launchDirectPayload("Memuat nexHEN v1.05", "nexhen");
     });
 
     document.getElementById("cacheBtn").addEventListener("click", () => {
@@ -1234,7 +1229,7 @@
     });
 
     document.getElementById("blockerBtn").addEventListener("click", () => {
-      launchDirectPayload("Memuat Disable Updates", "./updateblocker.bin");
+      launchDirectPayload("Memuat Disable Updates", "updateblocker");
     });
 
     document.getElementById("reloadBtn").addEventListener("click", () => {
