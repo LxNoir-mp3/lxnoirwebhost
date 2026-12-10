@@ -120,36 +120,12 @@
   </main>
 
   <script>
-    let activeTarget = "../goldhen_2.4b18.14.bin";
     let started = false;
-
-    // Belokkan request .bin ke payload yang dipilih
-    (function () {
-      const origOpen = XMLHttpRequest.prototype.open;
-      XMLHttpRequest.prototype.open = function (method, url) {
-        if (typeof url === "string" && /\.bin(\?.*)?$/i.test(url)) {
-          url = activeTarget;
-        }
-        return origOpen.apply(this, [method, url, ...Array.prototype.slice.call(arguments, 2)]);
-      };
-      if (window.fetch) {
-        const origFetch = window.fetch;
-        window.fetch = function (input, init) {
-          if (typeof input === "string" && /\.bin(\?.*)?$/i.test(input)) {
-            input = activeTarget;
-          }
-          return origFetch.call(this, input, init);
-        };
-      }
-    })();
 
     function runPayload(binFile, label) {
       if (started) return;
       started = true;
-      activeTarget = binFile;
       window.PAYLOAD_BIN_URL = binFile;
-      window.pl_path = binFile;
-      window.payloadFile = binFile;
 
       document.getElementById("btnGroup").style.display = "none";
       document.getElementById("msgs").textContent = "Loading " + label + "... Please Wait";
@@ -166,7 +142,6 @@
       document.body.appendChild(alertScript);
     }
 
-    // Monitor cache offline ringkas
     if (window.applicationCache) {
       const c = window.applicationCache;
       const el = document.getElementById("cacheInfo");
