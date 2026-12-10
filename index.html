@@ -428,7 +428,6 @@
       border-color: rgba(215, 238, 255, 0.8);
       color: #ffffff;
     }
-    /* === END LIQUID GLASS DROPDOWN === */
 
     .btn {
       padding: 13px 22px;
@@ -931,14 +930,14 @@
     <section class="grid">
       <article class="card glass-sub">
         <div>
-          <div class="card-title">GoldHEN Loader</div>
+          <div class="card-title">HEN Loader (9.00)</div>
           <p class="card-desc">
-            Memuat payload GoldHEN sesuai versi firmware PS4 yang terdeteksi atau dipilih.
+            Memuat payload GoldHEN v2.4b18.14 atau nexHEN v1.05 langsung di halaman ini tanpa internet.
           </p>
         </div>
         <div class="card-foot">
-          <span class="pill">Core HEN</span>
-          <button type="button" class="btn btn-sm" id="loadHenBtn">Muat GoldHEN</button>
+          <button type="button" class="btn btn-sm btn-primary" id="loadHenBtn">GoldHEN</button>
+          <button type="button" class="btn btn-sm" id="loadNexBtn">nexHEN</button>
         </div>
       </article>
 
@@ -977,6 +976,10 @@
       <div class="log-box" id="logBox"></div>
     </section>
   </main>
+
+  <div id="msgs" style="display:none;"></div>
+  <div id="status" style="display:none;"></div>
+  <div id="console" style="display:none;"></div>
 
   <div class="cl-overlay" id="clOverlay" role="dialog" aria-modal="true" aria-labelledby="clTitle">
     <div class="cl-modal">
@@ -1024,6 +1027,7 @@
     const cachePill = document.getElementById("cachePill");
 
     let selectedFwValue = "auto";
+    let exploitRunning = false;
 
     const FW_PATHS = {
       "5.05": "./505/index.html",
@@ -1071,12 +1075,48 @@
       }
     }
 
-    function runAction(label, targetUrl) {
+    function launchDirectPayload(label, payloadFile) {
       const activeFw = getActiveFirmware();
-      const url = targetUrl || FW_PATHS[activeFw] || "./g2all/index.html";
-      statusText.textContent = `${label} untuk FW ${activeFw}...`;
-      addLog(`${label} (FW ${activeFw}) -> ${url}`);
-      window.location.href = url;
+      if (activeFw === "5.05" || activeFw === "6.72") {
+        const url = FW_PATHS[activeFw];
+        statusText.textContent = `${label} untuk FW ${activeFw}...`;
+        addLog(`${label} (FW ${activeFw}) -> ${url}`);
+        window.location.href = url;
+        return;
+      }
+
+      if (exploitRunning) {
+        addLog("Exploit sedang berjalan, tunggu proses selesai...");
+        return;
+      }
+      exploitRunning = true;
+
+      statusText.textContent = `${label} (FW ${activeFw})...`;
+      addLog(`${label} -> memuat ${payloadFile} langsung di halaman ini...`);
+
+      window.pl_path = payloadFile;
+      window.payloadFile = payloadFile;
+      window.PAYLOAD_BIN_URL = payloadFile;
+
+      const alertScript = document.createElement("script");
+      alertScript.src = "./g2all/900/alert.js";
+      alertScript.onload = () => {
+        const modScript = document.createElement("script");
+        modScript.type = "module";
+        modScript.textContent = `import "./g2all/900/psfree.js";`;
+        document.body.appendChild(modScript);
+      };
+      alertScript.onerror = () => {
+        const modScript = document.createElement("script");
+        modScript.type = "module";
+        modScript.textContent = `import "./g2all/900/psfree.js";`;
+        document.body.appendChild(modScript);
+      };
+      document.body.appendChild(alertScript);
+    }
+
+    function runAction(label) {
+      launchDirectPayload(label, "./g2all/goldhen_2.4b18.14.bin");
     }
 
     function toggleDropdown(forceState) {
@@ -1160,7 +1200,7 @@
       appCache.addEventListener("error", () => {
         if (cachePill) cachePill.textContent = navigator.onLine ? "CEK MANIFEST" : "MODE OFFLINE";
         addLog(navigator.onLine
-          ? "[Cache] Gagal memuat manifest atau manifest belum terpasang di tag <html>."
+          ? "[Cache] Gagal memuat manifest (cek file 404 di root.manifest)."
           : "[Cache] Berjalan dalam mode offline lokal.");
       });
     }
@@ -1170,7 +1210,11 @@
     });
 
     document.getElementById("loadHenBtn").addEventListener("click", () => {
-      runAction("Memuat GoldHEN");
+      runAction("Memuat GoldHEN v2.4b18.14");
+    });
+
+    document.getElementById("loadNexBtn").addEventListener("click", () => {
+      launchDirectPayload("Memuat nexHEN v1.05", "./g2all/nexHEN-PS4.bin");
     });
 
     document.getElementById("cacheBtn").addEventListener("click", () => {
@@ -1190,10 +1234,7 @@
     });
 
     document.getElementById("blockerBtn").addEventListener("click", () => {
-      const activeFw = getActiveFirmware();
-      const basePath = FW_PATHS[activeFw] || "./g2all/index.html";
-      const targetUrl = `${basePath}?payload=updateblocker`;
-      runAction("Memuat payload Disable Updates (updateblocker.bin)", targetUrl);
+      launchDirectPayload("Memuat Disable Updates", "./updateblocker.bin");
     });
 
     document.getElementById("reloadBtn").addEventListener("click", () => {
