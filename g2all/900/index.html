@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" manifest="root.manifest">
+<html lang="id" manifest="../../root.manifest">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -120,17 +120,19 @@
       </div>
       <div class="chip-row">
         <span class="chip chip-fw">FW 9.00 No-USB</span>
-        <span class="chip" id="payloadChip">GoldHEN v2.4b18.12</span>
+        <span class="chip" id="payloadChip">GoldHEN v2.4b18.14</span>
         <span class="chip">LxNoir Host</span>
       </div>
     </header>
 
     <section class="hero-card panel">
       <div class="status-pill" id="modePill">PSFree + Lapse Loader</div>
-      <h1 class="loading-title" id="msgs">Loading GoldHEN v2.4b18.12... Please Wait</h1>
+      <h1 class="loading-title" id="msgs">Loading GoldHEN v2.4b18.14... Please Wait</h1>
       <p class="loading-sub" id="subDesc">
         Menjalankan exploit No-USB untuk PlayStation 4 Firmware 9.00. Jangan tutup browser sampai notifikasi GoldHEN muncul.
       </p>
+      <div id="status" style="display:none;"></div>
+      <div id="console" style="display:none;"></div>
       <div class="progress-track"><div class="progress-bar"></div></div>
     </section>
 
@@ -151,43 +153,37 @@
   </main>
 
   <script>
+    var savedPayload = null;
+    try { savedPayload = sessionStorage.getItem("lx_payload"); } catch (e) {}
+
     const urlParams = new URLSearchParams(window.location.search);
-    const isBlocker = urlParams.get("payload") === "updateblocker";
+    const queryMode = urlParams.get("payload");
 
-    window.PAYLOAD_BIN_URL = isBlocker ? "../../updateblocker.bin" : "./goldhen.bin";
-    window.pl_path = window.PAYLOAD_BIN_URL;
-    window.payloadFile = window.PAYLOAD_BIN_URL;
+    let targetBin = "../goldhen_2.4b18.14.bin";
+    if (savedPayload) {
+      targetBin = savedPayload;
+    } else if (queryMode === "updateblocker") {
+      targetBin = "../../updateblocker.bin";
+    } else if (queryMode === "nexhen") {
+      targetBin = "../nexHEN-PS4.bin";
+    }
 
-    if (isBlocker) {
+    window.PAYLOAD_BIN_URL = targetBin;
+    window.pl_path = targetBin;
+    window.payloadFile = targetBin;
+
+    if (targetBin.indexOf("updateblocker") !== -1) {
       document.getElementById("payloadChip").textContent = "Disable Updates";
       document.getElementById("modePill").textContent = "System Update Blocker";
       document.getElementById("msgs").textContent = "Loading Disable Updates (updateblocker.bin)...";
       document.getElementById("subDesc").textContent =
         "Memblokir pembaruan sistem Sony PS4 secara permanen. Tunggu hingga notifikasi 'Disabled updates!' muncul.";
-    }
-  </script>
-
-  <script>
-    if (window.applicationCache) {
-      const subDescEl = document.getElementById("subDesc");
-      window.applicationCache.addEventListener("downloading", function () {
-        subDescEl.textContent = "Mengunduh Offline Cache... Jangan tutup browser.";
-      }, false);
-      window.applicationCache.addEventListener("progress", function (e) {
-        if (e.lengthComputable) {
-          const pct = Math.round((e.loaded / e.total) * 100);
-          subDescEl.textContent = "Menyimpan Offline Cache: " + pct + "% (" + e.loaded + "/" + e.total + ")";
-        }
-      }, false);
-      window.applicationCache.addEventListener("cached", function () {
-        alert("Offline Cache Berhasil 100%! Sekarang webhost bisa dibuka tanpa internet.");
-      }, false);
-      window.applicationCache.addEventListener("updateready", function () {
-        alert("Offline Cache Diperbarui 100%! Muat ulang halaman.");
-      }, false);
-      window.applicationCache.addEventListener("error", function () {
-        alert("Cache Gagal! Cek kembali daftar nama file di root.manifest.");
-      }, false);
+    } else if (targetBin.indexOf("nexHEN") !== -1) {
+      document.getElementById("payloadChip").textContent = "nexHEN v1.05";
+      document.getElementById("modePill").textContent = "PSFree + Lapse Loader";
+      document.getElementById("msgs").textContent = "Loading nexHEN v1.05... Please Wait";
+      document.getElementById("subDesc").textContent =
+        "Menjalankan exploit No-USB dan memuat nexHEN v1.05 untuk PlayStation 4 Firmware 9.00.";
     }
   </script>
 
