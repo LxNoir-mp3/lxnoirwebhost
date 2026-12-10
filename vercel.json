@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/(.*)\\.manifest",
+      "source": "/:path*.manifest",
       "headers": [
         {
           "key": "Content-Type",
